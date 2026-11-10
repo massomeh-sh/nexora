@@ -8,8 +8,7 @@ const Cart = require('../models/Cart');
 // (آیدی کاربرها هیچ‌وقت به کلاینت نمیره)
 const formatReview = (review, userId) => {
     // user و name عمداً از خروجی جدا می‌شن و به کلاینت نمی‌رن
-    const {likes = [], dislikes = [], user, name, ...rest} = review;
-    const has = (arr) => userId && arr.some((u) => u.toString() === userId.toString());
+    const { likes = [], dislikes = [], user, name, order, ...rest } = review; const has = (arr) => userId && arr.some((u) => u.toString() === userId.toString());
 
     return {
         ...rest, // شامل _id, rating, comment, isAnonymous, createdAt و ...
@@ -32,7 +31,7 @@ const getProducts = asyncHandler(async (req, res) => {
     let categoryFilter = {};
 
     if (req.query.category) {
-        const rootCategory = await Category.findOne({slug: req.query.category});
+        const rootCategory = await Category.findOne({ slug: req.query.category });
 
         // اگر دسته نامعتبر بود، categoryFilter خالی می‌ماند => همه محصولات
         if (rootCategory) {
@@ -50,12 +49,12 @@ const getProducts = asyncHandler(async (req, res) => {
 
     // ---------- جستجو ----------
     const keyword = req.query.keyword
-        ? {$text: {$search: req.query.keyword}}
+        ? { $text: { $search: req.query.keyword } }
         : {};
 
     // ---------- قیمت (قیمت نهایی: تخفیف اگر داشت، وگرنه قیمت اصلی) ----------
     const effectivePriceExpr = {
-        $cond: [{$gt: ['$discountPrice', 0]}, '$discountPrice', '$price'],
+        $cond: [{ $gt: ['$discountPrice', 0] }, '$discountPrice', '$price'],
     };
 
     const minPrice = Number(req.query.minPrice);
@@ -63,17 +62,17 @@ const getProducts = asyncHandler(async (req, res) => {
     const priceExpr = [];
 
     if (req.query.minPrice && !Number.isNaN(minPrice)) {
-        priceExpr.push({$gte: [effectivePriceExpr, minPrice]});
+        priceExpr.push({ $gte: [effectivePriceExpr, minPrice] });
     }
     if (req.query.maxPrice && !Number.isNaN(maxPrice)) {
-        priceExpr.push({$lte: [effectivePriceExpr, maxPrice]});
+        priceExpr.push({ $lte: [effectivePriceExpr, maxPrice] });
     }
 
     // ---------- امتیاز ----------
     const ratingFilter = {};
     const minRating = Number(req.query.rating);
     if (req.query.rating && !Number.isNaN(minRating) && minRating > 0) {
-        ratingFilter.rating = {$gte: Math.min(minRating, 5)};
+        ratingFilter.rating = { $gte: Math.min(minRating, 5) };
     }
 
     // ---------- فیلترهای ثابت (همیشه اعمال می‌شن) ----------
@@ -81,17 +80,17 @@ const getProducts = asyncHandler(async (req, res) => {
         isActive: true,
         ...categoryFilter,
         ...ratingFilter,
-        ...(priceExpr.length ? {$expr: {$and: priceExpr}} : {}),
+        ...(priceExpr.length ? { $expr: { $and: priceExpr } } : {}),
     };
 
-    let filter = {...baseFilter, ...keyword};
+    let filter = { ...baseFilter, ...keyword };
 
     // ---------- مرتب‌سازی ----------
     const SORT_MAP = {
-        price_asc: {effectivePrice: 1},
-        price_desc: {effectivePrice: -1},
-        rating: {rating: -1},
-        discount: {discountPercent: -1},
+        price_asc: { effectivePrice: 1 },
+        price_desc: { effectivePrice: -1 },
+        rating: { rating: -1 },
+        discount: { discountPercent: -1 },
     };
 
     // createdAt و _id برای ثبات صفحه‌بندی (وقتی مقدار sort یکسان است)
@@ -114,18 +113,18 @@ const getProducts = asyncHandler(async (req, res) => {
 
     // ---------- گرفتن محصولات ----------
     const aggregated = await Product.aggregate([
-        {$match: filter},
+        { $match: filter },
         {
             $addFields: {
                 effectivePrice: effectivePriceExpr,
                 discountPercent: {
                     $cond: [
-                        {$and: [{$gt: ['$discountPrice', 0]}, {$gt: ['$price', 0]}]},
+                        { $and: [{ $gt: ['$discountPrice', 0] }, { $gt: ['$price', 0] }] },
                         {
                             $round: [
                                 {
                                     $multiply: [
-                                        {$divide: [{$subtract: ['$price', '$discountPrice']}, '$price']},
+                                        { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
                                         100,
                                     ],
                                 },
@@ -137,10 +136,10 @@ const getProducts = asyncHandler(async (req, res) => {
                 },
             },
         },
-        {$sort: sortOption},
-        {$skip: pageSize * (page - 1)},
-        {$limit: pageSize},
-        {$project: {reviews: 0}},
+        { $sort: sortOption },
+        { $skip: pageSize * (page - 1) },
+        { $limit: pageSize },
+        { $project: { reviews: 0 } },
     ]);
 
     const data = await Product.populate(aggregated, {
@@ -167,26 +166,26 @@ const getDealProducts = asyncHandler(async (req, res) => {
 
     const matchStage = {
         isActive: true,
-        discountPrice: {$gt: 0},
-        $expr: {$lt: ['$discountPrice', '$price']},
+        discountPrice: { $gt: 0 },
+        $expr: { $lt: ['$discountPrice', '$price'] },
     };
 
     // اگر اسلاگ دسته‌بندی داده شده باشد، محصولات آن دسته و زیردسته‌هایش را هم شامل می‌شود
     if (req.query.category) {
-        const rootCategory = await Category.findOne({slug: req.query.category});
+        const rootCategory = await Category.findOne({ slug: req.query.category });
         if (!rootCategory) {
-            return res.json({success: true, count: 0, data: []});
+            return res.json({ success: true, count: 0, data: [] });
         }
-        const childCategories = await Category.find({parent: rootCategory._id}).select('_id');
+        const childCategories = await Category.find({ parent: rootCategory._id }).select('_id');
         const categoryIds = [rootCategory._id, ...childCategories.map((c) => c._id)];
-        matchStage.category = {$in: categoryIds};
+        matchStage.category = { $in: categoryIds };
     }
 
-    const pipeline = [{$match: matchStage}];
+    const pipeline = [{ $match: matchStage }];
 
     if (isRandom) {
         // انتخاب تصادفی از بین محصولات تخفیف‌دار
-        pipeline.push({$sample: {size: limit}});
+        pipeline.push({ $sample: { size: limit } });
     } else {
         // مرتب‌سازی بر اساس بیشترین درصد تخفیف
         pipeline.push(
@@ -194,14 +193,14 @@ const getDealProducts = asyncHandler(async (req, res) => {
                 $addFields: {
                     discountPercent: {
                         $multiply: [
-                            {$divide: [{$subtract: ['$price', '$discountPrice']}, '$price']},
+                            { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
                             100,
                         ],
                     },
                 },
             },
-            {$sort: {discountPercent: -1}},
-            {$limit: limit}
+            { $sort: { discountPercent: -1 } },
+            { $limit: limit }
         );
     }
 
@@ -214,7 +213,7 @@ const getDealProducts = asyncHandler(async (req, res) => {
                 as: 'category',
             },
         },
-        {$unwind: {path: '$category', preserveNullAndEmptyArrays: true}},
+        { $unwind: { path: '$category', preserveNullAndEmptyArrays: true } },
         {
             $project: {
                 name: 1,
@@ -225,7 +224,7 @@ const getDealProducts = asyncHandler(async (req, res) => {
                 discountPrice: 1,
                 discountPercent: {
                     $multiply: [
-                        {$divide: [{$subtract: ['$price', '$discountPrice']}, '$price']},
+                        { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
                         100,
                     ],
                 },
@@ -243,7 +242,7 @@ const getDealProducts = asyncHandler(async (req, res) => {
 
     const deals = await Product.aggregate(pipeline);
 
-    res.json({success: true, count: deals.length, data: deals});
+    res.json({ success: true, count: deals.length, data: deals });
 });
 
 
@@ -278,8 +277,8 @@ const getProductById = asyncHandler(async (req, res) => {
 
     if (req.user) {
         const cart = await Cart.findOne(
-            {user: req.user._id, 'items.product': product._id},
-            {'items.$': 1}
+            { user: req.user._id, 'items.product': product._id },
+            { 'items.$': 1 }
         ).lean();
 
         product.quantity = cart?.items?.[0]?.quantity ?? 0;
@@ -289,20 +288,29 @@ const getProductById = asyncHandler(async (req, res) => {
         formatReview(r, req.user?._id)
     );
 
-    res.json({success: true, data: product});
+    res.json({ success: true, data: product });
 });
 
 
 // @desc    ثبت نظر و امتیاز برای محصول
 // @route   POST /api/products/:id/reviews
 // @access  Private
+// @desc    ثبت نظر و امتیاز برای محصول
+// @route   POST /api/products/:id/reviews
+// @access  Private
 const createProductReview = asyncHandler(async (req, res) => {
-    const {rating, comment, isAnonymous} = req.body;
+    const { rating, comment, isAnonymous } = req.body;
 
     const numericRating = Number(rating);
     if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
         res.status(400);
         throw new Error('امتیاز باید عددی بین ۱ تا ۵ باشد');
+    }
+
+    const cleanComment = typeof comment === 'string' ? comment.trim() : '';
+    if (cleanComment.length > 1000) {
+        res.status(400);
+        throw new Error('متن نظر حداکثر ۱۰۰۰ کاراکتر است');
     }
 
     const product = await Product.findById(req.params.id);
@@ -312,39 +320,50 @@ const createProductReview = asyncHandler(async (req, res) => {
         throw new Error('محصول یافت نشد');
     }
 
-    const alreadyReviewed = product.reviews.find(
+    const existing = product.reviews.find(
         (r) => r.user.toString() === req.user._id.toString()
     );
+    const isRatingOnly =
+        existing && !existing.comment && !(existing.images && existing.images.length);
 
-    if (alreadyReviewed) {
+    // فقط اگر نظر کامل داشته باشه رد می‌شه؛ امتیازِ بدون متن قابل کامل شدنه
+    if (existing && !isRatingOnly) {
         res.status(400);
         throw new Error('شما قبلا برای این محصول نظر ثبت کرده‌اید');
     }
 
-    const review = {
-        user: req.user._id,          // همیشه ذخیره می‌شه
-        name: req.user.name,         // اسم واقعی همیشه ذخیره می‌شه
-        rating: numericRating,
-        comment,
-        isAnonymous: isAnonymous === true || isAnonymous === 'true',
-    };
+    const anonymous = isAnonymous === true || isAnonymous === 'true';
 
-    product.reviews.push(review);
+    if (existing) {
+        // قبلاً فقط امتیاز داده بود؛ حالا رکوردش کامل می‌شه
+        existing.rating = numericRating;
+        existing.comment = cleanComment;
+        existing.isAnonymous = anonymous;
+    } else {
+        product.reviews.push({
+            user: req.user._id,          // همیشه ذخیره می‌شه
+            name: req.user.name,         // اسم واقعی همیشه ذخیره می‌شه
+            rating: numericRating,
+            comment: cleanComment,
+            isAnonymous: anonymous,
+        });
+    }
+
     product.numReviews = product.reviews.length;
     product.rating =
         product.reviews.reduce((acc, r) => acc + r.rating, 0) /
         product.reviews.length;
 
     await product.save();
-    res.status(201).json({success: true, message: 'نظر شما ثبت شد'});
+    res.status(201).json({ success: true, message: 'نظر شما ثبت شد' });
 });
 
 // @desc    لایک / دیسلایک یک نظر (تکرار همان دکمه، واکنش را برمی‌دارد)
 // @route   POST /api/products/:id/reviews/:reviewId/react
 // @access  Private
 const reactToReview = asyncHandler(async (req, res) => {
-    const {id, reviewId} = req.params;
-    const {type} = req.body;
+    const { id, reviewId } = req.params;
+    const { type } = req.body;
 
     if (!['like', 'dislike'].includes(type)) {
         res.status(400);
@@ -384,8 +403,8 @@ const reactToReview = asyncHandler(async (req, res) => {
 
     await product.save();
 
-    const {likesCount, dislikesCount, userReaction} = formatReview(review.toObject(), userId);
-    res.json({success: true, data: {likesCount, dislikesCount, userReaction}});
+    const { likesCount, dislikesCount, userReaction } = formatReview(review.toObject(), userId);
+    res.json({ success: true, data: { likesCount, dislikesCount, userReaction } });
 });
 
 module.exports = {

@@ -68,6 +68,45 @@ exports.getSummary = catchAsync(async (req, res) => {
     });
 });
 
+// ---------- سفارش‌های من ----------
+
+const ORDER_TABS = {
+    current: ['pending', 'processing', 'shipped'],
+    delivered: ['delivered'],
+    returned: ['returned'],
+    cancelled: ['cancelled'],
+};
+
+// GET /api/users/me/orders?tab=current|delivered|returned|cancelled&q=...
+exports.getMyOrders = catchAsync(async (req, res) => {
+    const { tab = 'current', q } = req.query;
+
+    const statuses = ORDER_TABS[tab];
+    if (!statuses) {
+        return res.status(400).json({ success: false, message: 'وضعیت سفارش نامعتبر است' });
+    }
+
+    const filter = { user: req.user._id, status: { $in: statuses } };
+
+    // جستجو: بر اساس نام محصولات داخل سفارش یا شناسه‌ی سفارش
+    if (typeof q === 'string' && q.trim()) {
+        const term = q.trim();
+        const safe = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        const or = [{ 'items.name': { $regex: safe, $options: 'i' } }];
+        if (mongoose.isValidObjectId(term)) or.push({ _id: term });
+
+        filter.$or = or;
+    }
+
+    const orders = await Order.find(filter)
+        .select('items shippingAddress paymentMethod isPaid paidAt itemsPrice shippingPrice totalPrice status createdAt')
+        .sort({ createdAt: -1 })
+        .lean();
+
+    res.json({ success: true, count: orders.length, orders });
+});
+
 // ---------- نظرهای من ----------
 
 // GET /api/users/me/reviews

@@ -6,10 +6,19 @@ const orderItemSchema = new mongoose.Schema({
         ref: 'Product',
         required: true,
     },
-    name: {type: String, required: true},
-    image: {type: String},
-    quantity: {type: Number, required: true},
-    price: {type: Number, required: true},
+    variantId: { type: mongoose.Schema.Types.ObjectId },
+    color: { type: String, default: '' },
+    colorCode: { type: String, default: '' },
+    name: { type: String, required: true },
+    image: { type: String },
+    quantity: { type: Number, required: true },
+    price: { type: Number, required: true },
+    originalPrice: { type: Number, required: true },
+    brand: { type: String, default: '' },
+
+    reviewed: { type: Boolean, default: false },
+    cancelled: { type: Boolean, default: false },
+
 });
 
 const orderSchema = new mongoose.Schema(
@@ -21,29 +30,31 @@ const orderSchema = new mongoose.Schema(
         },
         items: [orderItemSchema],
         shippingAddress: {
-            province: {type: String, required: true},
-            city: {type: String, required: true},
-            address: {type: String, required: true},
-            postalCode: {type: String},
-            receiverPhone: {type: String, required: true},
+            fullName: { type: String },
+            province: { type: String, required: true },
+            city: { type: String, required: true },
+            address: { type: String, required: true },
+            postalCode: { type: String },
+            receiverPhone: { type: String, required: true },
         },
+        note: { type: String, default: '' },
         paymentMethod: {
             type: String,
             enum: ['zarinpal', 'cash_on_delivery'],
             default: 'zarinpal',
         },
-        isPaid: {type: Boolean, default: false},
-        paidAt: {type: Date},
-        itemsPrice: {type: Number, required: true, default: 0},
-        shippingPrice: {type: Number, required: true, default: 0},
-        totalPrice: {type: Number, required: true, default: 0},
+        isPaid: { type: Boolean, default: false },
+        paidAt: { type: Date },
+        itemsPrice: { type: Number, required: true, default: 0 },
+        shippingPrice: { type: Number, required: true, default: 0 },
+        totalPrice: { type: Number, required: true, default: 0 },
         status: {
             type: String,
             enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'],
             default: 'pending',
         },
     },
-    {timestamps: true}
+    { timestamps: true }
 );
 
 module.exports = mongoose.model('Order', orderSchema);
