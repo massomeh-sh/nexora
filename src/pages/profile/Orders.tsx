@@ -40,8 +40,6 @@ function OrdersPage(): JSX.Element {
 
   const orderIsEmpty = ordersData?.orders.length === 0;
 
-  console.log(ordersData);
-
   useEffect(() => {
     if (isError) {
       toast.error(error.message);
@@ -101,6 +99,7 @@ function OrdersPage(): JSX.Element {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (searchQuery.trim() === "") return;
     setSearchParams((prev) => {
       prev.set("q", searchQuery.trim());
       return prev;
@@ -110,13 +109,8 @@ function OrdersPage(): JSX.Element {
   if (searchIsOpen) {
     return (
       <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-        <div className="flex items-center pb-2 border-b border-primary-blue">
-          <button
-            type="button"
-            onClick={() => inputRef.current?.focus()}
-            aria-hidden
-            className=""
-          >
+        <div className="flex items-center pb-3 border-b border-primary-blue">
+          <button type="submit" aria-hidden className="">
             <CiSearch size={25} />
           </button>
           <input
