@@ -10,7 +10,7 @@ export const profileGetMeOption = () => {
 
 export const profileGetSummaryOptions = () => {
   return queryOptions({
-    queryKey: ["profile-summary"],
+    queryKey: ["profile", "summary"],
     queryFn: profileGetSummary,
   });
 };

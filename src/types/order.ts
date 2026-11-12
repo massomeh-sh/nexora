@@ -66,6 +66,7 @@ export interface OrderData {
   payableShippingPrice?: number;
   status: OrderStatus;
   createdAt: string;
+  orderNumber?: number;
 }
 
 export interface CreateOrderProps {

@@ -19,7 +19,7 @@ function PaymentResultPage(): JSX.Element {
   const orderDetails = useMemo(() => {
     if (!isSuccess || !orderData) return;
     return [
-      { title: "شماره سفارش", value: orderData._id },
+      { title: "شماره سفارش", value: orderData.orderNumber ?? orderData._id },
       {
         title: "مبلغ سفارش",
         value: `${priceFormatter(orderData.totalPrice)} تومان `,
@@ -43,11 +43,18 @@ function PaymentResultPage(): JSX.Element {
           </span>
           <div className="w-full text-center">
             <h1 className="text-2xl">
-              {isSuccess ? "پرداخت با موفقیت انجام شد" : "پرداخت ناموفق بود"}
+              {isSuccess ? "سفارش  شما با موفقیت ثبت شد" : "خطا در ثبت سفارش"}
             </h1>
-            <p className="text-dark-gray mt-2">
-              سفارش شما ثبت شد و به زودی برای ارسال آماده میشود.
-            </p>
+            {isSuccess && (
+              <p className="text-dark-gray mt-2">
+                در اسرع وقت نسبت به پرداخت سفارش خود اقدام کنید
+              </p>
+            )}
+            {!isSuccess && (
+              <p className="text-dark-gray mt-2">
+                برای ثبت سفارش خود مجددا تلاش کنید{" "}
+              </p>
+            )}
             {!isSuccess && (
               <div className="flex flex-col gap-4 items-center">
                 <p className="text-dark-gray mt-2 bg-gray-100 w-full max-w-lg rounded-lg p-2">

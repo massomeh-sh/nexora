@@ -22,6 +22,8 @@ function OrderSummaryCard({
 }: OrderSummaryCardProps) {
   const Icon = icon;
 
+  console.log(order);
+
   return (
     <Link
       to={`${order._id}`}
@@ -40,7 +42,9 @@ function OrderSummaryCard({
           <span>&#8226;</span>
           <p className="space-x-2">
             <span>کد سفارش</span>
-            <span className="text-black font-semibold">{order._id}</span>
+            <span className="text-black font-semibold">
+              {order.orderNumber ?? order._id}
+            </span>
           </p>
           <span>&#8226;</span>
           <p className="space-x-2">
@@ -49,14 +53,16 @@ function OrderSummaryCard({
               {priceFormatter(order.totalPrice)} تومان{" "}
             </span>
           </p>
-          <span>&#8226;</span>
           {discountPrice > 0 && (
-            <p className="space-x-2">
-              <span>تخفیف</span>
-              <span className="text-black font-semibold">
-                {priceFormatter(discountPrice)} تومان{" "}
-              </span>
-            </p>
+            <>
+              <span>&#8226;</span>
+              <p className="space-x-2">
+                <span>تخفیف</span>
+                <span className="text-black font-semibold">
+                  {priceFormatter(discountPrice)} تومان{" "}
+                </span>
+              </p>
+            </>
           )}
         </div>
       </div>

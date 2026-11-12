@@ -6,8 +6,6 @@ import type {
   CreateOrderResponse,
   GetMyOrdersResponse,
   GetOrderDetails,
-  RateOrderItemResponse,
-  RatingOrderItemProps,
 } from "@/types/order.ts";
 
 export async function createOrder(

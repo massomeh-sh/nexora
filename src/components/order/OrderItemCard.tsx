@@ -25,11 +25,11 @@ function OrderItemCard({ order, onOpenModal, canCancel }: OrderCardProps) {
           src={`${import.meta.env.VITE_API_BASE_URL}${order.image}`}
           className="w-full h-full object-cover"
         />
-        <span className="absolute -bottom-4 left-0">{order.quantity}</span>
+        <span className="absolute -bottom-1 left-1">{order.quantity}</span>
         {order.variantId && (
           <span
             style={{ background: `${order.colorCode}` }}
-            className={`absolute -bottom-2 -right-2 w-2 h-2 rounded-full`}
+            className={`absolute bottom-1 -right-1 w-2 h-2 rounded-full`}
           />
         )}
       </Link>

@@ -10,7 +10,6 @@ const {
     cancelOrderItem
 } = require('../controllers/orderController');
 const { protect, admin } = require('../middleware/auth');
-const { profile } = require('console');
 const { uploadReviewImages } = require('../middleware/reviewUpload');
 
 const router = express.Router();
@@ -18,14 +17,13 @@ const router = express.Router();
 router.use(protect);
 
 router.post('/', createOrder);
-router.put('/:id/status', protect, admin, updateOrderStatus);
 router.get('/my', getMyOrders);
+router.put('/:id/status', admin, updateOrderStatus);
 router.get('/:id', getOrderById);
-router.get("/me/orders", protect, getMyOrders);
-router.post('/:orderId/items/:itemId/review', protect, uploadReviewImages, createOrderItemReview);
-router.put('/:orderId/items/:itemId/rating', protect, rateOrderItem);
-router.put('/:id/cancel', protect, cancelMyOrder);
-router.put('/:orderId/items/:itemId/cancel', protect, cancelOrderItem);
 
+router.post('/:orderId/items/:itemId/review', uploadReviewImages, createOrderItemReview);
+router.put('/:orderId/items/:itemId/rating', rateOrderItem);
+router.put('/:id/cancel', cancelMyOrder);
+router.put('/:orderId/items/:itemId/cancel', cancelOrderItem);
 
 module.exports = router;

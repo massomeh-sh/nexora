@@ -20,7 +20,7 @@ function OrderConfirmationModal({
   closeModal,
 }: OrderConfirmationModalProps): JSX.Element {
   const { mutate } = useMutation({
-    mutationKey: ["order-details", orderId],
+    mutationKey: ["profile"],
     mutationFn: cancelOrderItem,
     onSuccess: () => {
       toast.success("سفارش لغو شد");

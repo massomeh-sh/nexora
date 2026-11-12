@@ -1,12 +1,8 @@
-import { apiFetch } from "./apiClient";
-
-export async function getMe() {
-    return apiFetch("");
-}
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const Counter = require("../models/Counter");
 
 const catchAsync = (fn) => (req, res, next) =>
     Promise.resolve(fn(req, res, next)).catch(next);
@@ -113,14 +109,38 @@ exports.getMyOrders = catchAsync(async (req, res) => {
             .json({ success: false, message: "وضعیت سفارش نامعتبر است" });
     }
 
+    res.set("Cache-Control", "no-store");
+
+    // سفارش‌های قدیمی بدون شماره، همین‌جا یک‌بار شماره می‌گیرند
+    const noNumber = {
+        $or: [{ orderNumber: { $exists: false } }, { orderNumber: null }],
+    };
+    const missing = await Order.find({ user: req.user._id, ...noNumber })
+        .sort({ createdAt: 1 })
+        .select("_id")
+        .lean();
+
+    for (const o of missing) {
+        const counter = await Counter.findOneAndUpdate(
+            { _id: "order" },
+            { $inc: { seq: 1 } },
+            { new: true, upsert: true },
+        );
+        await Order.updateOne(
+            { _id: o._id, ...noNumber },
+            { $set: { orderNumber: 100000 + counter.seq } },
+        );
+    }
+
     const filter = { user: req.user._id, status: { $in: statuses } };
 
-    // جستجو: بر اساس شناسه‌ی سفارش یا نام محصولات داخل سفارش
+    // جستجو: بر اساس شماره سفارش، شناسه‌ی سفارش یا نام محصولات داخل سفارش
     if (q && q.trim()) {
         const term = q.trim();
         const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
         const or = [{ "items.name": { $regex: safe, $options: "i" } }];
+        if (/^\d+$/.test(term)) or.push({ orderNumber: Number(term) });
         if (mongoose.isValidObjectId(term)) or.push({ _id: term });
 
         filter.$or = or;
@@ -128,47 +148,13 @@ exports.getMyOrders = catchAsync(async (req, res) => {
 
     const orders = await Order.find(filter)
         .select(
-            "items shippingAddress paymentMethod isPaid paidAt itemsPrice shippingPrice totalPrice status createdAt",
+            "orderNumber items shippingAddress paymentMethod isPaid paidAt itemsPrice shippingPrice totalPrice status createdAt",
         )
         .sort({ createdAt: -1 })
         .lean();
 
     res.json({ success: true, count: orders.length, orders });
 });
-
-
-// ---------- نظرهای من ----------
-
-// GET /api/users/me/reviews
-exports.getMyReviews = catchAsync(async (req, res) => {
-    const count = (f) => ({
-        $cond: [{ $isArray: f }, { $size: f }, { $ifNull: [f, 0] }],
-    });
-
-    const reviews = await Product.aggregate([
-        { $match: { "reviews.user": req.user._id } },
-        { $unwind: "$reviews" },
-        { $match: { "reviews.user": req.user._id } },
-        {
-            $project: {
-                _id: "$reviews._id",
-                productId: "$_id",
-                productName: "$name",
-                productImage: { $ifNull: [{ $arrayElemAt: ["$images", 0] }, "$image"] },
-                rating: "$reviews.rating",
-                comment: "$reviews.comment",
-                isAnonymous: "$reviews.isAnonymous",
-                likes: count("$reviews.likes"),
-                dislikes: count("$reviews.dislikes"),
-                createdAt: "$reviews.createdAt",
-            },
-        },
-        { $sort: { createdAt: -1 } },
-    ]);
-
-    res.json({ success: true, reviews });
-});
-
 // ---------- آدرس‌ها ----------
 
 // GET /api/users/me/addresses

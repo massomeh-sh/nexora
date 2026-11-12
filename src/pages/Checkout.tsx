@@ -44,7 +44,7 @@ function CheckoutPage() {
   const dispatch = useDispatch();
 
   const { mutateAsync } = useMutation({
-    mutationKey: ["myOrders"],
+    mutationKey: ["profile"],
     mutationFn: createOrder,
   });
 

@@ -7,7 +7,7 @@ import { phoneNumberFormatter } from "@/utils/phoneNumberFormatter";
 import { priceFormatter } from "@/utils/priceFormatter";
 import { MdKeyboardArrowDown, MdOutlineCancel } from "react-icons/md";
 import { FaCheck } from "react-icons/fa";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import OrderItemCard from "@/components/order/OrderItemCard";
 import DotsSpinner from "@/UI/DotsSpinner";
 import OrderConfirmationModal from "@/components/order/OrderConfirmationModal";
@@ -66,7 +66,9 @@ function OrderDetailsPage() {
         <div className="flex items-center gap-4 border-b border-light-gray pb-6 px-8">
           <p className="space-x-3">
             <span>کد پیگیری سفارش</span>
-            <span className="text-black">{orderDetails._id}</span>
+            <span className="text-black">
+              {orderDetails.orderNumber ?? orderDetails._id}
+            </span>
           </p>
 
           <span>•</span>

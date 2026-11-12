@@ -18,7 +18,6 @@ const orderItemSchema = new mongoose.Schema({
 
     reviewed: { type: Boolean, default: false },
     cancelled: { type: Boolean, default: false },
-
 });
 
 const orderSchema = new mongoose.Schema(
@@ -28,6 +27,7 @@ const orderSchema = new mongoose.Schema(
             ref: 'User',
             required: true,
         },
+        orderNumber: { type: Number, unique: true, sparse: true },
         items: [orderItemSchema],
         shippingAddress: {
             fullName: { type: String },
