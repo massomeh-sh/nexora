@@ -20,7 +20,6 @@ function CommentsPage(): JSX.Element {
     MyCommentItem | undefined
   >();
 
-
   const { data, isLoading, isError, error } = useQuery(
     profileGetReviewsOptions(activeTab),
   );
@@ -35,7 +34,9 @@ function CommentsPage(): JSX.Element {
 
   const activeTabDetail = useMemo(() => {
     return reviewTabs.find((t) => t.query === activeTab);
-  }, [reviewTabs]);
+  }, [reviewTabs, activeTab]);
+
+  console.log(activeTabDetail);
 
   const handleUpdateQueryParam = (newTab: ReviewTab) => {
     setSearchParams({ activeTab: newTab });
@@ -44,7 +45,6 @@ function CommentsPage(): JSX.Element {
   const handleEdit = (review: MyCommentItem) => {
     setSelectedReview(review);
   };
-
 
   const ActiveIcon = activeTabDetail?.icon;
 
