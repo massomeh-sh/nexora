@@ -1,15 +1,11 @@
-import type {JSX} from 'react';
+import type { JSX } from "react";
 
 interface UserHistoryProps {
-    // Props here
+  // Props here
 }
 
 function UserHistoryPage({}: UserHistoryProps): JSX.Element {
-    return (
-        <div>
-            UserHistory
-        </div>
-    );
+  return <section>UserHistory</section>;
 }
 
 export default UserHistoryPage;

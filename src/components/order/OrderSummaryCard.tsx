@@ -22,8 +22,6 @@ function OrderSummaryCard({
 }: OrderSummaryCardProps) {
   const Icon = icon;
 
-  console.log(order);
-
   return (
     <Link
       to={`${order._id}`}

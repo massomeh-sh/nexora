@@ -13,14 +13,20 @@ import ProductRating from "@/UI/ProductRating.tsx";
 interface ProductReviewProps {
   // Props here
   product: Product;
+  onEdit: (review: ReviewType | undefined) => void;
 }
 
-function ProductReview({ product }: ProductReviewProps): JSX.Element {
+function ProductReview({ product, onEdit }: ProductReviewProps): JSX.Element {
   const [sortBy, setSortBy] = useState<ReviewSortType>("newest");
 
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const navigate = useNavigate();
   const total: number = product.reviews.length;
+
+  const handleEditStandPoint = (review: ReviewType) => {
+    onEdit(review);
+    window.location.hash = "add-comment";
+  };
 
   const handleAddStandPoint = () => {
     if (!isAuthenticated) {
@@ -28,6 +34,7 @@ function ProductReview({ product }: ProductReviewProps): JSX.Element {
       return;
     }
 
+    onEdit(undefined);
     window.location.hash = "add-comment";
   };
 
@@ -140,6 +147,7 @@ function ProductReview({ product }: ProductReviewProps): JSX.Element {
                       productId={product._id}
                       isAuthenticated={isAuthenticated}
                       reviewData={r}
+                      onEdit={handleEditStandPoint}
                     />
                   </li>
                   {index === sortedReviews.length - 1 && (
@@ -231,6 +239,7 @@ function ProductReview({ product }: ProductReviewProps): JSX.Element {
                       productId={product._id}
                       isAuthenticated={isAuthenticated}
                       reviewData={r}
+                      onEdit={handleEditStandPoint}
                     />
                   </li>
                 </ul>

@@ -1,11 +1,7 @@
-import type {JSX} from 'react';
+import type { JSX } from "react";
 
-    function AddressesPage(): JSX.Element {
-      return (
-        <div>
-          Addresses
-        </div>
-      );
-    }
+function AddressesPage(): JSX.Element {
+  return <section>Addresses</section>;
+}
 
-    export default AddressesPage;
+export default AddressesPage;

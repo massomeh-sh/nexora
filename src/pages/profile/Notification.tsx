@@ -1,11 +1,7 @@
-import type {JSX} from 'react';
+import type { JSX } from "react";
 
 function NotificationPage(): JSX.Element {
-    return (
-        <div>
-            Notification
-        </div>
-    );
+  return <section>Notification</section>;
 }
 
 export default NotificationPage;

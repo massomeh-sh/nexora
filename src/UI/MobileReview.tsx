@@ -10,12 +10,14 @@ interface MobileReviewProps {
   productId: string;
   reviewData: ReviewType;
   isAuthenticated: boolean;
+  onEdit: (review: ReviewType) => void;
 }
 
 function MobileReview({
   productId,
   reviewData,
   isAuthenticated,
+  onEdit,
 }: MobileReviewProps): JSX.Element {
   const { mutate, isPending } = useReactToComment(productId);
 
@@ -51,6 +53,14 @@ function MobileReview({
           isPending={isPending}
           handleReact={handleReact}
         />
+        {isAuthenticated && (
+          <button
+            onClick={() => onEdit(reviewData)}
+            className="text-primary-blue text-sm cursor-pointer"
+          >
+            ویرایش دیدگاه
+          </button>
+        )}
       </div>
     </div>
   );

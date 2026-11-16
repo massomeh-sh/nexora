@@ -11,8 +11,12 @@ router.put('/me', c.updateMe);
 router.put('/me/password', c.changePassword);
 router.get('/me/summary', c.getSummary);
 
+
 router.get('/me/orders', c.getMyOrders);
 router.get('/me/reviews', c.getMyReviews);
+router.put('/me/reviews/:reviewId', c.updateMyReview);
+router.delete('/me/reviews/:reviewId', c.deleteMyReview);
+
 
 router.get('/me/addresses', c.getAddresses);
 router.post('/me/addresses', c.addAddress);

@@ -3,6 +3,9 @@ const User = require("../models/User");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const Counter = require("../models/Counter");
+const Wishlist = require("../models/Wishlist");
+const WISHLIST_POPULATE_FIELDS =
+    "name slug images price discountPrice countInStock";
 
 const catchAsync = (fn) => (req, res, next) =>
     Promise.resolve(fn(req, res, next)).catch(next);
@@ -22,6 +25,14 @@ const ADDRESS_FIELDS = [
     "postalCode",
     "isDefault",
 ];
+
+const hasDiscount = (p) =>
+    p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price;
+
+const finalPrice = (p) => (hasDiscount(p) ? p.discountPrice : p.price || 0);
+
+const discountPercent = (p) =>
+    hasDiscount(p) ? Math.round((1 - p.discountPrice / p.price) * 100) : 0;
 
 // ---------- حساب کاربری ----------
 
@@ -74,7 +85,7 @@ exports.getSummary = catchAsync(async (req, res) => {
     const byStatus = rows.reduce((acc, r) => ({ ...acc, [r._id]: r.count }), {});
     const n = (s) => byStatus[s] || 0;
 
-    const user = await User.findById(req.user._id).select("wishlist");
+    const wishlist = await Wishlist.findOne({ user: req.user._id }).lean();
 
     res.json({
         success: true,
@@ -83,7 +94,7 @@ exports.getSummary = catchAsync(async (req, res) => {
             ordersDelivered: n("delivered"),
             ordersCancelled: n("cancelled"),
             ordersReturned: n("returned"),
-            wishlistCount: user.wishlist.length,
+            wishlistCount: wishlist ? wishlist.products.length : 0,
         },
     });
 });
@@ -209,10 +220,40 @@ exports.deleteAddress = catchAsync(async (req, res) => {
 
 // ---------- علاقه‌مندی‌ها ----------
 
-// GET /api/users/me/wishlist
+// GET /api/users/me/wishlist?sort=newest|cheapest|expensive
 exports.getWishlist = catchAsync(async (req, res) => {
-    const user = await User.findById(req.user._id).populate("wishlist");
-    res.json({ success: true, wishlist: user.wishlist });
+    const { sort = "newest" } = req.query;
+
+    if (!["newest", "cheapest", "expensive"].includes(sort)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "نوع مرتب‌سازی نامعتبر است" });
+    }
+
+    const wishlist = await Wishlist.findOne({ user: req.user._id })
+        .populate("products", WISHLIST_POPULATE_FIELDS)
+        .lean();
+
+    // محصولاتی که بعداً از فروشگاه حذف شده‌اند null می‌شوند، پس حذفشان می‌کنیم
+    let products = (wishlist ? wishlist.products : [])
+        .filter(Boolean)
+        .map((p) => ({
+            ...p,
+            finalPrice: finalPrice(p),
+            discountPercent: discountPercent(p),
+        }));
+
+    if (sort === "cheapest") {
+        products.sort((a, b) => a.finalPrice - b.finalPrice);
+    } else if (sort === "expensive") {
+        products.sort((a, b) => b.finalPrice - a.finalPrice);
+    } else {
+        // newest: آخرین محصولِ اضافه‌شده اول
+        products.reverse();
+    }
+
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, wishlist: products });
 });
 
 // POST /api/users/me/wishlist/:productId  (اگر بود حذف، اگر نبود اضافه)
@@ -224,11 +265,16 @@ exports.toggleWishlist = catchAsync(async (req, res) => {
             .json({ success: false, message: "شناسه محصول نامعتبر است" });
     }
 
-    const user = await User.findById(req.user._id);
-    const exists = user.wishlist.some((id) => id.toString() === productId);
-    if (exists) user.wishlist.pull(productId);
-    else user.wishlist.push(productId);
+    const wishlist = await Wishlist.findOneAndUpdate(
+        { user: req.user._id },
+        { $setOnInsert: { user: req.user._id, products: [] } },
+        { new: true, upsert: true },
+    );
 
-    await user.save();
-    res.json({ success: true, added: !exists, wishlist: user.wishlist });
+    const exists = wishlist.products.some((id) => id.toString() === productId);
+    if (exists) wishlist.products.pull(productId);
+    else wishlist.products.push(productId);
+
+    await wishlist.save();
+    res.json({ success: true, added: !exists, wishlist: wishlist.products });
 });

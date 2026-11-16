@@ -23,7 +23,6 @@ import ProductSharingModal from "@/components/product/ProductSharingModal.tsx";
 import { useDispatch } from "react-redux";
 import MenuSidebar from "../components/MenuSidebar.tsx";
 import FilterBottomSheet from "@/components/product/FilterBottomSheet.tsx";
-import OrderConfirmationModal from "@/components/order/OrderConfirmationModal.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();

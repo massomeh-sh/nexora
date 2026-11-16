@@ -11,12 +11,14 @@ interface UserReviewProps {
   productId: string;
   reviewData: ReviewType;
   isAuthenticated: boolean;
+  onEdit: (review: ReviewType) => void;
 }
 
 function Review({
   reviewData,
   isAuthenticated,
   productId,
+  onEdit,
 }: UserReviewProps): JSX.Element {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -145,6 +147,15 @@ function Review({
                   </svg>
 
                   <span className="text-darkest-gray">گزارش این دیدگاه</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setShowDropdown(false);
+                    onEdit(reviewData);
+                  }}
+                  className="w-full py-3 hover:bg-lightest-gray cursor-pointer"
+                >
+                  ویرایش دیدگاه
                 </button>
               </div>
             )}

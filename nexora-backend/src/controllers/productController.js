@@ -295,9 +295,6 @@ const getProductById = asyncHandler(async (req, res) => {
 // @desc    ثبت نظر و امتیاز برای محصول
 // @route   POST /api/products/:id/reviews
 // @access  Private
-// @desc    ثبت نظر و امتیاز برای محصول
-// @route   POST /api/products/:id/reviews
-// @access  Private
 const createProductReview = asyncHandler(async (req, res) => {
     const { rating, comment, isAnonymous } = req.body;
 

@@ -3,6 +3,10 @@ const User = require("../models/User");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const Counter = require("../models/Counter");
+const Wishlist = require("../models/Wishlist");
+
+const WISHLIST_POPULATE_FIELDS =
+    "name images price discountPrice stock unit brand rating numReviews description shortDescription variants";
 
 const catchAsync = (fn) => (req, res, next) =>
     Promise.resolve(fn(req, res, next)).catch(next);
@@ -22,6 +26,12 @@ const ADDRESS_FIELDS = [
     "postalCode",
     "isDefault",
 ];
+
+// قیمت نهایی محصول (اگر تخفیف معتبر داشت، قیمت با تخفیف)
+const finalPrice = (p) =>
+    p.discountPrice && p.discountPrice > 0 && p.discountPrice < p.price
+        ? p.discountPrice
+        : p.price || 0;
 
 // ---------- حساب کاربری ----------
 
@@ -72,7 +82,9 @@ exports.getSummary = catchAsync(async (req, res) => {
     const byStatus = rows.reduce((acc, r) => ({ ...acc, [r._id]: r.count }), {});
     const n = (s) => byStatus[s] || 0;
 
-    const user = await User.findById(req.user._id).select("wishlist");
+    const wishlist = await Wishlist.findOne({ user: req.user._id }).select(
+        "products",
+    );
 
     res.json({
         success: true,
@@ -81,7 +93,7 @@ exports.getSummary = catchAsync(async (req, res) => {
             ordersDelivered: n("delivered"),
             ordersCancelled: n("cancelled"),
             ordersReturned: n("returned"),
-            wishlistCount: user.wishlist.length,
+            wishlistCount: wishlist ? wishlist.products.length : 0,
         },
     });
 });
@@ -153,36 +165,217 @@ exports.getMyOrders = catchAsync(async (req, res) => {
     res.json({ success: true, count: orders.length, orders });
 });
 
+
 // ---------- نظرهای من ----------
 
-// GET /api/users/me/reviews
-exports.getMyReviews = catchAsync(async (req, res) => {
-    const count = (f) => ({
-        $cond: [{ $isArray: f }, { $size: f }, { $ifNull: [f, 0] }],
-    });
+const REVIEW_TABS = ["pending", "comments", "questions"];
 
-    const reviews = await Product.aggregate([
-        { $match: { "reviews.user": req.user._id } },
-        { $unwind: "$reviews" },
-        { $match: { "reviews.user": req.user._id } },
+// GET /api/users/me/reviews?activeTab=pending|comments|questions
+exports.getMyReviews = catchAsync(async (req, res) => {
+    const { activeTab = "pending" } = req.query;
+
+    if (!REVIEW_TABS.includes(activeTab)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "تب نامعتبر است" });
+    }
+
+    res.set("Cache-Control", "no-store");
+    const userId = req.user._id;
+
+    // تب «در انتظار ثبت نظر»: محصولات سفارش‌های تحویل‌شده که هنوز نظر نداده
+    if (activeTab === "pending") {
+        const orders = await Order.find({ user: userId, status: "delivered" })
+            .select("items.product")
+            .lean();
+
+        const productIds = [
+            ...new Set(
+                orders.flatMap((o) =>
+                    o.items
+                        .map((i) => (i.product ? i.product.toString() : null))
+                        .filter(Boolean),
+                ),
+            ),
+        ];
+
+        const products = await Product.find({
+            _id: { $in: productIds },
+            "reviews.user": { $ne: userId },
+        })
+            .select("name images")
+            .lean();
+
+        const items = products.map((p) => ({
+            productId: p._id,
+            productName: p.name,
+            productImage: p.images && p.images.length ? p.images[0] : null,
+        }));
+
+        return res.json({ success: true, activeTab, count: items.length, items });
+    }
+
+    // تب «نظرها»: نظرهایی که کاربر ثبت کرده
+    if (activeTab === "comments") {
+        const count = (f) => ({
+            $cond: [{ $isArray: f }, { $size: f }, { $ifNull: [f, 0] }],
+        });
+
+        const items = await Product.aggregate([
+            { $match: { "reviews.user": userId } },
+            { $unwind: "$reviews" },
+            { $match: { "reviews.user": userId } },
+            {
+                $project: {
+                    _id: "$reviews._id",
+                    productId: "$_id",
+                    productName: "$name",
+                    productImage: { $arrayElemAt: ["$images", 0] },
+                    rating: "$reviews.rating",
+                    comment: "$reviews.comment",
+                    isAnonymous: "$reviews.isAnonymous",
+                    likes: count("$reviews.likes"),
+                    dislikes: count("$reviews.dislikes"),
+                    createdAt: "$reviews.createdAt",
+                },
+            },
+            { $sort: { createdAt: -1 } },
+        ]);
+
+        return res.json({ success: true, activeTab, count: items.length, items });
+    }
+
+    // تب «پرسش‌ها»: پرسش‌هایی که کاربر پرسیده (داخل Product.questions)
+    const items = await Product.aggregate([
+        { $match: { "questions.user": userId } },
+        { $unwind: "$questions" },
+        { $match: { "questions.user": userId } },
         {
             $project: {
-                _id: "$reviews._id",
+                _id: "$questions._id",
                 productId: "$_id",
                 productName: "$name",
-                productImage: { $ifNull: [{ $arrayElemAt: ["$images", 0] }, "$image"] },
-                rating: "$reviews.rating",
-                comment: "$reviews.comment",
-                isAnonymous: "$reviews.isAnonymous",
-                likes: count("$reviews.likes"),
-                dislikes: count("$reviews.dislikes"),
-                createdAt: "$reviews.createdAt",
+                productImage: { $arrayElemAt: ["$images", 0] },
+                question: "$questions.question",
+                answer: "$questions.answer",
+                createdAt: "$questions.createdAt",
             },
         },
         { $sort: { createdAt: -1 } },
     ]);
 
-    res.json({ success: true, reviews });
+    res.json({ success: true, activeTab, count: items.length, items });
+});
+
+// ---------- ویرایش و حذف نظر ----------
+
+const countOf = (v) => (Array.isArray(v) ? v.length : v || 0);
+
+// میانگین امتیاز و تعداد نظرهای محصول را دوباره حساب می‌کند
+const recalcProductRating = (product) => {
+    const total = product.reviews.length;
+    const sum = product.reviews.reduce((acc, r) => acc + (r.rating || 0), 0);
+    product.numReviews = total;
+    product.rating = total ? Math.round((sum / total) * 10) / 10 : 0;
+};
+
+// محصولی را پیدا می‌کند که نظر مورد نظر متعلق به همین کاربر در آن است
+const findProductByMyReview = (reviewId, userId) =>
+    Product.findOne({
+        reviews: { $elemMatch: { _id: reviewId, user: userId } },
+    });
+
+// PUT /api/users/me/reviews/:reviewId   body: { rating, comment, isAnonymous }
+exports.updateMyReview = catchAsync(async (req, res) => {
+    const { reviewId } = req.params;
+    if (!mongoose.isValidObjectId(reviewId)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "شناسه نظر نامعتبر است" });
+    }
+
+    const data = pick(req.body, ["rating", "comment", "isAnonymous"]);
+
+    if (data.rating !== undefined) {
+        data.rating = Number(data.rating);
+        if (!Number.isInteger(data.rating) || data.rating < 1 || data.rating > 5) {
+            return res.status(400).json({
+                success: false,
+                message: "امتیاز باید عددی بین ۱ تا ۵ باشد",
+            });
+        }
+    }
+
+    if (data.comment !== undefined) {
+        if (typeof data.comment !== "string") {
+            return res
+                .status(400)
+                .json({ success: false, message: "متن نظر نامعتبر است" });
+        }
+        data.comment = data.comment.trim();
+    }
+
+    if (data.isAnonymous !== undefined) {
+        data.isAnonymous = Boolean(data.isAnonymous);
+    }
+
+    if (Object.keys(data).length === 0) {
+        return res
+            .status(400)
+            .json({ success: false, message: "چیزی برای ویرایش ارسال نشده" });
+    }
+
+    const product = await findProductByMyReview(reviewId, req.user._id);
+    if (!product) {
+        return res
+            .status(404)
+            .json({ success: false, message: "نظر پیدا نشد" });
+    }
+
+    const review = product.reviews.id(reviewId);
+    review.set(data);
+    recalcProductRating(product);
+    await product.save({ validateModifiedOnly: true });
+
+    res.json({
+        success: true,
+        review: {
+            _id: review._id,
+            productId: product._id,
+            productName: product.name,
+            productImage:
+                product.images && product.images.length ? product.images[0] : null,
+            rating: review.rating,
+            comment: review.comment,
+            isAnonymous: review.isAnonymous,
+            likes: countOf(review.likes),
+            dislikes: countOf(review.dislikes),
+            createdAt: review.createdAt,
+        },
+    });
+});
+
+// DELETE /api/users/me/reviews/:reviewId
+exports.deleteMyReview = catchAsync(async (req, res) => {
+    const { reviewId } = req.params;
+    if (!mongoose.isValidObjectId(reviewId)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "شناسه نظر نامعتبر است" });
+    }
+
+    const product = await findProductByMyReview(reviewId, req.user._id);
+    if (!product) {
+        return res
+            .status(404)
+            .json({ success: false, message: "نظر پیدا نشد" });
+    }
+
+    product.reviews.pull(reviewId);
+    recalcProductRating(product);
+    await product.save({ validateModifiedOnly: true });
+
+    res.json({ success: true, message: "نظر حذف شد", reviewId });
 });
 
 // ---------- آدرس‌ها ----------
@@ -239,10 +432,36 @@ exports.deleteAddress = catchAsync(async (req, res) => {
 
 // ---------- علاقه‌مندی‌ها ----------
 
-// GET /api/users/me/wishlist
+// GET /api/users/me/wishlist?sort=newest|cheapest|expensive
 exports.getWishlist = catchAsync(async (req, res) => {
-    const user = await User.findById(req.user._id).populate("wishlist");
-    res.json({ success: true, wishlist: user.wishlist });
+
+    const SORT_ALIASES = {
+        newest: "newest",
+        cheapest: "cheapest",
+        expensive: "expensive",
+        price_asc: "cheapest",
+        price_desc: "expensive",
+    };
+    const sort = SORT_ALIASES[req.query.sort] || "newest";
+
+    const wishlist = await Wishlist.findOne({ user: req.user._id })
+        .populate("products", WISHLIST_POPULATE_FIELDS)
+        .lean();
+
+    // محصولاتی که بعداً از فروشگاه حذف شده‌اند null می‌شوند، پس حذفشان می‌کنیم
+    let products = (wishlist ? wishlist.products : []).filter(Boolean);
+
+    if (sort === "cheapest") {
+        products = [...products].sort((a, b) => finalPrice(a) - finalPrice(b));
+    } else if (sort === "expensive") {
+        products = [...products].sort((a, b) => finalPrice(b) - finalPrice(a));
+    } else {
+        // newest: آخرین محصولِ اضافه‌شده اول
+        products = [...products].reverse();
+    }
+
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, wishlist: products });
 });
 
 // POST /api/users/me/wishlist/:productId  (اگر بود حذف، اگر نبود اضافه)
@@ -254,11 +473,33 @@ exports.toggleWishlist = catchAsync(async (req, res) => {
             .json({ success: false, message: "شناسه محصول نامعتبر است" });
     }
 
-    const user = await User.findById(req.user._id);
-    const exists = user.wishlist.some((id) => id.toString() === productId);
-    if (exists) user.wishlist.pull(productId);
-    else user.wishlist.push(productId);
+    const product = await Product.findById(productId);
+    if (!product) {
+        return res
+            .status(404)
+            .json({ success: false, message: "محصول یافت نشد" });
+    }
 
-    await user.save();
-    res.json({ success: true, added: !exists, wishlist: user.wishlist });
+    let wishlist = await Wishlist.findOne({ user: req.user._id });
+    if (!wishlist) {
+        wishlist = new Wishlist({ user: req.user._id, products: [] });
+    }
+
+    const exists = wishlist.products.some((id) => id.toString() === productId);
+    if (exists) {
+        wishlist.products = wishlist.products.filter(
+            (id) => id.toString() !== productId,
+        );
+    } else {
+        wishlist.products.push(productId);
+    }
+
+    await wishlist.save();
+    await wishlist.populate("products", WISHLIST_POPULATE_FIELDS);
+
+    res.json({
+        success: true,
+        added: !exists,
+        wishlist: wishlist.products.filter(Boolean),
+    });
 });

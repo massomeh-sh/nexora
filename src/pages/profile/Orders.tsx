@@ -108,72 +108,74 @@ function OrdersPage(): JSX.Element {
 
   if (searchIsOpen) {
     return (
-      <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-        <div className="flex items-center pb-3 border-b border-primary-blue">
-          <button type="submit" aria-hidden className="">
-            <CiSearch size={25} />
-          </button>
-          <input
-            name="search"
-            ref={inputRef}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-2 caret-primary-blue outline-none "
-            placeholder="عنوان کالا یا شماره سفارش"
-          />
-          <button type="button" onClick={handleCloseSearch}>
-            <IoIosCloseCircle size={25} className="" />
-          </button>
-        </div>
+      <section>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+          <div className="flex items-center pb-3 border-b border-primary-blue">
+            <button type="submit" aria-hidden className="">
+              <CiSearch size={25} />
+            </button>
+            <input
+              name="search"
+              ref={inputRef}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-2 caret-primary-blue outline-none "
+              placeholder="عنوان کالا یا شماره سفارش"
+            />
+            <button type="button" onClick={handleCloseSearch}>
+              <IoIosCloseCircle size={25} className="" />
+            </button>
+          </div>
 
-        <div>
-          {!searchTerm ? (
-            <span className="block my-20">
-              <SearchIcon className="w-full" />
-            </span>
-          ) : isLoading ? (
-            <DotsSpinner />
-          ) : orderIsEmpty ? (
-            <div className="flex flex-col gap-5 items-center justify-center">
-              <EyeBallCameraIcon />
-              <div className="flex gap-5 items-start border border-light-gray py-4 px-6 w-sm rounded-lg">
-                <FaCircleExclamation color="#FFBF00" className="mt-1.5" />
-                <div>
-                  <p className="text-lg text-dark-blue">
-                    کالایی با این مشخصات پیدا نکردیم
-                  </p>
-                  <span className="text-sm text-dark-gray">
-                    پیشنهاد میکنیم فیلتر ها را تغییر دهید
-                  </span>
+          <div>
+            {!searchTerm ? (
+              <span className="block my-20">
+                <SearchIcon className="w-full" />
+              </span>
+            ) : isLoading ? (
+              <DotsSpinner />
+            ) : orderIsEmpty ? (
+              <div className="flex flex-col gap-5 items-center justify-center">
+                <EyeBallCameraIcon />
+                <div className="flex gap-5 items-start border border-light-gray py-4 px-6 w-sm rounded-lg">
+                  <FaCircleExclamation color="#FFBF00" className="mt-1.5" />
+                  <div>
+                    <p className="text-lg text-dark-blue">
+                      کالایی با این مشخصات پیدا نکردیم
+                    </p>
+                    <span className="text-sm text-dark-gray">
+                      پیشنهاد میکنیم فیلتر ها را تغییر دهید
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <ul className="flex flex-col gap-4">
-              {ordersData?.orders.map((o) => {
-                const discountPrice = calcOrderDiscount(o.items);
+            ) : (
+              <ul className="flex flex-col gap-4">
+                {ordersData?.orders.map((o) => {
+                  const discountPrice = calcOrderDiscount(o.items);
 
-                return (
-                  <li key={o._id}>
-                    <OrderSummaryCard
-                      order={o}
-                      icon={activeTabDetail.icon}
-                      title={activeTabDetail.label}
-                      className={activeTabDetail.className}
-                      discountPrice={discountPrice}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </form>
+                  return (
+                    <li key={o._id}>
+                      <OrderSummaryCard
+                        order={o}
+                        icon={activeTabDetail.icon}
+                        title={activeTabDetail.label}
+                        className={activeTabDetail.className}
+                        discountPrice={discountPrice}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </form>
+      </section>
     );
   }
 
   return (
-    <>
+    <section>
       {!searchIsOpen && (
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between">
@@ -194,7 +196,7 @@ function OrdersPage(): JSX.Element {
                 <li key={s.id}>
                   <button
                     onClick={() => handleUpdateQueryParam(s.query)}
-                    className={`relative flex items-center gap-1 ${selectedTab ? "-translate-y-1 after:absolute after:w-full after:h-1.5 after:rounded-b-2xl after:bg-primary-blue after:-bottom-5 after:inset-x-0 text-primary-blue font-semibold " : "text-dark-gray translate-y-0"} cursor-pointer`}
+                    className={`relative flex items-center gap-1 ${selectedTab ? "profile-tab" : "text-dark-gray translate-y-0"} cursor-pointer`}
                   >
                     <span>{s.label}</span>
                     <span
@@ -243,7 +245,7 @@ function OrdersPage(): JSX.Element {
           )}
         </div>
       )}
-    </>
+    </section>
   );
 }
 

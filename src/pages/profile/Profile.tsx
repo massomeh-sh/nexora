@@ -20,7 +20,9 @@ function ProfilePage(): JSX.Element {
 
   useEffect(() => {
     if (isError) {
-      toast.error(error.message);
+      toast.error(error?.message || "خطا در دریافت سفارش ها", {
+        id: "orderDetails-error",
+      });
     }
   }, [isError, error]);
 
@@ -60,7 +62,7 @@ function ProfilePage(): JSX.Element {
   ];
 
   return (
-    <div className="flex flex-col gap-10">
+    <section className="flex flex-col gap-10">
       <div className="flex items-center justify-between">
         <h1 className="text-lg font-semibold border-b-3 border-primary-blue w-fit pb-3">
           سفارش های من
@@ -94,7 +96,7 @@ function ProfilePage(): JSX.Element {
           );
         })}
       </ul>
-    </div>
+    </section>
   );
 }
 
