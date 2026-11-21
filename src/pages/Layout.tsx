@@ -23,6 +23,7 @@ import ProductSharingModal from "@/components/product/ProductSharingModal.tsx";
 import { useDispatch } from "react-redux";
 import MenuSidebar from "../components/MenuSidebar.tsx";
 import FilterBottomSheet from "@/components/product/FilterBottomSheet.tsx";
+import AddAddressModal from "@/components/address/AddAddressModal.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();
@@ -112,6 +113,7 @@ function LayoutPage(): JSX.Element {
       <QuickViewModal key={selectedProduct?._id} />
       <ProductSharingModal key={currentModal} />
       <WishlistConfirmationModal />
+      <AddAddressModal />
       <CartConfirmationModal />
       <main className="px-36 py-8 max-lg:px-6">
         <Outlet />

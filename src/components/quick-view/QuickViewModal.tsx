@@ -15,6 +15,7 @@ import UpdateQuantity from "../../UI/UpdateQuantity.tsx";
 import { useDispatch } from "react-redux";
 import { useSelectedVariant } from "@/hooks/useSelectedVariant.ts";
 import ProductColors from "@/components/product/ProductColors.tsx";
+import { IoClose } from "react-icons/io5";
 
 function QuickViewModal() {
   const currentModal = useAppSelector((state) => state.ui.currentModal);
@@ -77,23 +78,7 @@ function QuickViewModal() {
           onClick={() => dispatch(hideModal())}
           className="absolute bg-primary-blue text-white top-2 left-2 p-1.5 max-lg:p-0.5 cursor-pointer z-10"
         >
-          <svg
-            className="w-5 h-5"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M6 18 17.94 6M18 18 6.06 6"
-            />
-          </svg>
+          <IoClose size={25} />
         </button>
         <ModalProductImages product={displayProduct} key={displayProduct._id} />
         <div className="w-1/2 max-md:w-full flex flex-col gap-4 px-2">

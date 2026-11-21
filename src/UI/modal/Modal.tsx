@@ -1,46 +1,53 @@
-import * as React from 'react';
-import {type JSX, useEffect, useRef} from 'react';
-import {createPortal} from "react-dom";
+import * as React from "react";
+import { type JSX, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 interface ModalProps {
-    // Props here
-    open?: boolean;
-    close?: () => void;
-    className?: string;
-    children: React.ReactNode;
+  // Props here
+  open?: boolean;
+  close?: () => void;
+  className?: string;
+  children: React.ReactNode;
 }
 
-function Modal({open, close, children, className}: ModalProps): JSX.Element {
-    const modalRef = useRef<HTMLDialogElement>(null);
+function Modal({ open, close, children, className }: ModalProps): JSX.Element {
+  const modalRef = useRef<HTMLDialogElement>(null);
 
-    useEffect(() => {
-        const modal = modalRef.current;
-        if (!open || !modal) return;
-        if (open) {
-            modal.showModal()
-        }
-        return () => {
-            modal.close();
-        }
-    }, [modalRef, open]);
-
-    const closeModal = (e: React.MouseEvent<HTMLDialogElement>) => {
-        if (!modalRef.current) return;
-        if (e.target === modalRef.current) {
-            modalRef.current?.close();
-            close?.();
-        } else return;
+  useEffect(() => {
+    const modal = modalRef.current;
+    if (!open || !modal) return;
+    if (open) {
+      modal.showModal();
     }
+    return () => {
+      modal.close();
+    };
+  }, [modalRef, open]);
 
-    const handleCancel = (e: React.MouseEvent<HTMLDialogElement>) => {
-        e.preventDefault();
-        close?.();
-    }
+  const closeModal = (e: React.MouseEvent<HTMLDialogElement>) => {
+    if (!modalRef.current) return;
+    if (e.target === modalRef.current) {
+      modalRef.current?.close();
+      close?.();
+    } else return;
+  };
 
-    return createPortal(<dialog ref={modalRef} onClick={closeModal} onCancel={handleCancel}
-                                className={`overflow-y-auto scrollbar-none border border-gray-200 bg-white outline-none backdrop:h-screen backdrop:bg-black/40 ${className ?? ""}`}>
-        {children}
-    </dialog>, document.getElementById("modal")!)
+  const handleCancel = (e: React.MouseEvent<HTMLDialogElement>) => {
+    e.preventDefault();
+    close?.();
+  };
+
+  return createPortal(
+    <dialog
+      ref={modalRef}
+      onClick={closeModal}
+      onCancel={handleCancel}
+      className={`overflow-y-auto scrollbar-none bg-white outline-none backdrop:h-screen backdrop:bg-black/40 ${className ?? ""}`}
+    >
+      {children}
+    </dialog>,
+    document.getElementById("modal")!,
+  );
 }
 
 export default Modal;

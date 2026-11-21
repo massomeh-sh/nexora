@@ -5,7 +5,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const connectDB = require('./src/config/db');
-const {notFound, errorHandler} = require('./src/middleware/errorHandler');
+const { notFound, errorHandler } = require('./src/middleware/errorHandler');
 
 // اتصال به دیتابیس
 connectDB();
@@ -22,7 +22,7 @@ app.use(
 );
 app.use(cookieParser());
 app.use(express.json());
-app.use(express.urlencoded({extended: true}));
+app.use(express.urlencoded({ extended: true }));
 
 if (process.env.NODE_ENV !== 'production') {
     app.use(morgan('dev'));
@@ -40,9 +40,10 @@ app.use('/api/cart', require('./src/routes/cartRoutes'));
 app.use('/api/wishlist', require('./src/routes/wishlistRoutes'));
 app.use('/api/orders', require('./src/routes/orderRoutes'));
 app.use('/api/users', require('./src/routes/userRoutes'));
+app.use("/api/geo", require("./src/routes/geoRoutes"));
 
 app.get('/api/health', (req, res) => {
-    res.json({success: true, message: 'سرور Kartify بک‌اند فعال است 🚀'});
+    res.json({ success: true, message: 'سرور Kartify بک‌اند فعال است 🚀' });
 });
 
 app.use(notFound);

@@ -36,8 +36,6 @@ function CommentsPage(): JSX.Element {
     return reviewTabs.find((t) => t.query === activeTab);
   }, [reviewTabs, activeTab]);
 
-  console.log(activeTabDetail);
-
   const handleUpdateQueryParam = (newTab: ReviewTab) => {
     setSearchParams({ activeTab: newTab });
   };

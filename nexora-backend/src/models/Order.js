@@ -31,6 +31,7 @@ const orderSchema = new mongoose.Schema(
         items: [orderItemSchema],
         shippingAddress: {
             fullName: { type: String },
+            addressName: { type: String, trim: true, maxlength: 50 },
             province: { type: String, required: true },
             city: { type: String, required: true },
             address: { type: String, required: true },
@@ -52,6 +53,10 @@ const orderSchema = new mongoose.Schema(
             type: String,
             enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'],
             default: 'pending',
+        },
+        position: {
+            lat: Number,
+            lng: Number
         },
     },
     { timestamps: true }

@@ -2,7 +2,7 @@ const asyncHandler = require('express-async-handler');
 const crypto = require('crypto');
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
-const {setTokenCookie, clearTokenCookie} = require('../utils/tokenCookie');
+const { setTokenCookie, clearTokenCookie } = require('../utils/tokenCookie');
 const sendEmail = require('../utils/sendEmail');
 const {
     verificationEmailText,
@@ -14,14 +14,14 @@ const {
 // @route   POST /api/auth/register
 // @access  Public
 const registerUser = asyncHandler(async (req, res) => {
-    const {name, email, phone, password} = req.body;
+    const { name, email, phone, password } = req.body;
 
     if (!name || !email || !password) {
         res.status(400);
         throw new Error('لطفا تمام فیلدهای الزامی را پر کنید');
     }
 
-    let user = await User.findOne({email});
+    let user = await User.findOne({ email });
 
     // اگر کاربر وجود داشته باشد
     if (user) {
@@ -48,7 +48,7 @@ const registerUser = asyncHandler(async (req, res) => {
     // ساخت توکن تایید
     const verificationToken = user.getVerificationToken();
 
-    await user.save({validateBeforeSave: false});
+    await user.save({ validateBeforeSave: false });
 
     const verifyUrl = `${process.env.CLIENT_URL}/auth/verify-email/${verificationToken}`;
 
@@ -68,7 +68,7 @@ const registerUser = asyncHandler(async (req, res) => {
         user.verificationToken = undefined;
         user.verificationTokenExpire = undefined;
 
-        await user.save({validateBeforeSave: false});
+        await user.save({ validateBeforeSave: false });
 
         res.status(500);
 
@@ -96,9 +96,9 @@ const registerUser = asyncHandler(async (req, res) => {
 // @route   POST /api/auth/login
 // @access  Public
 const loginUser = asyncHandler(async (req, res) => {
-    const {email, password} = req.body;
+    const { email, password } = req.body;
 
-    const user = await User.findOne({email}).select('+password');
+    const user = await User.findOne({ email }).select('+password');
 
     if (!user || !(await user.matchPassword(password))) {
         res.status(401);
@@ -130,7 +130,7 @@ const loginUser = asyncHandler(async (req, res) => {
 // @access  Public
 const logoutUser = asyncHandler(async (req, res) => {
     clearTokenCookie(res);
-    res.json({success: true, message: 'با موفقیت خارج شدید'});
+    res.json({ success: true, message: 'با موفقیت خارج شدید' });
 });
 
 // @desc    دریافت اطلاعات کاربر لاگین‌کرده
@@ -144,6 +144,7 @@ const getMe = asyncHandler(async (req, res) => {
             name: user.name,
             email: user.email,
             phone: user.phone,
+            addresses: user.addresses,
         }
     });
 });
@@ -152,9 +153,9 @@ const getMe = asyncHandler(async (req, res) => {
 // @route   POST /api/auth/forgot-password
 // @access  Public
 const forgotPassword = asyncHandler(async (req, res) => {
-    const {email} = req.body;
+    const { email } = req.body;
 
-    const user = await User.findOne({email});
+    const user = await User.findOne({ email });
 
     // به‌عمد پیام موفقیت یکسان برمی‌گردانیم چه ایمیل وجود داشته باشد چه نه،
     // تا کسی نتواند با این endpoint بفهمد چه ایمیل‌هایی در سیستم ثبت‌نام کرده‌اند
@@ -166,7 +167,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
     }
 
     const resetToken = user.getResetPasswordToken();
-    await user.save({validateBeforeSave: false});
+    await user.save({ validateBeforeSave: false });
 
     const resetUrl = `${process.env.CLIENT_URL}/auth/reset-password/${resetToken}`;
 
@@ -174,7 +175,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
         await sendEmail({
             to: user.email,
             subject: 'بازیابی رمز عبور - کارتیفای',
-            text: resetPasswordEmailText({resetUrl}),
+            text: resetPasswordEmailText({ resetUrl }),
         });
 
         res.json({
@@ -185,7 +186,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
         // اگر ارسال ایمیل شکست خورد، توکن را پاک می‌کنیم تا کاربر بتواند دوباره درخواست بدهد
         user.resetPasswordToken = undefined;
         user.resetPasswordExpire = undefined;
-        await user.save({validateBeforeSave: false});
+        await user.save({ validateBeforeSave: false });
 
         res.status(500);
         throw new Error('ارسال ایمیل با خطا مواجه شد، لطفا دوباره تلاش کنید');
@@ -196,7 +197,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
 // @route   PUT /api/auth/reset-password/:token
 // @access  Public
 const resetPassword = asyncHandler(async (req, res) => {
-    const {password} = req.body;
+    const { password } = req.body;
 
     if (!password || password.length < 6) {
         res.status(400);
@@ -211,7 +212,7 @@ const resetPassword = asyncHandler(async (req, res) => {
 
     const user = await User.findOne({
         resetPasswordToken: hashedToken,
-        resetPasswordExpire: {$gt: Date.now()},
+        resetPasswordExpire: { $gt: Date.now() },
     }).select('+resetPasswordToken +resetPasswordExpire');
 
     if (!user) {
@@ -250,7 +251,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
 
     const user = await User.findOne({
         verificationToken: hashedToken,
-        verificationTokenExpire: {$gt: Date.now()},
+        verificationTokenExpire: { $gt: Date.now() },
     }).select('+verificationToken +verificationTokenExpire');
 
     if (!user) {
@@ -268,7 +269,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
     user.isVerified = true;
     user.verificationToken = undefined;
     user.verificationTokenExpire = undefined;
-    await user.save({validateBeforeSave: false});
+    await user.save({ validateBeforeSave: false });
 
     res.json({
         success: true,
@@ -280,19 +281,19 @@ const verifyEmail = asyncHandler(async (req, res) => {
 // @route   POST /api/auth/resend-verification
 // @access  Public
 const resendVerification = asyncHandler(async (req, res) => {
-    const {email} = req.body;
+    const { email } = req.body;
 
-    const user = await User.findOne({email});
+    const user = await User.findOne({ email });
 
     // پیام یکسان برمی‌گردانیم چه ایمیل وجود داشته باشد چه نه (مثل forgot-password)
     const genericMessage = 'اگر این ایمیل در سیستم ثبت‌شده و تایید نشده باشد، ایمیل تایید مجددا ارسال می‌شود';
 
     if (!user || user.isVerified) {
-        return res.json({success: true, message: genericMessage});
+        return res.json({ success: true, message: genericMessage });
     }
 
     const verificationToken = user.getVerificationToken();
-    await user.save({validateBeforeSave: false});
+    await user.save({ validateBeforeSave: false });
 
     const verifyUrl = `${process.env.CLIENT_URL}/auth/verify-email/${verificationToken}`;
 
@@ -300,14 +301,14 @@ const resendVerification = asyncHandler(async (req, res) => {
         await sendEmail({
             to: user.email,
             subject: 'تایید ایمیل - نکسورا',
-            text: resendVerificationEmailText({name: user.name, verifyUrl}),
+            text: resendVerificationEmailText({ name: user.name, verifyUrl }),
         });
 
-        res.json({success: true, message: genericMessage});
+        res.json({ success: true, message: genericMessage });
     } catch (error) {
         user.verificationToken = undefined;
         user.verificationTokenExpire = undefined;
-        await user.save({validateBeforeSave: false});
+        await user.save({ validateBeforeSave: false });
 
         res.status(500);
         throw new Error('ارسال ایمیل با خطا مواجه شد، لطفا دوباره تلاش کنید');

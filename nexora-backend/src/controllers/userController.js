@@ -18,12 +18,14 @@ const pick = (obj, fields) =>
     );
 
 const ADDRESS_FIELDS = [
+    "addressName",
     "receiverName",
     "receiverPhone",
     "province",
     "city",
     "detail",
     "postalCode",
+    "position",
     "isDefault",
 ];
 

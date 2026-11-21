@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BreadCrumbs from "@/UI/BreadCrumbs.tsx";
 import type { BreadCrumbsItem } from "@/types/breadCrumbsItem.ts";
 import { useAppSelector } from "@/hooks/useAppSelector.ts";
@@ -9,7 +9,6 @@ import { IoIosArrowDown } from "react-icons/io";
 import CheckoutProductCart from "@/components/order/CheckoutProductCart.tsx";
 import { HiOutlineExclamationCircle } from "react-icons/hi2";
 import FormInput from "@/UI/form/FormInput.tsx";
-import AddressSelects from "@/components/order/AddressSelects.tsx";
 import { PAYMENT_METHODS } from "@/constants/paymentMethods.ts";
 import {
   FREE_SHIPPING_THRESHOLD,
@@ -17,7 +16,12 @@ import {
 } from "@/constants/freeShipping.ts";
 import { Link, useLocation, useNavigate } from "react-router";
 import EmptyCheckout from "@/components/order/EmptyCheckout.tsx";
-import { type SubmitHandler, useForm, useWatch } from "react-hook-form";
+import {
+  Controller,
+  type SubmitHandler,
+  useForm,
+  useWatch,
+} from "react-hook-form";
 import DotsSpinner from "@/UI/DotsSpinner.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createOrderSchema } from "@/schema";
@@ -29,6 +33,12 @@ import { useDispatch } from "react-redux";
 import { useClearCart } from "@/hooks/useClearCart.ts";
 import TicketCard from "@/UI/TicketCard.tsx";
 import { toast } from "sonner";
+import ComboboxField from "@/UI/form/ComboBoField";
+import {
+  getCityOptions,
+  provinceOptions,
+  provinces,
+} from "@/constants/iranLocations";
 
 export type FormFields = z.infer<typeof createOrderSchema>;
 
@@ -44,7 +54,7 @@ function CheckoutPage() {
   const dispatch = useDispatch();
 
   const { mutateAsync } = useMutation({
-    mutationKey: ["profile"],
+    mutationKey: ["profile", "addresses"],
     mutationFn: createOrder,
   });
 
@@ -60,13 +70,19 @@ function CheckoutPage() {
     formState: { errors, isSubmitting },
   } = useForm<FormFields>({
     defaultValues: {
-      name: userData.name ?? "",
+      fullName: userData.name ?? "",
       phone: userData.phone ?? "",
       paymentMethod: "zarinpal",
+      province: "",
+      city: "",
       ...(location.state?.formData ?? {}),
     },
     resolver: zodResolver(createOrderSchema),
   });
+
+  const provincesList = provinces.map(provinceOptions);
+  const selectedProvince = useWatch({ control, name: "province" });
+  const citiesList = getCityOptions(selectedProvince ?? "");
 
   const paymentMethod = useWatch({ control, name: "paymentMethod" });
   const current =
@@ -87,15 +103,16 @@ function CheckoutPage() {
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     const payload = {
       shippingAddress: {
-        fullName: data.name,
+        fullName: data.fullName,
+        addressName: data.addressName,
         receiverPhone: data.phone,
         province: data.province,
         city: data.city,
         postalCode: data.postCode,
-        address: data.address,
+        detail: data.detail,
       },
       paymentMethod: data.paymentMethod,
-      note: data.notes,
+      note: data.note,
     };
     try {
       const res = await mutateAsync(payload);
@@ -112,6 +129,7 @@ function CheckoutPage() {
     } catch (error) {
       const message =
         error instanceof ApiError ? error.message : "خطایی رخ داد";
+
       toast.error(message);
       navigate("/payment/result?status=failed", {
         replace: true,
@@ -226,13 +244,15 @@ function CheckoutPage() {
 
         <form
           id="checkout-form"
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit, (errors) =>
+            console.log("validationErrors", errors),
+          )}
           className="grid grid-cols-2 max-md:grid-cols-1 gap-x-5 gap-y-8 mt-6"
         >
           <FormInput
-            {...register("name")}
-            error={errors?.name?.message}
-            id="name"
+            {...register("fullName")}
+            error={errors?.fullName?.message}
+            id="fullName"
             label="نام و نام خانوادگی"
             autoComplete="name"
             placeholder="مثلا سارا رحیمی"
@@ -248,11 +268,41 @@ function CheckoutPage() {
             placeholder="091988*****"
           />
 
-          <AddressSelects
-            register={register}
+          <Controller
+            name="province"
             control={control}
-            errors={errors}
-            setValue={setValue}
+            render={({ field, fieldState }) => (
+              <ComboboxField
+                id="province"
+                label="استان"
+                options={provincesList}
+                value={field.value ?? ""}
+                onChange={(value) => {
+                  field.onChange(value);
+                  setValue("city", "");
+                }}
+                onBlur={field.onBlur}
+                inputRef={field.ref}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+
+          <Controller
+            name="city"
+            control={control}
+            render={({ field, fieldState }) => (
+              <ComboboxField
+                id="city"
+                label="شهر"
+                options={citiesList}
+                value={field.value ?? ""}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                inputRef={field.ref}
+                error={fieldState.error?.message}
+              />
+            )}
           />
 
           <FormInput
@@ -260,13 +310,21 @@ function CheckoutPage() {
             error={errors?.postCode?.message}
             id="postCode"
             label="کد پستی"
-            className="col-span-2 max-md:col-span-1"
             autoComplete="postal-code"
-            placeholder="کد 9 یا 10 رقمی، مثل 1234567891"
+            placeholder="کد 10 رقمی، مثل 1234567891"
           />
+
           <FormInput
-            {...register("address")}
-            error={errors?.address?.message}
+            {...register("addressName")}
+            error={errors?.addressName?.message}
+            id="addressName"
+            label="نام آدرس"
+            placeholder="مثال: خانه، محل کار و ..."
+          />
+
+          <FormInput
+            {...register("detail")}
+            error={errors?.detail?.message}
             id="address"
             label="آدرس کامل"
             placeholder="خیابان، کوچه، پلاک و واحد"
@@ -277,7 +335,7 @@ function CheckoutPage() {
           <div className="flex flex-col gap-2 col-span-2 max-md:col-span-1 max-md:text-sm">
             <label>توضیحات سفارش (اختیاری)</label>
             <textarea
-              {...register("notes")}
+              {...register("note")}
               maxLength={100}
               rows={3}
               placeholder="قبل از خرید تماس بگیرید.."
@@ -366,7 +424,13 @@ function CheckoutPage() {
           type="submit"
           className="active:scale-99 active:opacity-80 transition-transform duration-300 text-center w-full flex items-center justify-center mt-4 text-white rounded-lg p-3 cursor-pointer bg-primary-blue max-md:text-sm"
         >
-          {isSubmitting ? <DotsSpinner /> : "ثبت سفارش و پرداخت"}
+          {isSubmitting ? (
+            <div className="p-3">
+              <DotsSpinner />
+            </div>
+          ) : (
+            "ثبت سفارش و پرداخت"
+          )}
         </button>
         <div className="block text-sm justify-self-center mt-2 text-dark-gray">
           با ثبت سفارش،{" "}

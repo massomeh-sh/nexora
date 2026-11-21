@@ -58,15 +58,14 @@ function PaymentResultPage(): JSX.Element {
             {!isSuccess && (
               <div className="flex flex-col gap-4 items-center">
                 <p className="text-dark-gray mt-2 bg-gray-100 w-full max-w-lg rounded-lg p-2">
-                  اگر مبلغی از حساب شما کسر شده باشد، معمولا ظرف چند روز کاری به
-                  حساب تان برمیگردد.
+                  اگر موفق به ثبت سفارش خود نشدید در نهایت با ما تماس بگیرید.
                 </p>
                 <Link
                   to="/checkout"
                   state={{ formData }}
                   className="block bg-primary-blue text-white p-2.5 rounded-lg w-full max-w-lg shadow-raised cursor-pointer mt-3"
                 >
-                  تلاش مجدد برای پرداخت
+                  تلاش مجدد برای ثبت سفارش
                 </Link>
                 <Link
                   to="/"

@@ -37,6 +37,7 @@ import OrderDetailsPage from "@/pages/profile/OrderDetails.tsx";
 import { orderDetailsLoader } from "@/loaders/profile/orderDetailsLoader.ts";
 import { wishlistLoader } from "@/loaders/profile/wishlistLoader.ts";
 import { reviewsLoader } from "@/loaders/profile/reviewsLoader.ts";
+import { addressesLoader } from "@/loaders/profile/addressesLoader.ts";
 
 export const queryClient = new QueryClient({
   mutationCache: new MutationCache({
@@ -79,7 +80,11 @@ const router = createBrowserRouter([
             element: <CommentsPage />,
             loader: reviewsLoader,
           },
-          { path: "addresses", element: <AddressesPage /> },
+          {
+            path: "addresses",
+            element: <AddressesPage />,
+            loader: addressesLoader,
+          },
           { path: "notifications", element: <NotificationPage /> },
           { path: "user-history", element: <UserHistoryPage /> },
         ],

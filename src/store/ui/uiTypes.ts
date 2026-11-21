@@ -1,4 +1,5 @@
 import type { Product } from "@/types/product.ts";
+import type { Address } from "@/types/profileTypes";
 
 export interface ProductAlertState {
   productName: string;
@@ -9,12 +10,20 @@ export interface ProductAlertState {
 }
 
 export interface uiState {
-  currentModal: "quickView" | "shareLink" | null;
+  currentModal: "quickView" | "shareLink" | "addAddress" | null;
   currentBottomSheet: "sortReview" | null;
-  confirmationModal: "cart" | "wishlist" | null;
+  confirmationModal: "cart" | "wishlist" | "address" | null;
   activeSidebar: "cart" | "wishlist" | "menu" | null;
   selectedProduct: Product | undefined;
   productAlert: ProductAlertState | null;
 }
 
-export type Confirmation = "cart" | "wishlist" | null;
+export type Confirmation = "cart" | "wishlist" | "address" | null;
+
+export type Step = "map" | "details" | "confirm" | "manual" | "confirmMap";
+
+export interface addressDraftState {
+  step: Step;
+  draft: Partial<Address>;
+  isEditing: boolean;
+}

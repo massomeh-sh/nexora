@@ -1,11 +1,14 @@
-import { queryOptions } from "@tanstack/react-query";
+import { mutationOptions, queryOptions } from "@tanstack/react-query";
 import {
+  profileGetAddresses,
   profileGetMe,
   profileGetReviews,
   profileGetSummary,
   profileGetWishlist,
+  updateAddress,
 } from "./profile";
 import type { ReviewTab } from "@/types/profileTypes";
+import { getPositionFromAddress } from "./geo";
 
 export const profileGetMeOption = () => {
   return queryOptions({
@@ -32,5 +35,26 @@ export const profileGetReviewsOptions = (activeTab: ReviewTab) => {
   return queryOptions({
     queryKey: ["comments", activeTab],
     queryFn: () => profileGetReviews(activeTab),
+  });
+};
+
+export const profileGetAddressesOptions = () => {
+  return queryOptions({
+    queryKey: ["profile", "addresses"],
+    queryFn: profileGetAddresses,
+  });
+};
+
+export const updateAddressOptions = () => {
+  return mutationOptions({
+    mutationKey: ["profile", "addresses"],
+    mutationFn: updateAddress,
+  });
+};
+
+export const getPositionFromAddressOptions = (address: string) => {
+  return queryOptions({
+    queryKey: ["position", address],
+    queryFn: () => getPositionFromAddress(address),
   });
 };

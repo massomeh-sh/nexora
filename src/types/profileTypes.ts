@@ -1,7 +1,13 @@
 import type { ComponentType, FunctionComponent, SVGProps } from "react";
 import type { Product } from "./product";
 
+export interface Position {
+  lat: number;
+  lng: number;
+}
+
 export interface Address {
+  addressName?: string;
   province: string;
   city: string;
   detail: string;
@@ -9,6 +15,8 @@ export interface Address {
   receiverName?: string;
   receiverPhone?: string;
   postalCode?: string;
+  _id: string;
+  position: Position;
 }
 
 export interface User {
@@ -147,4 +155,19 @@ export interface DeleteMyReviewResponse {
   success: boolean;
   message: string;
   reviewId: string;
+}
+
+export interface ProfileGetAddressesResponse {
+  success: boolean;
+  addresses: Address[];
+}
+
+export interface AddNewAddressResponse {
+  success: boolean;
+  addresses: Address[];
+}
+
+export interface DeleteAddressResponse {
+  success: boolean;
+  addresses: Address[];
 }

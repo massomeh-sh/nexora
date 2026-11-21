@@ -1,5 +1,9 @@
 import type {
+  AddNewAddressResponse,
+  Address,
+  DeleteAddressResponse,
   DeleteMyReviewResponse,
+  ProfileGetAddressesResponse,
   ProfileGetMeResponse,
   ProfileGetSummaryResponse,
   ProfileGetWishlistResponse,
@@ -46,6 +50,34 @@ export async function profileDeleteMyReview(
   reviewId: string,
 ): Promise<DeleteMyReviewResponse> {
   return apiFetch(`/api/users/me/reviews/${reviewId}`, {
+    method: "DELETE",
+  });
+}
+
+export async function profileGetAddresses(): Promise<ProfileGetAddressesResponse> {
+  return apiFetch("/api/users/me/addresses");
+}
+
+export async function addNewAddress(
+  newAddress: Omit<Address, "_id">,
+): Promise<AddNewAddressResponse> {
+  return apiFetch("/api/users/me/addresses", {
+    method: "POST",
+    body: JSON.stringify(newAddress),
+  });
+}
+
+export async function updateAddress(updatedAddress: Address) {
+  return apiFetch(`/api/users/me/addresses/${updatedAddress._id}`, {
+    method: "PUT",
+    body: JSON.stringify(updatedAddress),
+  });
+}
+
+export async function removeAddress(
+  addressId: string,
+): Promise<DeleteAddressResponse> {
+  return apiFetch(`/api/users/me/addresses/${addressId}`, {
     method: "DELETE",
   });
 }

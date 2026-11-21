@@ -1,5 +1,6 @@
 import type { orderTabs } from "@/constants/orderTabs";
 import type { ComponentType, SVGProps } from "react";
+import type { Position } from "./profileTypes";
 
 export type PaymentMethodValue = "zarinpal" | "cash_on_delivery";
 
@@ -46,13 +47,14 @@ export interface ShippingAddress {
   province: string;
   city: string;
   postalCode: string;
-  address: string;
+  detail: string;
 }
 
 export interface OrderData {
   _id: string;
   user: string;
   items: OrderItem[];
+  position: Position;
   shippingAddress: ShippingAddress;
   paymentMethod: PaymentMethodValue;
   note: string;
