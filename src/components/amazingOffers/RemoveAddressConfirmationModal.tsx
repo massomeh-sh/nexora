@@ -21,6 +21,9 @@ function RemoveAddressConfirmationModal() {
     onError: (error) => {
       toast.error(error.message);
     },
+    onSuccess: () => {
+      dispatch(hideConfirmationModal());
+    },
   });
 
   const handleRemoveAddress = () => {

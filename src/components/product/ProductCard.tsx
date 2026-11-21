@@ -45,12 +45,12 @@ function ProductCard({ product }: ProductCardProps) {
         to={`/product/${encodeURIComponent(displayProduct.name)}/?product_id=${displayProduct._id}`}
         className="absolute inset-0 z-0"
       />
-      <div className="relative lg:overflow-hidden pointer-events-none">
+      <div className="relative h-50 max-lg:h-25 lg:overflow-hidden pointer-events-none">
         <img
           draggable={false}
           src={`${import.meta.env.VITE_API_BASE_URL}${displayProduct.images[0]}`}
           alt={displayProduct.name}
-          className="w-full h-50 max-lg:h-25 object-contain select-none"
+          className="w-full h-full object-contain select-none"
         />
         <div
           dir="rtl"

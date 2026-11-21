@@ -244,9 +244,7 @@ function CheckoutPage() {
 
         <form
           id="checkout-form"
-          onSubmit={handleSubmit(onSubmit, (errors) =>
-            console.log("validationErrors", errors),
-          )}
+          onSubmit={handleSubmit(onSubmit)}
           className="grid grid-cols-2 max-md:grid-cols-1 gap-x-5 gap-y-8 mt-6"
         >
           <FormInput

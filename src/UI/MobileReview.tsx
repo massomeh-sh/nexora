@@ -53,14 +53,6 @@ function MobileReview({
           isPending={isPending}
           handleReact={handleReact}
         />
-        {isAuthenticated && (
-          <button
-            onClick={() => onEdit(reviewData)}
-            className="text-primary-blue text-sm cursor-pointer"
-          >
-            ویرایش دیدگاه
-          </button>
-        )}
       </div>
     </div>
   );

@@ -87,7 +87,10 @@ export const createOrderSchema = z.object({
     .string()
     .min(1, "لطفا کد پستی خود را وارد کنید")
     .regex(POSTCODE_RULE, "کد پستی باید ۱۰ رقم باشد"),
-  addressName: z.string().min(1, "لطفا نام آدرس را وارد نمایید"),
+  addressName: z
+    .string()
+    .min(1, "لطفا نام آدرس را وارد نمایید")
+    .max(12, "نام آدرس نمیتواند بیشتر از  ۱۲ کاراکتر باشد"),
   detail: z
     .string()
     .min(1, "لطفا آدرس محل اقامت خود را وارد کنید")
@@ -110,7 +113,10 @@ export const addAddressSchema = z.object({
 
 export const confirmAddressSchema = z
   .object({
-    addressName: z.string().min(1, "لطفا نام آدرس را وارد نمایید"),
+    addressName: z
+      .string()
+      .min(1, "لطفا نام آدرس را وارد نمایید")
+      .max(12, "نام آدرس نمیتواند بیشتر از  ۱۲ کاراکتر باشد"),
     receiverType: z.enum(["self", "other"]),
     receiverName: z.string().optional(),
     receiverPhone: z.string().optional(),

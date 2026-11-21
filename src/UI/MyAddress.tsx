@@ -26,8 +26,6 @@ function MyAddress({ addressDetails, showAddAddressModal }: MyAddressProps) {
     (state) => state.ui.confirmationModal,
   );
 
-  console.log(addressDetails);
-
   const { mutate: mutateUpdateAddress } = useMutation({
     ...updateAddressOptions(),
     onError: (error) => {

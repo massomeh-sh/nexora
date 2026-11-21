@@ -46,7 +46,7 @@ function ProductResultCard({ product }: ProductResultProps): JSX.Element {
         </div>
       </div>
 
-      <div className="relative flex flex-col gap-5 max-md:hidden border border-lightest-gray h-[490px] py-4 hover:shadow-[0_0_12px_rgba(0,0,0,0.20)]">
+      <div className="relative flex flex-col gap-5 max-md:hidden border border-lightest-gray h-[510px] py-4 hover:shadow-[0_0_12px_rgba(0,0,0,0.20)]">
         <Link
           to={`/product/${product.name}?product_id=${product._id}`}
           className="absolute inset-0"
@@ -56,7 +56,7 @@ function ProductResultCard({ product }: ProductResultProps): JSX.Element {
         >
           فروش ویژه
         </p>
-        <div className="w-full h-60 px-5 pb-5">
+        <div className="w-full h-full px-5 pb-5">
           <img
             src={`${import.meta.env.VITE_API_BASE_URL}${product.images[0]}`}
             alt={product.name}
