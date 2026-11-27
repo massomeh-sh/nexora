@@ -4,7 +4,7 @@ import ProductReview from "./ProductReview.tsx";
 import ProductQuestions from "./ProductQuestions.tsx";
 import ReviewOverlay from "./ReviewOverlay.tsx";
 import ProductStandPoint from "./ProductStandPoint.tsx";
-import type { MyCommentItem } from "@/types/profileTypes.ts";
+import type { EditableReview } from "@/types/profileTypes.ts";
 
 interface ProductDetailsProps {
   product: Product;
@@ -27,7 +27,7 @@ const detailsBtn: { title: string; id: activeBtn }[] = [
 function ProductDetails({ product }: ProductDetailsProps): JSX.Element {
   const [activeBtn, setActiveBtn] = useState<activeBtn>("description");
   const [selectedReview, setSelectedReview] = useState<
-    MyCommentItem | undefined
+    EditableReview | undefined
   >();
 
   return (

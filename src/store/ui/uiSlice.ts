@@ -23,7 +23,9 @@ const uiSlice = createSlice({
     },
     showModal: (
       state,
-      action: PayloadAction<"quickView" | "shareLink" | "addAddress">,
+      action: PayloadAction<
+        "quickView" | "shareLink" | "addAddress" | "editPersonalInfo"
+      >,
     ) => {
       state.currentModal = action.payload;
     },

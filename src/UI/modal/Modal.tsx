@@ -1,5 +1,5 @@
 import * as React from "react";
-import { type JSX, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 interface ModalProps {
@@ -10,7 +10,7 @@ interface ModalProps {
   children: React.ReactNode;
 }
 
-function Modal({ open, close, children, className }: ModalProps): JSX.Element {
+function Modal({ open, close, children, className }: ModalProps) {
   const modalRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -31,6 +31,8 @@ function Modal({ open, close, children, className }: ModalProps): JSX.Element {
       close?.();
     } else return;
   };
+
+  if (!open) return null;
 
   const handleCancel = (e: React.MouseEvent<HTMLDialogElement>) => {
     e.preventDefault();

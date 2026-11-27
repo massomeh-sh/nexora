@@ -21,6 +21,14 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new Error('لطفا تمام فیلدهای الزامی را پر کنید');
     }
 
+    const [firstName, ...rest] = name.trim().split(/\s+/);
+    const lastName = rest.join(' ');
+
+    if (!lastName) {
+        res.status(400);
+        throw new Error('لطفا نام و نام خانوادگی را کامل وارد کنید');
+    }
+
     let user = await User.findOne({ email });
 
     // اگر کاربر وجود داشته باشد
@@ -32,13 +40,15 @@ const registerUser = asyncHandler(async (req, res) => {
         }
 
         // کاربر وجود دارد ولی هنوز ایمیلش را تایید نکرده
-        user.name = name;
+        user.firstName = firstName;
+        user.lastName = lastName;
         user.phone = phone;
         user.password = password;
     } else {
         // کاربر جدید
         user = new User({
-            name,
+            firstName,
+            lastName,
             email,
             phone,
             password,
@@ -64,7 +74,6 @@ const registerUser = asyncHandler(async (req, res) => {
     } catch (error) {
         console.error('خطای ارسال ایمیل تایید:', error);
 
-        // اگر ارسال ایمیل شکست خورد، توکن را پاک می‌کنیم
         user.verificationToken = undefined;
         user.verificationTokenExpire = undefined;
 
@@ -86,6 +95,8 @@ const registerUser = asyncHandler(async (req, res) => {
         message: 'ثبت‌نام با موفقیت انجام شد. لطفا ایمیل خود را برای تایید حساب بررسی کنید',
         data: {
             _id: user._id,
+            firstName: user.firstName,
+            lastName: user.lastName,
             name: user.name,
             email: user.email,
         },
@@ -118,6 +129,8 @@ const loginUser = asyncHandler(async (req, res) => {
         success: true,
         data: {
             _id: user._id,
+            firstName: user.firstName,
+            lastName: user.lastName,
             name: user.name,
             email: user.email,
             phone: user.phone,
@@ -139,13 +152,16 @@ const logoutUser = asyncHandler(async (req, res) => {
 const getMe = asyncHandler(async (req, res) => {
     const user = await User.findById(req.user._id);
     res.json({
-        success: true, data: {
+        success: true,
+        data: {
             _id: user._id,
+            firstName: user.firstName,
+            lastName: user.lastName,
             name: user.name,
             email: user.email,
             phone: user.phone,
             addresses: user.addresses,
-        }
+        },
     });
 });
 

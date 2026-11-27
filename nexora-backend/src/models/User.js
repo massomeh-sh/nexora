@@ -19,9 +19,14 @@ const addressSchema = new mongoose.Schema({
 
 const userSchema = new mongoose.Schema(
     {
-        name: {
+        firstName: {
             type: String,
             required: [true, 'وارد کردن نام الزامی است'],
+            trim: true,
+        },
+        lastName: {
+            type: String,
+            required: [true, 'وارد کردن نام خانوادگی الزامی است'],
             trim: true,
         },
         email: {
@@ -73,10 +78,24 @@ const userSchema = new mongoose.Schema(
         verificationTokenExpire: {
             type: Date,
             select: false,
-        }
+        },
+        recentlyViewed: [
+            {
+                product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+                viewedAt: { type: Date, default: Date.now },
+                _id: false,
+            },
+        ],
     },
     { timestamps: true }
 );
+
+userSchema.virtual('name').get(function () {
+    return `${this.firstName} ${this.lastName}`.trim();
+});
+
+userSchema.set('toJSON', { virtuals: true });
+userSchema.set('toObject', { virtuals: true });
 
 userSchema.pre('save', async function (next) {
     if (!this.isModified('password')) return next();

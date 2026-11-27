@@ -1,5 +1,6 @@
 import type { ComponentType, FunctionComponent, SVGProps } from "react";
 import type { Product } from "./product";
+import type { IconType } from "react-icons/lib";
 
 export interface Position {
   lat: number;
@@ -25,6 +26,8 @@ export interface User {
   email: string;
   isVerified: boolean;
   name: string;
+  firstName: string;
+  lastName: string;
   phone: string;
   role: string;
   updatedAt: string;
@@ -40,7 +43,7 @@ export interface ProfileGetMeResponse {
 export interface ProfileLink {
   id: number;
   label: string;
-  icon: ComponentType<SVGProps<SVGElement>>;
+  icon: IconType;
   href: string;
   end?: boolean;
 }
@@ -90,6 +93,15 @@ export interface MyCommentItem {
   likes: number;
   dislikes: number;
   createdAt: string;
+}
+
+export interface EditableReview {
+  _id: string;
+  rating: number;
+  comment: string;
+  isAnonymous?: boolean;
+  productName?: string;
+  productImage?: string;
 }
 
 export interface MyQuestionItem {

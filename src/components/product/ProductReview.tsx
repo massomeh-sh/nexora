@@ -9,21 +9,21 @@ import ProductEmptyReview from "./ProductEmptyReview.tsx";
 import { sortReviews } from "@/utils/sortReviews.ts";
 import { reviewSortOptions } from "@/constants/ReviewSortOptions.ts";
 import ProductRating from "@/UI/ProductRating.tsx";
+import type { EditableReview } from "@/types/profileTypes.ts";
 
 interface ProductReviewProps {
   // Props here
   product: Product;
-  onEdit: (review: ReviewType | undefined) => void;
+  onEdit: (review: EditableReview | undefined) => void;
 }
 
 function ProductReview({ product, onEdit }: ProductReviewProps): JSX.Element {
   const [sortBy, setSortBy] = useState<ReviewSortType>("newest");
-
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const navigate = useNavigate();
   const total: number = product.reviews.length;
 
-  const handleEditStandPoint = (review: ReviewType) => {
+  const handleEditStandPoint = (review: EditableReview | undefined) => {
     onEdit(review);
     window.location.hash = "add-comment";
   };

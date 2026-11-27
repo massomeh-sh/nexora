@@ -3,31 +3,25 @@ import { showModal } from "@/store/ui/uiSlice";
 import DotsSpinner from "@/UI/DotsSpinner";
 import MyAddress from "@/UI/MyAddress";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, type JSX } from "react";
+import { type JSX } from "react";
 import { FaLocationCrosshairs } from "react-icons/fa6";
 import { IoMdAdd } from "react-icons/io";
 import { useDispatch } from "react-redux";
 import NoAddressIcon from "../../assets/icons/no-address.svg?react";
 import { MdOutlineAddLocationAlt } from "react-icons/md";
-import { toast } from "sonner";
+import { useAppSelector } from "@/hooks/useAppSelector";
 
 const headerClassName =
   "text-lg font-semibold pb-3 border-b-3 border-primary-blue w-20";
 
 function AddressesPage(): JSX.Element {
   const dispatch = useDispatch();
+  const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
-  const { data, isLoading, isError, error } = useQuery(
-    profileGetAddressesOptions(),
-  );
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error.message || "خطایی در دریافت دیدگاه شما رخ داد", {
-        id: "address-error",
-      });
-    }
-  }, [isError, error]);
+  const { data, isLoading } = useQuery({
+    ...profileGetAddressesOptions(),
+    enabled: isAuthenticated,
+  });
 
   const handleShowModal = () => {
     dispatch(showModal("addAddress"));

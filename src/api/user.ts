@@ -18,6 +18,28 @@ export async function profileGetMe(): Promise<ProfileGetMeResponse> {
   return apiFetch("/api/users/me");
 }
 
+export async function updateMe({
+  firstName,
+  lastName,
+  phone,
+}: {
+  firstName: string;
+  lastName: string;
+  phone: string;
+}) {
+  return apiFetch("/api/users/me", {
+    method: "PUT",
+    body: JSON.stringify({ firstName, lastName, phone }),
+  });
+}
+
+export async function deleteMe(password: string) {
+  return apiFetch("/api/users/me", {
+    method: "DELETE",
+    body: JSON.stringify({ password }),
+  });
+}
+
 export async function profileGetSummary(): Promise<ProfileGetSummaryResponse> {
   return apiFetch("/api/users/me/summary");
 }

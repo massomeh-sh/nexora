@@ -4,12 +4,13 @@ import { useDispatch } from "react-redux";
 import { setWishlist } from "../store/wishlist/wishlistSlice.ts";
 import { ApiError } from "../api/apiClient.ts";
 import { toast } from "sonner";
+import { keys } from "@/api/queryKeys.ts";
 
 function useRemoveItemFromWishlist() {
   const dispatch = useDispatch();
 
   return useMutation({
-    mutationKey: ["wishlist"],
+    mutationKey: keys.me.wishlist(),
     mutationFn: removeItemFromWishlist,
     onSuccess: (data) => {
       dispatch(setWishlist(data.data.products));

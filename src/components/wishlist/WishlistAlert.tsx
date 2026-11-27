@@ -18,6 +18,7 @@ import { useNavigate } from "react-router";
 import { ApiError } from "../../api/apiClient.ts";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
+import { keys } from "@/api/queryKeys.ts";
 
 function WishlistAlert() {
   const wishlistAlert = useAppSelector((state) => state.ui.productAlert);
@@ -37,7 +38,7 @@ function WishlistAlert() {
   const { mutate } = useAddToCart();
 
   const { mutate: addItem } = useMutation({
-    mutationKey: ["wishlist"],
+    mutationKey: keys.me.wishlist(),
     mutationFn: addItemToWishlist,
     onSuccess: (data) => {
       dispatch(setWishlist(data.data.products));

@@ -1,6 +1,6 @@
 import { type JSX, useEffect, useMemo, useState } from "react";
 import { navLinks } from "../constants/navLinks.ts";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, redirect, useNavigate } from "react-router";
 import CategoriesContainer from "./category-dropdown/CategoriesContainer.tsx";
 import { IoMenu } from "react-icons/io5";
 import { FaLocationDot } from "react-icons/fa6";
@@ -10,11 +10,16 @@ import { CiLocationOn } from "react-icons/ci";
 import { useDispatch } from "react-redux";
 import { setStep } from "@/store/ui/addressDraftSlice.ts";
 import { showModal } from "@/store/ui/uiSlice.ts";
+import { useAppSelector } from "@/hooks/useAppSelector.ts";
 
 function Navbar(): JSX.Element {
   const [showNav, setShowNav] = useState(true);
+  const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const [showCategory, setShowCategory] = useState(false);
-  const { data } = useQuery(profileGetAddressesOptions());
+  const { data } = useQuery({
+    ...profileGetAddressesOptions(),
+    enabled: isAuthenticated,
+  });
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -48,6 +53,10 @@ function Navbar(): JSX.Element {
   }, []);
 
   const handleAddress = () => {
+    if (!isAuthenticated) {
+      return navigate("/auth");
+    }
+
     if (userHaveAddress) {
       navigate("/profile/addresses");
     } else {

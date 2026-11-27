@@ -1,3 +1,4 @@
+import useClickOutside from "@/hooks/useClickOutside";
 import React, { useEffect, useRef, useState } from "react";
 import { MdArrowDropDown } from "react-icons/md";
 
@@ -29,7 +30,7 @@ function ComboboxField({
   className = "",
 }: ComboboxFieldProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const dropDownRef = useRef<HTMLDivElement>(null);
+  const dropDownRef = useClickOutside(() => setIsOpen(false));
 
   const filtered = options.filter((o) => o.includes(value));
 
@@ -37,25 +38,6 @@ function ComboboxField({
     onChange(option);
     setIsOpen(false);
   };
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        dropDownRef.current &&
-        !dropDownRef.current.contains(e.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
 
   return (
     <div className={`flex flex-col gap-3 relative ${className}`}>

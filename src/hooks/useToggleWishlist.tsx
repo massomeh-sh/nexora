@@ -10,13 +10,14 @@ import type { Product } from "../types/product.ts";
 import { toast } from "sonner";
 import { ApiError } from "../api/apiClient.ts";
 import { useDispatch } from "react-redux";
+import { keys } from "@/api/queryKeys.ts";
 
 function useToggleWishlist() {
   const dispatch = useDispatch();
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
   const { mutateAsync } = useMutation({
-    mutationKey: ["wishlist"],
+    mutationKey: keys.me.wishlist(),
     mutationFn: toggleWishlist,
     onSuccess: (data) => {
       dispatch(setWishlist(data.data.products));

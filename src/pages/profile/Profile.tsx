@@ -12,19 +12,9 @@ import { Link } from "react-router";
 import { MdKeyboardArrowLeft } from "react-icons/md";
 
 function ProfilePage(): JSX.Element {
-  const { data, isLoading, isError, error } = useQuery(
-    profileGetSummaryOptions(),
-  );
+  const { data, isLoading } = useQuery(profileGetSummaryOptions());
 
   const summaryData = data?.summary;
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error?.message || "خطا در دریافت سفارش ها", {
-        id: "orderDetails-error",
-      });
-    }
-  }, [isError, error]);
 
   if (isLoading) {
     return <DotsSpinner />;

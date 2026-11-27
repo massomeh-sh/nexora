@@ -15,10 +15,11 @@ import { priceFormatter } from "@/utils/priceFormatter.ts";
 import BreadCrumbs from "@/UI/BreadCrumbs.tsx";
 import type { BreadCrumbsItem } from "@/types/breadCrumbsItem.ts";
 import { HiOutlineExclamationCircle } from "react-icons/hi2";
+import useClickOutside from "@/hooks/useClickOutside.ts";
 
 function CartPage(): JSX.Element {
   const [showDropdown, setShowDropDown] = useState<boolean>(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const menuRef = useClickOutside(() => setShowDropDown(false));
   const cart = useAppSelector((state) => state.cart);
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const dispatch = useDispatch();
@@ -33,22 +34,6 @@ function CartPage(): JSX.Element {
     { label: "خانه", to: "/" },
     { label: "سبد خرید" },
   ];
-
-  useEffect(() => {
-    if (!showDropdown) return;
-
-    const handleClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setShowDropDown(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClick);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClick);
-    };
-  }, [showDropdown]);
 
   const handleClearCart = () => {
     if (isAuthenticated) {

@@ -4,13 +4,14 @@ import StarRating from "./ProductRating.tsx";
 import { dateFormatter } from "@/utils/dateFormatter.ts";
 import CommentReactions from "./CommentReactions.tsx";
 import { useReactToComment } from "../hooks/useReactToComment.ts";
+import type { EditableReview } from "@/types/profileTypes.ts";
 
 interface MobileReviewProps {
   // Props here
   productId: string;
   reviewData: ReviewType;
   isAuthenticated: boolean;
-  onEdit: (review: ReviewType) => void;
+  onEdit: (review: EditableReview) => void;
 }
 
 function MobileReview({

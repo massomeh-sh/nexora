@@ -9,6 +9,7 @@ export interface ReviewType {
   _id: string;
   userReaction: string;
   isAnonymous: boolean;
+  isMine: boolean;
 }
 
 export interface Category {
@@ -148,4 +149,19 @@ export interface CreateProductReviewProps {
 export interface CreateProductReviewResponse {
   success: boolean;
   message: string;
+}
+
+export interface AddRecentlyViewedResponse {
+  success: boolean;
+  message: string;
+}
+
+export interface GetRecentlyViewedResponse {
+  success: boolean;
+  items: Product[];
+}
+
+export interface RemoveRecentlyViewedResponse {
+  success: boolean;
+  productId: string;
 }

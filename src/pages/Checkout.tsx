@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import BreadCrumbs from "@/UI/BreadCrumbs.tsx";
 import type { BreadCrumbsItem } from "@/types/breadCrumbsItem.ts";
 import { useAppSelector } from "@/hooks/useAppSelector.ts";
@@ -39,6 +39,8 @@ import {
   provinceOptions,
   provinces,
 } from "@/constants/iranLocations";
+import { keys } from "@/api/queryKeys";
+import { queryClient } from "@/routes/router";
 
 export type FormFields = z.infer<typeof createOrderSchema>;
 
@@ -49,13 +51,21 @@ function CheckoutPage() {
   const cart = useAppSelector((state) => state.cart);
   const { subTotal, shipping, freeShipping } =
     useAppSelector(selectCartPricing);
-  const userData = useAppSelector((state) => state.user);
+  const user = useAppSelector((state) => state.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  console.log(user);
+
   const { mutateAsync } = useMutation({
-    mutationKey: ["profile", "addresses"],
     mutationFn: createOrder,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: keys.me.summary() }),
+        queryClient.invalidateQueries({ queryKey: keys.me.orders() }),
+        queryClient.invalidateQueries({ queryKey: keys.me.cart() }),
+      ]);
+    },
   });
 
   const { mutate: mutateClearCart } = useClearCart();
@@ -70,8 +80,8 @@ function CheckoutPage() {
     formState: { errors, isSubmitting },
   } = useForm<FormFields>({
     defaultValues: {
-      fullName: userData.name ?? "",
-      phone: userData.phone ?? "",
+      fullName: `${user.firstName} ${user.lastName}`,
+      phone: user.phone ?? "",
       paymentMethod: "zarinpal",
       province: "",
       city: "",

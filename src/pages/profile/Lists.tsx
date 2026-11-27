@@ -1,31 +1,20 @@
 import { profileGetWishlistOptions } from "@/api/profileQueries";
-import ProfileWishlistCard from "@/components/wishlist/ProfileWishlistCard";
+import ProfileCard from "@/components/wishlist/ProfileCard";
 import { PROFILE_SORT_OPTIONS } from "@/constants/sortOptions";
 import ProfileWishlistCardSkeleton from "@/skeleton/ProfileWishlistCardSkeleton";
 import type { ProfileSortOptionsValue } from "@/types/wishlist";
 import DotsSpinner from "@/UI/DotsSpinner";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState, type JSX } from "react";
+import { useState, type JSX } from "react";
 import { FaSortAmountDownAlt } from "react-icons/fa";
 import { Link } from "react-router";
-import { toast } from "sonner";
 
 function ListsPage(): JSX.Element {
   const [sortBy, setSortBy] = useState<ProfileSortOptionsValue>("newest");
 
-  const { data, isError, error, isLoading } = useQuery(
-    profileGetWishlistOptions(sortBy),
-  );
+  const { data, isLoading } = useQuery(profileGetWishlistOptions(sortBy));
 
   const isWishlistEmpty = data?.wishlist.length === 0;
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error?.message || "خطا در دریافت لیست علاقه‌مندی‌ها", {
-        id: "wishlist-error",
-      });
-    }
-  }, [isError, error]);
 
   return (
     <section className="flex flex-col gap-5">
@@ -33,36 +22,38 @@ function ListsPage(): JSX.Element {
         لیست ها
       </h2>
 
-      <div className="flex items-center justify-between">
-        <div className="flex flex-wrap items-center gap-5">
-          <p className="text-dark-gray flex items-center gap-4">
-            <FaSortAmountDownAlt size={20} />
+      {!data?.wishlist && (
+        <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center gap-5">
+            <p className="text-dark-gray flex items-center gap-4">
+              <FaSortAmountDownAlt size={20} />
 
-            <span>مرتب سازی:</span>
-          </p>
-          {PROFILE_SORT_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => setSortBy(opt.value)}
-              type="button"
-              className={`cursor-pointer transition-colors duration-300 ${opt.value === sortBy ? "text-primary-blue" : ""}`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-        {!isWishlistEmpty && (
-          <div>
-            {isLoading ? (
-              <DotsSpinner />
-            ) : (
-              <span className="text-dark-gray text-sm">
-                {data?.wishlist.length} کالا{" "}
-              </span>
-            )}{" "}
+              <span>مرتب سازی:</span>
+            </p>
+            {PROFILE_SORT_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setSortBy(opt.value)}
+                type="button"
+                className={`cursor-pointer transition-colors duration-300 ${opt.value === sortBy ? "text-primary-blue" : ""}`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+          {!isWishlistEmpty && (
+            <div>
+              {isLoading ? (
+                <DotsSpinner />
+              ) : (
+                <span className="text-dark-gray text-sm">
+                  {data?.wishlist.length} کالا{" "}
+                </span>
+              )}{" "}
+            </div>
+          )}
+        </div>
+      )}
 
       {isLoading && <ProfileWishlistCardSkeleton />}
       {!isLoading && (
@@ -82,7 +73,7 @@ function ListsPage(): JSX.Element {
                     to={`/product/${p.name}?product_id=${p._id}`}
                     className="block h-full"
                   >
-                    <ProfileWishlistCard product={p} />
+                    <ProfileCard product={p} cardName="wishlist" />
                   </Link>
                 </li>
               ))}

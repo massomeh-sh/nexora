@@ -10,6 +10,7 @@ router.get('/me', c.getMe);
 router.put('/me', c.updateMe);
 router.put('/me/password', c.changePassword);
 router.get('/me/summary', c.getSummary);
+router.delete('/me', c.deleteMe);
 
 
 router.get('/me/orders', c.getMyOrders);
@@ -25,5 +26,10 @@ router.delete('/me/addresses/:addressId', c.deleteAddress);
 
 router.get('/me/wishlist', c.getWishlist);
 router.post('/me/wishlist/:productId', c.toggleWishlist);
+
+
+router.get("/me/recently-viewed", c.getRecentlyViewed);
+router.post("/me/recently-viewed/:productId", c.addRecentlyViewed);
+router.delete("/me/recently-viewed/:productId", c.removeRecentlyViewed);
 
 module.exports = router;

@@ -3,12 +3,14 @@ import { Link } from "react-router";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { dateFormatter } from "@/utils/dateFormatter";
 import { FaCircleCheck } from "react-icons/fa6";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { profileDeleteMyReview } from "@/api/profile";
+import { profileDeleteMyReview } from "@/api/user";
 import { toast } from "sonner";
 import { queryClient } from "@/routes/router";
 import EditADeleteDropdown from "@/components/EditADeleteDropdown";
+import { keys } from "@/api/queryKeys";
+import useClickOutside from "@/hooks/useClickOutside";
 
 interface MyReviewProps {
   review: MyCommentItem;
@@ -17,13 +19,13 @@ interface MyReviewProps {
 
 function MyReview({ review, onEdit }: MyReviewProps) {
   const [showDropDown, setShowDropDown] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const menuRef = useClickOutside(() => setShowDropDown(false));
 
   const { mutate } = useMutation({
     mutationFn: profileDeleteMyReview,
     onSuccess: async (data) => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["comments"] }),
+        queryClient.invalidateQueries({ queryKey: keys.me.reviews() }),
         queryClient.invalidateQueries({
           queryKey: ["product", review.productId],
         }),
@@ -34,20 +36,6 @@ function MyReview({ review, onEdit }: MyReviewProps) {
       toast.error(error.message);
     },
   });
-
-  useEffect(() => {
-    if (!showDropDown) return;
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setShowDropDown(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showDropDown, menuRef]);
 
   const handleDeleteReview = () => {
     mutate(review._id);

@@ -1,7 +1,6 @@
 import type { JSX } from "react";
 import {
   hideConfirmationModal,
-  hideModal,
   setSelectedProduct,
 } from "../../store/ui/uiSlice.ts";
 import { useDispatch } from "react-redux";

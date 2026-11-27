@@ -10,18 +10,19 @@ import { createProductReview } from "../../api/products.ts";
 import { ApiError } from "../../api/apiClient.ts";
 import { toast } from "sonner";
 import type { CreateProductReviewResponse } from "@/types/product.ts";
-import { profileUpdateMyReview } from "@/api/profile.ts";
+import { profileUpdateMyReview } from "@/api/user.ts";
 import type {
-  MyCommentItem,
+  EditableReview,
   UpdateMyReviewResponse,
 } from "@/types/profileTypes.ts";
 import { GoArrowRight } from "react-icons/go";
 import { queryClient } from "@/routes/router.tsx";
+import { keys } from "@/api/queryKeys.ts";
 
 interface StandPointProps {
   // Props here
   close: () => void;
-  review?: MyCommentItem | undefined;
+  review?: EditableReview | undefined;
   productId?: string;
 }
 
@@ -82,7 +83,7 @@ function StandPoint({
 
       await Promise.all([
         queryClient.invalidateQueries({
-          queryKey: ["comments"],
+          queryKey: keys.me.reviews(),
         }),
         queryClient.invalidateQueries({
           queryKey: ["product", productId],
@@ -121,6 +122,9 @@ function StandPoint({
       comment: standPointText,
       isAnonymous: selectedOption === "anonymous",
     });
+
+    setRating(0);
+    setStandPointText("");
   };
 
   if (isLoading) {
@@ -147,10 +151,10 @@ function StandPoint({
             <img
               className="w-20 h-20 shrink-0 border border-light-gray rounded-lg overflow-hidden"
               alt={product.name}
-              src={`${import.meta.env.VITE_API_BASE_URL}${review ? review.productImage : product.images?.[0]}`}
+              src={`${import.meta.env.VITE_API_BASE_URL}${review?.productImage ?? product.images?.[0]}`}
             />
             <p className="truncate text-lg ">
-              {review ? review.productName : product.name}
+              {review?.productName ?? product.name}
             </p>
           </div>
           <div className="border-b border-light-gray mx-5" />

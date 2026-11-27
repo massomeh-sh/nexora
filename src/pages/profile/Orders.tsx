@@ -23,12 +23,9 @@ function OrdersPage(): JSX.Element {
 
   const [searchQuery, setSearchQuery] = useState(() => searchTerm);
 
-  const {
-    data,
-    isLoading: summaryLoading,
-    isError,
-    error,
-  } = useQuery(profileGetSummaryOptions());
+  const { data, isLoading: summaryLoading } = useQuery(
+    profileGetSummaryOptions(),
+  );
 
   const activeTab = (searchParams.get("activeTab") || "current") as OrderTab;
   const activeTabDetail = orderTabs[activeTab];
@@ -39,12 +36,6 @@ function OrdersPage(): JSX.Element {
   );
 
   const orderIsEmpty = ordersData?.orders.length === 0;
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error.message);
-    }
-  }, [isError, error]);
 
   const summaryData = data?.summary;
   const isLoading = summaryLoading || ordersLoading;

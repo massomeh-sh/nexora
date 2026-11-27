@@ -6,11 +6,10 @@ import type {
   ReviewTab,
 } from "@/types/profileTypes";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState, type JSX } from "react";
+import { useMemo, useState, type JSX } from "react";
 import DotsSpinner from "@/UI/DotsSpinner";
 import { useSearchParams } from "react-router";
 import MyReview from "@/UI/MyReview";
-import { toast } from "sonner";
 import ProductStandPoint from "@/components/product/ProductStandPoint";
 
 function CommentsPage(): JSX.Element {
@@ -20,17 +19,7 @@ function CommentsPage(): JSX.Element {
     MyCommentItem | undefined
   >();
 
-  const { data, isLoading, isError, error } = useQuery(
-    profileGetReviewsOptions(activeTab),
-  );
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error.message || "خطایی در دریافت دیدگاه شما رخ داد", {
-        id: "myComment-error",
-      });
-    }
-  }, [isError, error]);
+  const { data, isLoading } = useQuery(profileGetReviewsOptions(activeTab));
 
   const activeTabDetail = useMemo(() => {
     return reviewTabs.find((t) => t.query === activeTab);

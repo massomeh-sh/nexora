@@ -1,17 +1,20 @@
-import { type JSX, useEffect, useRef, useState } from "react";
+import { type JSX, useRef, useState } from "react";
 import { dateFormatter } from "@/utils/dateFormatter.ts";
 import StarRating from "./ProductRating.tsx";
 import type { ReactTypes, ReviewType } from "../types/product.ts";
 import Notification from "./Notification.tsx";
 import { useReactToComment } from "../hooks/useReactToComment.ts";
 import CommentReactions from "./CommentReactions.tsx";
+import type { EditableReview } from "@/types/profileTypes.ts";
+import { BiCommentEdit } from "react-icons/bi";
+import useClickOutside from "@/hooks/useClickOutside.ts";
 
 interface UserReviewProps {
   // Props here
   productId: string;
   reviewData: ReviewType;
   isAuthenticated: boolean;
-  onEdit: (review: ReviewType) => void;
+  onEdit: (review: EditableReview) => void;
 }
 
 function Review({
@@ -21,7 +24,7 @@ function Review({
   onEdit,
 }: UserReviewProps): JSX.Element {
   const [showDropdown, setShowDropdown] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useClickOutside(() => setShowDropdown(false));
   const [showNotification, setShowNotification] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
@@ -42,24 +45,6 @@ function Review({
     if (timerRef.current) clearTimeout(timerRef.current);
     setShowNotification(false);
   };
-
-  useEffect(() => {
-    if (!showDropdown) return;
-
-    const handleClick = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClick);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClick);
-    };
-  }, [showDropdown, dropdownRef]);
 
   const handleReact = (reactType: ReactTypes) => {
     if (!isAuthenticated) return;
@@ -148,15 +133,18 @@ function Review({
 
                   <span className="text-darkest-gray">گزارش این دیدگاه</span>
                 </button>
-                <button
-                  onClick={() => {
-                    setShowDropdown(false);
-                    onEdit(reviewData);
-                  }}
-                  className="w-full py-3 hover:bg-lightest-gray cursor-pointer"
-                >
-                  ویرایش دیدگاه
-                </button>
+                {reviewData.isMine && (
+                  <button
+                    onClick={() => {
+                      setShowDropdown(false);
+                      onEdit(reviewData);
+                    }}
+                    className="flex items-center pr-6  gap-1 w-full py-3 hover:bg-lightest-gray cursor-pointer"
+                  >
+                    <BiCommentEdit size={18} />
+                    <span> ویرایش دیدگاه</span>
+                  </button>
+                )}
               </div>
             )}
           </div>

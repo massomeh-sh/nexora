@@ -7,21 +7,18 @@ import { phoneNumberFormatter } from "@/utils/phoneNumberFormatter";
 import { priceFormatter } from "@/utils/priceFormatter";
 import { MdKeyboardArrowDown, MdOutlineCancel } from "react-icons/md";
 import { FaCheck } from "react-icons/fa";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import OrderItemCard from "@/components/order/OrderItemCard";
 import DotsSpinner from "@/UI/DotsSpinner";
 import OrderConfirmationModal from "@/components/order/OrderConfirmationModal";
 import { STATUS_LABELS } from "@/constants/orderStatus";
 import { calcOrderDiscount } from "@/utils/calcOrderDiscount";
-import { toast } from "sonner";
 
 function OrderDetailsPage() {
   const navigate = useNavigate();
   const params = useParams();
   const orderId = params.orderId ?? "";
-  const { data, isLoading, isError, error } = useQuery(
-    getOrderDetailsOptions(orderId),
-  );
+  const { data, isLoading } = useQuery(getOrderDetailsOptions(orderId));
   const [showDropDown, setShowDropDown] = useState(false);
   const [openConfirmationModal, setOpenConfirmationModal] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState("");
@@ -38,14 +35,6 @@ function OrderDetailsPage() {
   const orderDetails = data?.data;
 
   const discountPrice = calcOrderDiscount(orderDetails?.items ?? []);
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error?.message || "خطا در دریافت جزعیات سفارش", {
-        id: "orderDetails-error",
-      });
-    }
-  }, [isError, error]);
 
   if (!orderDetails)
     return <p className="text-center">جزعیات سفارش یافت نشد!</p>;

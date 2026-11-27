@@ -3,10 +3,10 @@ import { useHashOverlay } from "../../hooks/useHashOverlay.ts";
 import StandPoint from "./StandPoint.tsx";
 import { useMediaQuery } from "../../hooks/useMediaQuery.ts";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll.ts";
-import type { MyCommentItem } from "@/types/profileTypes.ts";
+import type { EditableReview } from "@/types/profileTypes.ts";
 
 interface ProductStandPointProps {
-  review: MyCommentItem | undefined;
+  review: EditableReview | undefined;
   open?: boolean;
   onClose?: () => void;
   productId?: string;

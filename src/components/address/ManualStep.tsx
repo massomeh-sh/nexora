@@ -2,7 +2,7 @@ import { IoClose } from "react-icons/io5";
 import { useAppSelector } from "@/hooks/useAppSelector";
 import ComboboxField from "@/UI/form/ComboBoField";
 import z from "zod";
-import { manualSetAddress } from "@/schema";
+import { manualSetAddressSchema } from "@/schema";
 import {
   Controller,
   useForm,
@@ -28,7 +28,7 @@ interface ManualStepProps {
   onClose: () => void;
 }
 
-type FormFields = z.infer<typeof manualSetAddress>;
+type FormFields = z.infer<typeof manualSetAddressSchema>;
 
 function ManualStep({ onClose }: ManualStepProps) {
   const address = useAppSelector((state) => state.addressDraft);
@@ -49,7 +49,7 @@ function ManualStep({ onClose }: ManualStepProps) {
       postalCode: addressDraft.postalCode ?? "",
       address: addressDraft.detail ?? "",
     },
-    resolver: zodResolver(manualSetAddress),
+    resolver: zodResolver(manualSetAddressSchema),
   });
 
   const provincesList = provinces.map(provinceOptions);

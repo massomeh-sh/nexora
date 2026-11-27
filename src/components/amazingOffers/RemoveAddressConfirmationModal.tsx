@@ -1,4 +1,5 @@
-import { removeAddress } from "@/api/profile";
+import { removeAddress } from "@/api/user";
+import { keys } from "@/api/queryKeys";
 import { useAppSelector } from "@/hooks/useAppSelector";
 import { resetDraft } from "@/store/ui/addressDraftSlice";
 import { hideConfirmationModal } from "@/store/ui/uiSlice";
@@ -16,7 +17,7 @@ function RemoveAddressConfirmationModal() {
   );
 
   const { mutate } = useMutation({
-    mutationKey: ["profile", "addresses"],
+    mutationKey: keys.me.addresses(),
     mutationFn: removeAddress,
     onError: (error) => {
       toast.error(error.message);

@@ -45,8 +45,8 @@ function ProductOrderDetails({ product }: ProductOrderDetailsProps) {
   if (!product) return null;
 
   return (
-    <div className="sticky top-[140px] md:w-3/6 w-full h-fit flex flex-col gap-6">
-      <div className="flex flex-col gap-5 bg-white rounded-lg text-lg px-6 py-7 max-lg:-mt-3">
+    <div className="md:sticky md:top-[140px] md:w-3/6 w-full h-fit flex flex-col gap-6">
+      <div className="flex flex-col gap-5 bg-white rounded-lg text-lg px-6 py-7">
         <h2 className=" font-semibold border-b border-light-gray pb-3">
           فرم سفارش
         </h2>

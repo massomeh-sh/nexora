@@ -2,54 +2,22 @@ import { profileGetMeOption } from "@/api/profileQueries";
 import { profileLinks } from "@/constants/profileLinks";
 import { useQuery } from "@tanstack/react-query";
 import { FiEdit3 } from "react-icons/fi";
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 import { IoExitOutline } from "react-icons/io5";
-import { toast } from "sonner";
-import { useEffect } from "react";
-import { useLogout } from "@/hooks/useLogout";
 import { useDispatch } from "react-redux";
-import { clearCartAtStore } from "@/store/cart/cartSlice";
-import { clearUser } from "@/store/user/userSlice";
-import { clearLocalWishlist } from "@/store/wishlist/wishlistSlice";
-import { ApiError } from "@/api/apiClient";
 import { phoneNumberFormatter } from "@/utils/phoneNumberFormatter";
 import BreadCrumbs from "@/UI/BreadCrumbs";
 import type { BreadCrumbsItem } from "@/types/breadCrumbsItem";
+import { showConfirmationModal } from "@/store/ui/uiSlice";
 
 const dividerClass =
   "relative not-last:after:absolute not-last:after:bottom-0 not-last:after:inset-x-6 not-last:after:h-px not-last:after:bg-light-gray";
 
 function ProfileLayoutPage() {
-  const { data, error, isError } = useQuery(profileGetMeOption());
-  const navigate = useNavigate();
+  const { data } = useQuery(profileGetMeOption());
   const dispatch = useDispatch();
 
-  const { mutateAsync } = useLogout();
-
-  useEffect(() => {
-    if (isError) {
-      toast.error(error.message);
-    }
-  }, [isError, error]);
-
-  if (isError) return null;
-
   const user = data?.user;
-
-  const handleLogoutUser = () => {
-    try {
-      mutateAsync();
-      dispatch(clearCartAtStore());
-      dispatch(clearUser());
-      dispatch(clearLocalWishlist());
-
-      navigate("/", { replace: true });
-    } catch (error) {
-      const errorMessage =
-        error instanceof ApiError ? error.message : "خطایی رخ داد";
-      toast.error(errorMessage);
-    }
-  };
 
   const breadCrumbsItems: BreadCrumbsItem[] = [
     { label: "خانه", to: "/" },
@@ -60,7 +28,7 @@ function ProfileLayoutPage() {
     <section className="max-md:-mt-6">
       <BreadCrumbs items={breadCrumbsItems} />
       <div className="grid grid-cols-[30%_1fr] gap-6">
-        <aside className="bg-white rounded-lg sticky top-40 self-start">
+        <aside className="bg-white rounded-lg sticky top-40 max-lg:top-30 self-start">
           <ul className="flex flex-col w-full">
             <li
               className={`flex items-center justify-between px-8 py-6 ${dividerClass}`}
@@ -99,7 +67,7 @@ function ProfileLayoutPage() {
             })}
             <li className={dividerClass}>
               <button
-                onClick={handleLogoutUser}
+                onClick={() => dispatch(showConfirmationModal("logout"))}
                 aria-label="خروج از حساب کاربری"
                 type="button"
                 className="flex w-full items-center gap-4 px-8 py-5 cursor-pointer transition-colors hover:bg-red-50 hover:text-red-600"

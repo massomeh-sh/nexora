@@ -10,15 +10,32 @@ export interface ProductAlertState {
 }
 
 export interface uiState {
-  currentModal: "quickView" | "shareLink" | "addAddress" | null;
+  currentModal:
+    | "quickView"
+    | "shareLink"
+    | "addAddress"
+    | "editPersonalInfo"
+    | null;
   currentBottomSheet: "sortReview" | null;
-  confirmationModal: "cart" | "wishlist" | "address" | null;
+  confirmationModal:
+    | "cart"
+    | "wishlist"
+    | "address"
+    | "history"
+    | "logout"
+    | null;
   activeSidebar: "cart" | "wishlist" | "menu" | null;
   selectedProduct: Product | undefined;
   productAlert: ProductAlertState | null;
 }
 
-export type Confirmation = "cart" | "wishlist" | "address" | null;
+export type Confirmation =
+  | "cart"
+  | "wishlist"
+  | "address"
+  | "history"
+  | "logout"
+  | null;
 
 export type Step = "map" | "details" | "confirm" | "manual" | "confirmMap";
 

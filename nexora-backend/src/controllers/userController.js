@@ -4,6 +4,8 @@ const Order = require("../models/Order");
 const Product = require("../models/Product");
 const Counter = require("../models/Counter");
 const Wishlist = require("../models/Wishlist");
+const Cart = require("../models/Cart");
+const { clearTokenCookie } = require("../utils/tokenCookie");
 
 const WISHLIST_POPULATE_FIELDS =
     "name images price discountPrice stock unit brand rating numReviews description shortDescription variants";
@@ -45,7 +47,7 @@ exports.getMe = catchAsync(async (req, res) => {
 
 // PUT /api/users/me
 exports.updateMe = catchAsync(async (req, res) => {
-    const updates = pick(req.body, ["name", "phone"]);
+    const updates = pick(req.body, ["firstName", "lastName", "phone"]);
     const user = await User.findByIdAndUpdate(req.user._id, updates, {
         new: true,
         runValidators: true,
@@ -499,9 +501,154 @@ exports.toggleWishlist = catchAsync(async (req, res) => {
     await wishlist.save();
     await wishlist.populate("products", WISHLIST_POPULATE_FIELDS);
 
+
     res.json({
         success: true,
         added: !exists,
         wishlist: wishlist.products.filter(Boolean),
     });
+});
+
+
+
+// ---------- بازدیدهای اخیر ----------
+
+const RECENTLY_VIEWED_LIMIT = 30;
+
+// POST /api/users/me/recently-viewed/:productId
+exports.addRecentlyViewed = catchAsync(async (req, res) => {
+    const { productId } = req.params;
+    if (!mongoose.isValidObjectId(productId)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "شناسه محصول نامعتبر است" });
+    }
+
+    const exists = await Product.exists({ _id: productId });
+    if (!exists) {
+        return res
+            .status(404)
+            .json({ success: false, message: "محصول یافت نشد" });
+    }
+
+    // اگر قبلاً دیده شده بود، اول حذفش می‌کنیم تا دوباره بیاد اول لیست
+    await User.updateOne(
+        { _id: req.user._id },
+        { $pull: { recentlyViewed: { product: productId } } },
+    );
+
+    await User.updateOne(
+        { _id: req.user._id },
+        {
+            $push: {
+                recentlyViewed: {
+                    $each: [{ product: productId, viewedAt: new Date() }],
+                    $position: 0,
+                    $slice: RECENTLY_VIEWED_LIMIT,
+                },
+            },
+        },
+    );
+
+    res.json({ success: true });
+});
+
+// GET /api/users/me/recently-viewed?limit=7
+exports.getRecentlyViewed = catchAsync(async (req, res) => {
+    const limit = Math.min(
+        Number(req.query.limit) || RECENTLY_VIEWED_LIMIT,
+        RECENTLY_VIEWED_LIMIT,
+    );
+
+    const user = await User.findById(req.user._id)
+        .populate("recentlyViewed.product", WISHLIST_POPULATE_FIELDS)
+        .lean();
+
+    const items = (user.recentlyViewed || [])
+        .map((i) => i.product)
+        .filter(Boolean)
+        .slice(0, limit);
+
+    // اگر کمتر از limit بود، با محصولات تصادفی تکمیل می‌کنیم
+    const missing = limit - items.length;
+    if (missing > 0) {
+        const seenIds = items.map((p) => p._id);
+
+        const randoms = await Product.aggregate([
+            { $match: { _id: { $nin: seenIds } } },
+            { $sample: { size: missing } },
+            {
+                $project: {
+                    name: 1,
+                    images: 1,
+                    price: 1,
+                    discountPrice: 1,
+                    stock: 1,
+                    unit: 1,
+                    brand: 1,
+                    rating: 1,
+                    numReviews: 1,
+                    description: 1,
+                    shortDescription: 1,
+                    variants: 1,
+                },
+            },
+        ]);
+
+        items.push(...randoms);
+    }
+
+    res.set("Cache-Control", "no-store");
+    res.json({ success: true, items });
+});
+
+// DELETE /api/users/me/recently-viewed/:productId
+exports.removeRecentlyViewed = catchAsync(async (req, res) => {
+    const { productId } = req.params;
+    if (!mongoose.isValidObjectId(productId)) {
+        return res
+            .status(400)
+            .json({ success: false, message: "شناسه محصول نامعتبر است" });
+    }
+
+    await User.updateOne(
+        { _id: req.user._id },
+        { $pull: { recentlyViewed: { product: productId } } },
+    );
+
+    res.json({ success: true, productId });
+});
+
+// DELETE /api/users/me   body: { password }
+exports.deleteMe = catchAsync(async (req, res) => {
+    const { password } = req.body;
+
+    if (!password) {
+        return res
+            .status(400)
+            .json({ success: false, message: "رمز عبور را وارد کنید" });
+    }
+
+    const user = await User.findById(req.user._id).select("+password");
+    if (!user || !(await user.matchPassword(password))) {
+        return res
+            .status(400)
+            .json({ success: false, message: "رمز عبور اشتباه است" });
+    }
+
+    // داده‌های وابسته به کاربر
+    await Wishlist.deleteOne({ user: user._id });
+    await Cart.deleteOne({ user: user._id });
+
+    // نظرهای کاربر روی محصولات حذف نمی‌شن، فقط ناشناس می‌شن
+    await Product.updateMany(
+        { "reviews.user": user._id },
+        { $set: { "reviews.$[r].isAnonymous": true } },
+        { arrayFilters: [{ "r.user": user._id }] },
+    );
+
+    await User.deleteOne({ _id: user._id });
+
+    clearTokenCookie(res);
+    res.json({ success: true, message: "حساب کاربری شما حذف شد" });
 });

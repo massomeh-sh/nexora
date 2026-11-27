@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { cancelOrderItem } from "@/api/order.ts";
 import { toast } from "sonner";
 import type { ApiError } from "@/api/apiClient.ts";
-import { queryClient } from "@/routes/router.tsx";
+import { keys } from "@/api/queryKeys.ts";
 
 interface OrderConfirmationModalProps {
   orderId: string;
@@ -20,11 +20,10 @@ function OrderConfirmationModal({
   closeModal,
 }: OrderConfirmationModalProps): JSX.Element {
   const { mutate } = useMutation({
-    mutationKey: ["profile"],
+    mutationKey: keys.me.orders(),
     mutationFn: cancelOrderItem,
     onSuccess: () => {
       toast.success("سفارش لغو شد");
-      queryClient.invalidateQueries({ queryKey: ["myOrders"] });
     },
     onError: (err: ApiError) => {
       toast.error(err.message || "لغو سفارش انجام نشد");

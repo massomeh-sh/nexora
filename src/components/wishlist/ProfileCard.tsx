@@ -1,4 +1,5 @@
 import { setSelectedProduct, showConfirmationModal } from "@/store/ui/uiSlice";
+import type { Confirmation } from "@/store/ui/uiTypes";
 import type { Product } from "@/types/product";
 import DiscountPrice from "@/UI/DiscountPrice";
 import { getDiscountPercent } from "@/utils/getDiscountPercent";
@@ -8,11 +9,12 @@ import { LuShoppingCart } from "react-icons/lu";
 import { MdDeleteOutline } from "react-icons/md";
 import { useDispatch } from "react-redux";
 
-interface ProfileWishlistCardProps {
+interface ProfileCardProps {
   product: Product;
+  cardName: Confirmation;
 }
 
-function ProfileWishlistCard({ product }: ProfileWishlistCardProps) {
+function ProfileCard({ product, cardName }: ProfileCardProps) {
   const discountPercent = getDiscountPercent(product);
   const dispatch = useDispatch();
 
@@ -20,7 +22,7 @@ function ProfileWishlistCard({ product }: ProfileWishlistCardProps) {
     e.preventDefault();
     e.stopPropagation();
     dispatch(setSelectedProduct(product));
-    dispatch(showConfirmationModal("wishlist"));
+    dispatch(showConfirmationModal(cardName));
   };
 
   return (
@@ -83,4 +85,4 @@ function ProfileWishlistCard({ product }: ProfileWishlistCardProps) {
   );
 }
 
-export default ProfileWishlistCard;
+export default ProfileCard;

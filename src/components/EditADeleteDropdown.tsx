@@ -9,7 +9,7 @@ import type { MouseEvent } from "react";
 interface EditADeleteDropdownProps {
   onEdit: (e: MouseEvent<HTMLButtonElement>) => void;
   onDelete?: () => void;
-  protect: boolean;
+  protect?: boolean;
   addressId?: string;
 }
 

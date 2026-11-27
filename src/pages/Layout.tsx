@@ -24,6 +24,9 @@ import { useDispatch } from "react-redux";
 import MenuSidebar from "../components/MenuSidebar.tsx";
 import FilterBottomSheet from "@/components/product/FilterBottomSheet.tsx";
 import AddAddressModal from "@/components/address/AddAddressModal.tsx";
+import HistoryConfirmationModal from "@/components/product/HistoryConfirmationModal.tsx";
+import { keys } from "@/api/queryKeys.ts";
+import LogoutConfirmationModal from "@/components/user/LogoutConfirmationModal.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();
@@ -31,8 +34,9 @@ function LayoutPage(): JSX.Element {
   const currentModal = useAppSelector((state) => state.ui.currentModal);
 
   const { data: user } = useQuery({
-    queryKey: ["me"],
+    queryKey: keys.me.profile(),
     queryFn: getMe,
+    meta: { silent: true },
     retry: false,
   });
 
@@ -43,12 +47,7 @@ function LayoutPage(): JSX.Element {
     isError: wishlistIsError,
     error: wishlistError,
   } = useQuery({
-    queryKey: [
-      "wishlist",
-      {
-        user: userId,
-      },
-    ],
+    queryKey: keys.me.wishlist(),
     queryFn: getWishlist,
     enabled: !!userId,
   });
@@ -58,7 +57,7 @@ function LayoutPage(): JSX.Element {
     isError: cartIsError,
     error: cartError,
   } = useQuery({
-    queryKey: ["cart", { user: userId }],
+    queryKey: keys.me.cart(),
     queryFn: getCart,
     enabled: !!userId,
   });
@@ -113,8 +112,10 @@ function LayoutPage(): JSX.Element {
       <QuickViewModal key={selectedProduct?._id} />
       <ProductSharingModal key={currentModal} />
       <WishlistConfirmationModal />
+      <HistoryConfirmationModal />
       <AddAddressModal />
       <CartConfirmationModal />
+      <LogoutConfirmationModal />
       <main className="px-36 py-8 max-lg:px-6">
         <Outlet />
       </main>

@@ -22,6 +22,7 @@ export async function signIn(params: SignInParams): Promise<AuthResponse> {
   });
 }
 
+// PRIVATE
 export async function getMe(): Promise<MeResponse> {
   return apiFetch("/api/auth/me");
 }

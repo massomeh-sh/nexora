@@ -150,7 +150,7 @@ export const confirmAddressSchema = z
     }
   });
 
-export const manualSetAddress = z.object({
+export const manualSetAddressSchema = z.object({
   plaque: z.string().optional(),
   unit: z.string().optional(),
   postalCode: z
@@ -164,4 +164,19 @@ export const manualSetAddress = z.object({
     .min(1, "لطفا آدرس محل اقامت خود را وارد کنید")
     .min(10, "آدرس باید حداقل ۱۰ کاراکتر باشد")
     .max(300, "آدرس بیش از حد طولانی است"),
+});
+
+export const editPersonalInfoSchema = z.object({
+  firstName: z
+    .string()
+    .min(1, "لطفا نام خود را وارد کنید")
+    .max(20, "نام شما نمیتواند بیشتر از ۲۰ کاراکتر باشد"),
+  lastName: z
+    .string()
+    .min(1, "لطفا نام خانوادگی خود را وارد کنید")
+    .max(20, "نام خانوادگی شما نمیتواند بیشتر از ۵۰ کاراکتر باشد"),
+  phone: z
+    .string()
+    .min(1, "لطفا شماره تلفن خود را وارد کنید")
+    .regex(PHONE_RULE, "لطفا یک شماره تلفن معتبر وارد کنید."),
 });

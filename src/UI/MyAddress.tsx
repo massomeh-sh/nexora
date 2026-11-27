@@ -1,13 +1,13 @@
 import { updateAddressOptions } from "@/api/profileQueries";
 import EditADeleteDropdown from "@/components/EditADeleteDropdown";
-import { useAppSelector } from "@/hooks/useAppSelector";
+import useClickOutside from "@/hooks/useClickOutside";
 import { resetDraft, startEditing } from "@/store/ui/addressDraftSlice";
 import { hideModal } from "@/store/ui/uiSlice";
 import type { Address } from "@/types/profileTypes";
 import { phoneNumberFormatter } from "@/utils/phoneNumberFormatter";
 import { useMutation } from "@tanstack/react-query";
 import type { KeyboardEvent, MouseEvent as ReactMouseEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { CiLocationOn } from "react-icons/ci";
 import { useDispatch } from "react-redux";
@@ -21,10 +21,7 @@ interface MyAddressProps {
 function MyAddress({ addressDetails, showAddAddressModal }: MyAddressProps) {
   const dispatch = useDispatch();
   const [showDropDown, setShowDropDown] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const currentConfirmationModal = useAppSelector(
-    (state) => state.ui.confirmationModal,
-  );
+  const menuRef = useClickOutside(() => setShowDropDown(false));
 
   const { mutate: mutateUpdateAddress } = useMutation({
     ...updateAddressOptions(),
@@ -36,20 +33,6 @@ function MyAddress({ addressDetails, showAddAddressModal }: MyAddressProps) {
       dispatch(hideModal());
     },
   });
-
-  useEffect(() => {
-    if (!showDropDown || currentConfirmationModal === "address") return;
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setShowDropDown(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [menuRef, showDropDown, currentConfirmationModal]);
 
   const handleEditAddress = (e: ReactMouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();

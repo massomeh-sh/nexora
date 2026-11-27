@@ -9,12 +9,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import DotsSpinner from "@/UI/DotsSpinner";
 import { useMutation } from "@tanstack/react-query";
-import { addNewAddress } from "@/api/profile";
+import { addNewAddress } from "@/api/user";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
 import { hideModal } from "@/store/ui/uiSlice";
 import { resetDraft } from "@/store/ui/addressDraftSlice";
 import { updateAddressOptions } from "@/api/profileQueries";
+import { keys } from "@/api/queryKeys";
 
 interface ConfirmStepProps {
   onClose: () => void;
@@ -44,8 +45,9 @@ function ConfirmStep({ onClose }: ConfirmStepProps) {
 
   const { mutate: mutateNewAddress, isPending: isAddingNewAddress } =
     useMutation({
-      mutationKey: ["profile", "addresses"],
+      mutationKey: keys.me.addresses(),
       mutationFn: addNewAddress,
+      meta: { silent: true },
       onError: (error) => {
         toast.error(error.message);
       },
