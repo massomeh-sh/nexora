@@ -1,9 +1,15 @@
 import { CiCreditCard1 } from "react-icons/ci";
 
-function FinancialPage() {
+interface FinancialPageProps {
+  editable: boolean;
+}
+
+function FinancialPage({ editable }: FinancialPageProps) {
   return (
     <section>
-      <h1 className="text-lg w-fit font-semibold pb-3 border-b-3 border-primary-blue">
+      <h1
+        className={`text-lg w-fit font-semibold pb-3 border-b-3 border-primary-blue ${editable ? "max-2xl:hidden" : ""}`}
+      >
         امور مالی
       </h1>
       <div>
@@ -12,7 +18,7 @@ function FinancialPage() {
             <CiCreditCard1 size={40} />
           </span>
           <p>بخش مالی هنوز فعال نشده است</p>
-          <span className="text-dark-gray text-sm">
+          <span className="text-dark-gray text-sm text-center">
             امکانات مالی و مشاهده جزعیات تراکنش ها در نسخه های آینده در دسترس
             شما قرار خواهد گرفت.
           </span>

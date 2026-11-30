@@ -48,7 +48,7 @@ function DetailsStep({ onClose }: DetailsStepProps) {
         <AddAddressForm />
       </div>
 
-      <div className="px-6 py-4 border-t bg-white border-light-gray sticky flex justify-end bottom-0 z-[2000] shadow-[0_-1px_2px_rgba(0,0,0,0.08)]">
+      <div className="p-6 border-t bg-white border-light-gray sticky flex justify-end bottom-0 z-[2000] shadow-[0_-1px_2px_rgba(0,0,0,0.08)]">
         <button
           type="submit"
           form="addressForm"

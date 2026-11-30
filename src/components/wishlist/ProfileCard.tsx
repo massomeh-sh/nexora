@@ -26,25 +26,25 @@ function ProfileCard({ product, cardName }: ProfileCardProps) {
   };
 
   return (
-    <div className="relative flex flex-col h-full gap-8 text-gray-800">
-      <span className="text-primary-blue text-lg font-semibold absolute -top-9 right-0">
+    <div className="relative flex flex-col max-2xl:grid max-2xl:grid-cols-[max-content_1fr] max-2xl:grid-rows-[max-content_max-content] h-full gap-8 text-gray-800">
+      <span className="text-primary-blue text-lg font-semibold absolute -top-9 right-0 px-2">
         فروش ویژه
       </span>
-      <div className="self-center w-40 h-">
+      <div className="self-center w-40 h-45">
         <img
           src={`${import.meta.env.VITE_API_BASE_URL}${product.images[0]}`}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover max-2xl:border max-2xl:border-lightest-gray max-2xl:rounded-lg"
         />
       </div>
-      <div className="flex-1 flex flex-col gap-3">
-        <h3 className="line-clamp-2">{product.name}</h3>
+      <div className="flex-1 flex flex-col  max-2xl:justify-center">
+        <h3 className="line-clamp-2 max-2xl:self-start">{product.name}</h3>
 
-        <span className="text-sm min-h-5 text-primary-red">
+        <span className="text-sm min-h-5 text-primary-red max-2xl:hidden">
           {product.stock < 10 && `تنها ${product.stock} در انبار باقی مانده`}
         </span>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between ">
           {discountPercent > 0 && (
             <span className="bg-primary-red px-2 py-1 text-white text-sm rounded-full">
               {discountPercent}%
@@ -65,21 +65,21 @@ function ProfileCard({ product, cardName }: ProfileCardProps) {
             <DiscountPrice discount={product.price} />
           </div>
         )}
+      </div>
 
-        <div className="flex items-center gap-3 mt-auto">
-          <button
-            type="button"
-            onClick={handleDeleteItem}
-            className="flex items-center justify-center text-gray-400 border border-gray-400 p-1.5 rounded-lg w-12 cursor-pointer"
-          >
-            <MdDeleteOutline size={22} />
-          </button>
+      <div className="flex items-center gap-3 mt-auto row-start-2  col-span-2">
+        <button
+          type="button"
+          onClick={handleDeleteItem}
+          className="flex items-center justify-center text-gray-400 border border-gray-400 p-1.5 rounded-lg w-12 cursor-pointer"
+        >
+          <MdDeleteOutline size={22} />
+        </button>
 
-          <button className="flex items-center justify-center gap-2 border border-primary-blue text-primary-blue w-full p-1 rounded-lg pointer-events-none ">
-            <LuShoppingCart size={22} />
-            <span>اضافه به سبد</span>
-          </button>
-        </div>
+        <button className="flex items-center justify-center gap-2 border border-primary-blue text-primary-blue w-full p-1 rounded-lg pointer-events-none">
+          <LuShoppingCart size={22} />
+          <span>اضافه به سبد</span>
+        </button>
       </div>
     </div>
   );

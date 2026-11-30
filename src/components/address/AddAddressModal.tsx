@@ -8,6 +8,7 @@ import ManualStep from "./ManualStep";
 import ConfirmStep from "./ConfirmStep";
 import { resetDraft } from "@/store/ui/addressDraftSlice";
 import ConfirmMapStep from "./ConfirmMapStep";
+import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
 function AddAddressModal() {
   const currentModal = useAppSelector((state) => state.ui.currentModal);
@@ -33,11 +34,13 @@ function AddAddressModal() {
     currentStep = <ConfirmMapStep onClose={handleCloseModal} />;
   }
 
+  useLockBodyScroll();
+
   return (
     <Modal
       open={currentModal === "addAddress"}
       close={handleCloseModal}
-      className="w-[40%] m-auto rounded-lg h-[80vh] overflow-hidden!"
+      className="w-[40%] m-auto rounded-lg h-[80vh] overflow-hidden! max-2xl:fixed max-2xl:inset-0 max-2xl:w-full! max-2xl:h-dvh! max-2xl:max-h-none max-2xl:max-w-none max-2xl:rounded-none! max-2xl:m-0!"
     >
       {currentStep}
     </Modal>

@@ -27,6 +27,7 @@ import AddAddressModal from "@/components/address/AddAddressModal.tsx";
 import HistoryConfirmationModal from "@/components/product/HistoryConfirmationModal.tsx";
 import { keys } from "@/api/queryKeys.ts";
 import LogoutConfirmationModal from "@/components/user/LogoutConfirmationModal.tsx";
+import BackToTopBtn from "@/UI/BackToTopBtn.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();
@@ -116,6 +117,7 @@ function LayoutPage(): JSX.Element {
       <AddAddressModal />
       <CartConfirmationModal />
       <LogoutConfirmationModal />
+      <BackToTopBtn />
       <main className="px-36 py-8 max-lg:px-6">
         <Outlet />
       </main>

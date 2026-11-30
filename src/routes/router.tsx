@@ -13,7 +13,6 @@ import WishlistPage from "../pages/Wishlist.tsx";
 import CartPage from "../pages/Cart.tsx";
 import ProductPage from "../pages/Product.tsx";
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
-import Loading from "../UI/Loading.tsx";
 import ProductsPage from "../pages/Products.tsx";
 import { searchLoader } from "../loaders/searchLoader.ts";
 import MobileOnlyRoute from "@/routes/MobileOnlyRoute.tsx";
@@ -21,7 +20,6 @@ import CategoriesPage from "@/pages/Categories.tsx";
 import CheckoutPage from "@/pages/Checkout.tsx";
 import { checkoutLoader } from "@/loaders/checkoutLoader.ts";
 import PaymentResultPage from "@/pages/PaymentResult.tsx";
-import NotFoundPage from "@/pages/NotFound.tsx";
 import OrdersPage from "@/pages/profile/Orders.tsx";
 import ListsPage from "@/pages/profile/Lists.tsx";
 import CommentsPage from "@/pages/profile/Comments.tsx";
@@ -41,6 +39,9 @@ import PersonalPage from "@/pages/personal/Personal.tsx";
 import FinancialPage from "@/pages/personal/Financial.tsx";
 import SecurityPage from "@/pages/personal/Security.tsx";
 import { toast } from "sonner";
+import ErrorPage from "@/pages/Error.tsx";
+import NotFoundPage from "@/pages/NotFound.tsx";
+import PageLoader from "@/UI/PageLoader.tsx";
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -73,72 +74,84 @@ export const queryClient = new QueryClient({
 });
 
 const router = createBrowserRouter([
+  { path: "*", element: <NotFoundPage /> },
   {
     element: <LayoutPage />,
     children: [
-      { path: "/", element: <HomePage /> },
       {
-        element: <MobileOnlyRoute />,
-        children: [{ path: "/categories", element: <CategoriesPage /> }],
-      },
-      {
-        path: "profile",
-        element: <ProfileLayoutPage />,
-        loader: getMeLoader,
+        errorElement: <ErrorPage />,
+        hydrateFallbackElement: <PageLoader />,
         children: [
-          { index: true, element: <ProfilePage /> },
-          { path: "orders", element: <OrdersPage />, loader: ordersLoader },
           {
-            path: "orders/:orderId",
-            element: <OrderDetailsPage />,
-            loader: orderDetailsLoader,
+            path: "error/:status",
+            loader: ({ params }) => {
+              throw new Response("Error", { status: Number(params.status) });
+            },
           },
-          { path: "lists", element: <ListsPage />, loader: wishlistLoader },
+          { path: "/", element: <HomePage /> },
           {
-            path: "comments",
-            element: <CommentsPage />,
-            loader: reviewsLoader,
+            element: <MobileOnlyRoute />,
+            children: [{ path: "/categories", element: <CategoriesPage /> }],
           },
           {
-            path: "addresses",
-            element: <AddressesPage />,
-            loader: addressesLoader,
+            path: "profile",
+            element: <ProfileLayoutPage />,
+            loader: getMeLoader,
+            children: [
+              { index: true, element: <ProfilePage /> },
+              { path: "orders", element: <OrdersPage />, loader: ordersLoader },
+              {
+                path: "orders/:orderId",
+                element: <OrderDetailsPage />,
+                loader: orderDetailsLoader,
+              },
+              { path: "lists", element: <ListsPage />, loader: wishlistLoader },
+              {
+                path: "comments",
+                element: <CommentsPage />,
+                loader: reviewsLoader,
+              },
+              {
+                path: "addresses",
+                element: <AddressesPage fullScreenOnMobile />,
+                loader: addressesLoader,
+              },
+              {
+                path: "user-history",
+                element: <UserHistoryPage />,
+                loader: userHistoryLoader,
+              },
+            ],
           },
           {
-            path: "user-history",
-            element: <UserHistoryPage />,
-            loader: userHistoryLoader,
+            path: "wishlist",
+            element: <WishlistPage />,
           },
-        ],
-      },
-      {
-        path: "wishlist",
-        element: <WishlistPage />,
-      },
-      {
-        path: "cart",
-        element: <CartPage />,
-      },
-      {
-        path: "product/:productName",
-        element: <ProductPage />,
-        hydrateFallbackElement: <Loading />,
-      },
-      {
-        path: "products",
-        element: <ProductsPage />,
-        loader: searchLoader,
-      },
-      {
-        path: "checkout",
-        element: <CheckoutPage />,
-        loader: checkoutLoader,
-      },
-      {
-        path: "payment",
-        children: [
-          { index: true, element: <Navigate to="/checkout" replace /> },
-          { path: "result", element: <PaymentResultPage /> },
+          {
+            path: "cart",
+            element: <CartPage />,
+          },
+          {
+            path: "product/:productName",
+            element: <ProductPage />,
+          },
+          {
+            path: "products",
+            element: <ProductsPage />,
+            loader: searchLoader,
+          },
+          {
+            path: "checkout",
+            element: <CheckoutPage />,
+            loader: checkoutLoader,
+          },
+          {
+            path: "payment",
+            children: [
+              { index: true, element: <Navigate to="/checkout" replace /> },
+              { path: "result", element: <PaymentResultPage /> },
+            ],
+          },
         ],
       },
     ],
@@ -155,23 +168,24 @@ const router = createBrowserRouter([
       { path: "reset-password/:token", element: <ResetPasswordPage /> },
     ],
   },
-  { path: "*", element: <NotFoundPage /> },
   {
     element: <PersonlLayoutPage />,
     loader: getMeLoader,
+    hydrateFallbackElement: <PageLoader />,
+    errorElement: <ErrorPage />,
     children: [
       { path: "/personal", element: <PersonalPage /> },
       {
         path: "/financial",
-        element: <FinancialPage />,
+        element: <FinancialPage editable />,
       },
       {
         path: "/security",
-        element: <SecurityPage />,
+        element: <SecurityPage editable />,
       },
       {
         path: "address",
-        element: <AddressesPage />,
+        element: <AddressesPage editable />,
       },
     ],
   },

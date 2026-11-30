@@ -1,79 +1,24 @@
 import { useAppSelector } from "@/hooks/useAppSelector";
-import { hideModal } from "@/store/ui/uiSlice";
 import Modal from "@/UI/modal/Modal";
-import { useDispatch } from "react-redux";
 import { IoCloseOutline } from "react-icons/io5";
 import { TbUserEdit } from "react-icons/tb";
 import FloatingLabelInput from "@/UI/form/FloatingLabelInput";
 import { FiPhone, FiUser, FiUsers } from "react-icons/fi";
-import type z from "zod";
-import { editPersonalInfoSchema } from "@/schema";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { phoneNumberFormatter } from "@/utils/phoneNumberFormatter";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { updateMe } from "@/api/user";
-import { toast } from "sonner";
 import DotsSpinner from "@/UI/DotsSpinner";
-import { setUser } from "@/store/user/userSlice";
-import { keys } from "@/api/queryKeys";
-import { queryClient } from "@/routes/router";
-type FormField = z.infer<typeof editPersonalInfoSchema>;
+import useEditProfileInfo from "@/hooks/useEditProfileInfo";
+import { useDispatch } from "react-redux";
+import { hideModal } from "@/store/ui/uiSlice";
 
 function EditPersonalInfoModal() {
   const currentModal = useAppSelector((state) => state.ui.currentModal);
-  const userData = useAppSelector((state) => state.user);
   const dispatch = useDispatch();
-
-  const { mutate, isPending } = useMutation({
-    mutationFn: updateMe,
-    meta: { silent: true },
-    onSuccess: async (data) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: keys.me.account() }),
-        queryClient.invalidateQueries({ queryKey: keys.me.profile() }),
-      ]);
-      toast.success("اطلاعات شما با موفقیت ویرایش شد");
-      dispatch(
-        setUser({
-          firstName: data.firstName,
-          lastName: data.lastName,
-          phone: data.phone,
-        }),
-      );
-      handleCloseModal();
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormField>({
-    defaultValues: {
-      firstName: userData.firstName ?? "",
-      lastName: userData.lastName ?? "",
-      phone: phoneNumberFormatter(userData.phone),
-    },
-    resolver: zodResolver(editPersonalInfoSchema),
-  });
 
   const handleCloseModal = () => {
     dispatch(hideModal());
   };
 
-  const onSubmit: SubmitHandler<FormField> = (data) => {
-    const newUserInfo = {
-      firstName: data.firstName,
-      lastName: data.lastName,
-      phone: data.phone,
-    };
-
-    mutate(newUserInfo);
-  };
+  const { isPending, register, handleSubmit, errors, isSubmitting, onSubmit } =
+    useEditProfileInfo({ onClose: handleCloseModal });
 
   return (
     <Modal

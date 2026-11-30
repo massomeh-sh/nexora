@@ -55,8 +55,6 @@ function CheckoutPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  console.log(user);
-
   const { mutateAsync } = useMutation({
     mutationFn: createOrder,
     onSuccess: async () => {

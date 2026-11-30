@@ -11,8 +11,8 @@ function MapStep({ onClose }: MapStepProps) {
   const isEditing = addressDraft.isEditing;
 
   return (
-    <>
-      <div className="flex flex-col p-6 relative">
+    <div className="flex flex-col h-full">
+      <div className="flex flex-col p-6 relative shrink-0">
         <button onClick={onClose} className="cursor-pointer">
           <IoClose className="absolute left-4 top-6 text-dark-gray" size={25} />
         </button>
@@ -26,10 +26,10 @@ function MapStep({ onClose }: MapStepProps) {
           </p>
         </div>
       </div>
-      <div className="px-6 h-full">
+      <div className="px-6 flex-1 min-h-0 flex flex-col">
         <AddressMap key={addressDraft.draft._id ?? "new"} />
       </div>
-    </>
+    </div>
   );
 }
 

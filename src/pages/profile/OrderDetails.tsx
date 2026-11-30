@@ -13,6 +13,7 @@ import DotsSpinner from "@/UI/DotsSpinner";
 import OrderConfirmationModal from "@/components/order/OrderConfirmationModal";
 import { STATUS_LABELS } from "@/constants/orderStatus";
 import { calcOrderDiscount } from "@/utils/calcOrderDiscount";
+import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
 function OrderDetailsPage() {
   const navigate = useNavigate();
@@ -22,6 +23,8 @@ function OrderDetailsPage() {
   const [showDropDown, setShowDropDown] = useState(false);
   const [openConfirmationModal, setOpenConfirmationModal] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState("");
+
+  useLockBodyScroll();
 
   const handleOpenModal = (orderItemId: string) => {
     setSelectedItemId(orderItemId);
@@ -47,12 +50,18 @@ function OrderDetailsPage() {
       : orderDetails.shippingPrice;
 
   return (
-    <section className="-mx-6">
-      <div className="flex items-center gap-3 border-b px-8 pb-6 border-light-gray">
+    <section
+      dir="ltr"
+      className="h-full 2xl:-mx-6 max-2xl:overflow-y-auto scrollbar-auto max-2xl:fixed max-2xl:inset-0 max-2xl:z-[102] max-2xl:bg-white"
+    >
+      <div
+        dir="rtl"
+        className="flex items-center gap-2 border-b px-6 pb-6 border-light-gray max-2xl:pt-6"
+      >
         <button
           onClick={() => navigate(-1)}
           aria-label="بازگشت به صفحه قبل"
-          className="cursor-pointer"
+          className="cursor-pointer 2xl:hidden"
         >
           <GoArrowRight size={25} />
         </button>
@@ -64,18 +73,21 @@ function OrderDetailsPage() {
         </div>
       ) : (
         <>
-          <div className="flex flex-col gap-5 text-lg mt-5 text-gray-500">
-            <div className="flex items-center gap-4 border-b border-light-gray pb-6 px-8">
-              <p className="space-x-3">
+          <div
+            dir="rtl"
+            className="flex flex-col gap-5 text-lg max-md:text-sm mt-5 text-gray-500"
+          >
+            <div className="flex items-center max-2xl:flex-col max-2xl:items-start gap-4 border-b border-light-gray pb-6 px-6">
+              <p className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                 <span>کد پیگیری سفارش</span>
                 <span className="text-black">
                   {orderDetails.orderNumber ?? orderDetails._id}
                 </span>
               </p>
 
-              <span>•</span>
+              <span className="max-2xl:hidden">•</span>
 
-              <button className="space-x-3">
+              <button className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                 <span>تاریخ ثبت سفارش</span>
                 <span className="text-black">
                   {dateFormatter(orderDetails.createdAt)}
@@ -83,25 +95,25 @@ function OrderDetailsPage() {
               </button>
 
               <span
-                className={`mr-auto rounded-full px-3 py-1 text-sm ${STATUS_LABELS[orderDetails.status]?.className ?? ""}`}
+                className={`max-2xl:hidden mr-auto rounded-full px-3 py-1 text-sm ${STATUS_LABELS[orderDetails.status]?.className ?? ""}`}
               >
                 {STATUS_LABELS[orderDetails.status]?.label ??
                   orderDetails.status}
               </span>
             </div>
 
-            <div className="flex flex-col gap-4 border-b pb-6 border-light-gray px-8">
-              <div className="flex items-center gap-4">
-                <p className="space-x-3">
+            <div className="flex flex-col gap-4 border-b pb-6 border-light-gray px-6">
+              <div className="flex items-center max-2xl:flex-col max-2xl:items-start  gap-4">
+                <p className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                   <span>تحویل گیرنده</span>
                   <span className="text-black">
                     {orderDetails.shippingAddress.fullName}
                   </span>
                 </p>
 
-                <span>•</span>
+                <span className="max-2xl:hidden">•</span>
 
-                <p className="space-x-3">
+                <p className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                   <span>شماره موبایل</span>
                   <span className="text-black">
                     {phoneNumberFormatter(
@@ -111,7 +123,7 @@ function OrderDetailsPage() {
                 </p>
               </div>
 
-              <p className="space-x-3">
+              <p className="flex items-start gap-3 max-2xl:flex-col">
                 <span>آدرس</span>
                 <span className="text-black">
                   {orderDetails.shippingAddress?.address}
@@ -119,9 +131,9 @@ function OrderDetailsPage() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-5 pb-6 border-b border-light-gray px-8">
-              <div className="flex items-center gap-4">
-                <p className="space-x-3">
+            <div className="flex flex-col gap-5 pb-6 border-b border-light-gray px-6 ">
+              <div className="flex items-center max-2xl:flex-col max-2xl:items-start gap-4">
+                <p className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                   <span>مبلغ</span>
                   <span className="text-black">
                     {priceFormatter(orderDetails.totalPrice)} تومان{" "}
@@ -140,7 +152,7 @@ function OrderDetailsPage() {
                   </>
                 )}
 
-                <p className="space-x-3">
+                <p className="flex items-center gap-3 max-2xl:justify-between max-2xl:w-full">
                   <span>نوع پرداخت</span>
                   <span className="text-black">
                     {orderDetails.paymentMethod}
@@ -150,7 +162,7 @@ function OrderDetailsPage() {
                 {orderDetails.status !== "pending" && (
                   <button
                     onClick={() => setShowDropDown((pre) => !pre)}
-                    className="text-primary-blue mr-auto font-semibold flex items-center cursor-pointer"
+                    className="text-primary-blue mr-auto font-semibold flex items-center cursor-pointer max-2xl:mx-auto max-2xl:py-4"
                   >
                     <span>تاریخچه تراکنش ها </span>
                     <MdKeyboardArrowDown
@@ -189,14 +201,14 @@ function OrderDetailsPage() {
               )}
 
               {showDropDown && (
-                <div className="border border-light-gray rounded-lg p-6 grid grid-cols-[max-content_1fr_1fr] gap-8 text-gray-800">
+                <div className="border border-light-gray rounded-lg p-6 grid grid-cols-[max-content_1fr_1fr] max-md:grid-cols-[max-content_1fr] gap-8 max-md:gap-4 text-gray-800">
                   {orderDetails.isPaid && (
                     <FaCheck size={25} className="text-green-400 self-center" />
                   )}
                   {!orderDetails.isPaid && (
                     <MdOutlineCancel
                       size={25}
-                      className="text-primary-red self-center"
+                      className="text-primary-red self-center max-md:self-start"
                     />
                   )}
                   <div className="flex flex-col gap-1 justify-self-start">
@@ -210,7 +222,7 @@ function OrderDetailsPage() {
                       <span>{orderDetails.paymentMethod}</span>
                     </p>
                   </div>
-                  <div className="flex gap-6 self-start justify-self-end">
+                  <div className="flex gap-6 self-start justify-self-end max-md:col-start-2">
                     <span>{dateFormatter(orderDetails.createdAt)}</span>
                     <span>
                       {priceFormatter(orderDetails.totalPrice)} تومان{" "}
@@ -221,11 +233,14 @@ function OrderDetailsPage() {
             </div>
           </div>
 
-          <ul className="mt-8 mx-5 border border-light-gray rounded-lg">
+          <ul
+            dir="rtl"
+            className="mt-8 2xl:mx-6 2xl:border border-light-gray rounded-lg"
+          >
             {orderDetails.items.map((item) => (
               <li
                 key={item._id}
-                className="px-6 not-last:border-b not-last:border-light-gray pt-8"
+                className="px-6 max-2xl:px-4 2xl:not-last:border-b not-last:border-light-gray 2xl:pt-8"
               >
                 <OrderItemCard
                   canCancel={item.canCancel}

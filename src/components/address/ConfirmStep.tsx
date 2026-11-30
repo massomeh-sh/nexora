@@ -205,7 +205,7 @@ function ConfirmStep({ onClose }: ConfirmStepProps) {
         </form>
       </div>
 
-      <div className="px-6 py-4 border-t bg-white border-light-gray sticky bottom-0 z-[2000] shadow-[0_-1px_2px_rgba(0,0,0,0.08)] flex items-center justify-between gap-5">
+      <div className="px-6 py-6 border-t bg-white border-light-gray sticky bottom-0 z-[2000] shadow-[0_-1px_2px_rgba(0,0,0,0.08)] flex items-center justify-between gap-5">
         <button
           type="button"
           onClick={onClose}

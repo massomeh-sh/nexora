@@ -5,16 +5,24 @@ import { showConfirmationModal } from "@/store/ui/uiSlice";
 import { useState } from "react";
 import DeleteAccountConfirmationModal from "@/components/user/DeleteAccountConfirmationModal";
 
-function SecurityPage() {
+interface SecurityPageProps {
+  editable: boolean;
+}
+
+function SecurityPage({ editable }: SecurityPageProps) {
   const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
 
   return (
     <section className="flex flex-col gap-5 text-lg">
-      <h1 className="text-lg w-fit font-semibold pb-3 border-b-3 border-primary-blue">
+      <h1
+        className={`text-lg w-fit font-semibold pb-3 border-b-3 border-primary-blue ${editable ? "max-2xl:hidden" : ""}`}
+      >
         حریم خصوصی
       </h1>
-      <ul className="*:border *:border-light-gray *:rounded-lg flex flex-col gap-2">
+      <ul
+        className={`*:border *:border-light-gray *:rounded-lg flex flex-col gap-2 ${editable ? "max-2xl:-mt-5" : ""} max-2xl:text-sm`}
+      >
         <li>
           <button
             type="button"

@@ -48,6 +48,8 @@ export interface ShippingAddress {
   city: string;
   postalCode: string;
   detail: string;
+  addressName: string;
+  address: string;
 }
 
 export interface OrderData {

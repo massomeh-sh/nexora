@@ -148,8 +148,6 @@ function Header(): JSX.Element {
               <button
                 type="button"
                 onClick={(e) => {
-                  console.log(e);
-
                   setIsDashboardDropdownOpen((pre) => !pre);
                 }}
                 aria-label="حساب کاربری"
@@ -223,7 +221,7 @@ function Header(): JSX.Element {
                             }}
                             className="flex items-center gap-4 pr-5 hover:bg-lightest-gray"
                           >
-                            <Icon size={26} className="shrink-0 text-black" />
+                            <Icon size={22} className="shrink-0 text-black" />
                             <span className="flex-1 py-4 ml-5 group-not-last:border-b border-light-gray">
                               {l.label}
                             </span>
@@ -240,7 +238,7 @@ function Header(): JSX.Element {
                         }}
                         className="flex items-center gap-4 px-6 py-4 hover:bg-lightest-gray w-full cursor-pointer"
                       >
-                        <MdLogout size={25} className="text-black -mr-1" />
+                        <MdLogout size={22} className="text-black -mr-1" />
                         <span>خروج از حساب کاربری</span>
                       </button>
                     </li>

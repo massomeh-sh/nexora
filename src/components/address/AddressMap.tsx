@@ -22,13 +22,14 @@ function AddressMap() {
   const mapEl = useRef<HTMLDivElement>(null);
   const dispatch = useDispatch();
 
+  const name = `${userData.firstName} ${userData.lastName}`;
+
   const { mutate: addLocation, isPending } = useMutation({
     mutationFn: getAddressFromPosition,
     onSuccess: (data, variables) => {
-      const receiverName = userData.name;
       const receiverPhone = userData.phone;
 
-      if (!receiverName || !receiverPhone) {
+      if (!name || !receiverPhone) {
         toast.error("نام و شماره ی دریافت کننده مشخص نیست");
         return;
       }
@@ -40,7 +41,7 @@ function AddressMap() {
           detail: data.formatted_address,
           position: variables,
           receiverPhone,
-          receiverName,
+          receiverName: name,
         }),
       );
 
@@ -71,7 +72,7 @@ function AddressMap() {
   const handleAddAddressManually = () => {
     dispatch(
       updateDraft({
-        receiverName: userData.name ?? "امیر",
+        receiverName: name ?? "امیر",
         receiverPhone: userData.phone ?? "0995580045",
       }),
     );
@@ -80,16 +81,16 @@ function AddressMap() {
   };
 
   return (
-    <div className="relative flex flex-col gap-5">
-      <div ref={mapEl} className="h-[400px] w-full"></div>
-      <div className="pointer-events-none z-[1000] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full">
+    <div className="relative flex flex-col gap-5 h-full">
+      <div ref={mapEl} className="h-[400px] w-full shrink-0"></div>
+      <div className="pointer-events-none z-[1000] absolute top-1/2 max-2xl:top-1/3 left-1/2 -translate-x-1/2 -translate-y-full">
         <div className="text-white rounded-full bg-primary-blue px-3 py-2 text-xs whitespace-nowrap">
           موقعیت تحویل سفارش
         </div>
         <div className="w-0.5 h-4 bg-primary-blue mx-auto" />
         <div className="w-2 h-[2.5px] bg-primary-blue rounded-2xl mx-auto" />
       </div>
-      <div className="flex items-center justify-between gap-3 text-lg">
+      <div className="flex items-center justify-between gap-3 text-lg mt-auto pb-6">
         <button
           onClick={handleAddAddressManually}
           type="button"

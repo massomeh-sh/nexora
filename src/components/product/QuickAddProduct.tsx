@@ -1,4 +1,4 @@
-import { type JSX, useEffect, useMemo, useState } from "react";
+import { type JSX, useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/types/product.ts";
 import UpdateQuantityWithDeleteBtn from "../../UI/UpdateQuantityWithDeleteBtn.tsx";
 import { useProductCart } from "@/hooks/useProductCart.ts";
@@ -31,6 +31,7 @@ function QuickAddProduct({
   } = useProductCart(product);
   const [showQuickAdd, setShowQuickAdd] = useState<boolean>(false);
   const wishlistItems = useAppSelector((state) => state.wishlist.items);
+  const barRef = useRef<HTMLDivElement>(null);
 
   const selectIsInWishList = useMemo(() => makeSelectIsInWishlist(), []);
   // This will give us the selector we want and why we do this? Why don't we use the selector that is already in wishlistSlice and don't create different one? because we want a specific selector for each product so they don't overwrite the other selector cache!
@@ -53,6 +54,31 @@ function QuickAddProduct({
     };
   }, []);
 
+  useEffect(() => {
+    const quickAddBar = barRef.current;
+    if (!quickAddBar) return;
+
+    const updateBarHeight = () => {
+      let height = quickAddBar.getBoundingClientRect().height;
+      if (!showQuickAdd) {
+        height = 0;
+      }
+
+      document.body.style.setProperty("--quick-add-height", `${height}px`);
+    };
+
+    const observer = new ResizeObserver(() => {
+      updateBarHeight();
+    });
+
+    observer.observe(quickAddBar);
+
+    return () => {
+      observer.disconnect();
+      document.body.style.setProperty("--quick-add-height", "0px");
+    };
+  }, [showQuickAdd]);
+
   const {
     inputQuantity: quantity,
     handleIncreaseQuantity,
@@ -72,9 +98,10 @@ function QuickAddProduct({
 
   return (
     <div
+      ref={barRef}
       inert={!showQuickAdd}
       aria-hidden={!showQuickAdd}
-      className={`fixed z-20 bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 bottom-0 max-lg:bottom-[70px] max-md:40 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 p+opacity-100" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
+      className={`fixed bottom-0 z-20 bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 max-md:40 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 opacity-100 is-visible" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
     >
       <div className="flex items-center ml-auto gap-6 w-2/3">
         <img

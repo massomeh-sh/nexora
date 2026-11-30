@@ -47,7 +47,7 @@ function MyReview({ review, onEdit }: MyReviewProps) {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 max-2xl:px-6">
       <div className="flex justify-between border-b border-light-gray pb-5">
         <Link
           to={`/product/${review.productName}?product_id=${review.productId}`}
@@ -64,9 +64,11 @@ function MyReview({ review, onEdit }: MyReviewProps) {
               <div className="w-full h-full bg-lightest-gray" />
             )}
           </div>
-          <p className="line-clamp-2">{review.productName}</p>
+          <p className="line-clamp-2 max-lg:text-[16px]">
+            {review.productName}
+          </p>
         </Link>
-        <div className="flex flex-col gap-2 items-end text-dark-gray">
+        <div className="flex flex-col gap-2 items-end text-dark-gray shrink-0">
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setShowDropDown((pre) => !pre)}
@@ -84,7 +86,7 @@ function MyReview({ review, onEdit }: MyReviewProps) {
               />
             )}
           </div>
-          <p className=" flex items-center gap-2 text-green-700 bg-green-100 rounded-full text-sm px-4 py-1">
+          <p className="flex items-center gap-2 text-green-700 bg-green-100 rounded-full text-sm px-4 py-1 max-md:text-xs">
             <FaCircleCheck />
             <span>تایید شده</span>
           </p>

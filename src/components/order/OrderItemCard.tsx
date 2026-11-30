@@ -36,7 +36,9 @@ function OrderItemCard({ order, onOpenModal, canCancel }: OrderCardProps) {
 
       <div className="flex flex-col gap-10">
         <div className="flex flex-col text-sm">
-          <p className="line-clamp-2 text-lg">{order.name}</p>
+          <p className="line-clamp-2 text-lg max-md:text-[15px]">
+            {order.name}
+          </p>
           <p className="flex items-center gap-3 text-dark-gray mt-2">
             <VscWorkspaceTrusted />
             <span>گارانتی اصالت و سلامت فیزیکی کالا</span>
@@ -67,7 +69,7 @@ function OrderItemCard({ order, onOpenModal, canCancel }: OrderCardProps) {
       </div>
 
       {order.cancelled ? (
-        <div className="col-span-2 border-t border-gray-200 py-4">
+        <div className="col-span-2 2xl:border-t max-2xl:border-b border-gray-200 py-4">
           <p className="text-end text-sm text-primary-red">
             این کالا لغو شده است
           </p>

@@ -1,4 +1,6 @@
 import { profileGetMeOption } from "@/api/profileQueries";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useSheetRoute } from "@/hooks/useSheetRoute";
 import { showModal } from "@/store/ui/uiSlice";
 import type { PersonalInfo } from "@/types/account";
 import type { User } from "@/types/profileTypes";
@@ -10,11 +12,13 @@ import { useDispatch } from "react-redux";
 
 function PersonalPage() {
   const { data, isLoading } = useQuery(profileGetMeOption());
-  console.log(data);
+  const { open } = useSheetRoute("edit-personal-info");
 
   const dispatch = useDispatch();
 
   const user: User | undefined = data?.user;
+
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   if (isLoading) {
     return (
@@ -23,6 +27,14 @@ function PersonalPage() {
       </div>
     );
   }
+
+  const handleEditProfileInfo = () => {
+    if (isDesktop) {
+      dispatch(showModal("editPersonalInfo"));
+    } else {
+      open();
+    }
+  };
 
   const personalInfo: PersonalInfo[] = [
     {
@@ -48,29 +60,29 @@ function PersonalPage() {
   ];
 
   return (
-    <section className="text-lg flex flex-col gap-5">
+    <section className="text-lg flex flex-col gap-5 max-2xl:gap-2 max-2xl:-mt-6">
       <div className="flex items-center justify-between">
         <div className="flex items-start gap-4">
-          <h1 className="text-lg font-semibold pb-3 border-b-3 border-primary-blue">
+          <h1 className="text-lg font-semibold 2xl:pb-3 2xl:border-b-3 2xl:border-primary-blue">
             اطلاعات شناسایی
           </h1>
-          <span className="text-green-800 bg-green-100 rounded-full text-sm px-2 py-0.5">
+          <span className="text-green-800 bg-green-100 rounded-full text-sm px-2 py-0.5  max-2xl:text-sm">
             تایید شده
           </span>
         </div>
         <button
-          onClick={() => dispatch(showModal("editPersonalInfo"))}
-          className="flex items-center gap-1 cursor-pointer"
+          onClick={handleEditProfileInfo}
+          className="flex items-center gap-1.5 cursor-pointer max-2xl:text-[16px]"
         >
           <FiEdit3 />
           <span>ویرایش</span>
         </button>
       </div>
-      <ul className="grid grid-cols-2 border border-lightest-gray rounded-lg">
+      <ul className="grid grid-cols-2 max-2xl:flex max-2xl:flex-col max-2xl:text-[16px] border border-lightest-gray rounded-lg">
         {personalInfo.map((info, index) => (
           <li
             key={info.id}
-            className={`flex flex-col gap-2 w-full p-4 odd:border-e border-lightest-gray ${index < 2 ? "border-b" : ""}`}
+            className={`flex flex-col gap-2 w-full p-4 2xl:odd:border-e border-lightest-gray ${index < 2 ? "border-b" : ""} max-2xl:last:border-t`}
           >
             <span>{info.label}</span>
             <span className="text-dark-gray">{info.value}</span>

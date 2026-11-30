@@ -57,8 +57,6 @@ function DeleteAccountConfirmationModal({
     },
   });
 
-  console.log(data);
-
   const onSubmit = (data: DeleteAccountForm) => {
     mutate(data.password);
   };

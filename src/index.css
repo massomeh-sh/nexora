@@ -19,11 +19,17 @@
   }
 
   body {
+    --quick-add-height: 0px;
     background-color: #e5e7eb;
     font-family: "BYekan", "Arial", "sans-serif";
     color: #000000;
     line-height: 1.7;
   }
+}
+
+.back-to-top {
+  transition: bottom 300ms;
+  bottom: calc(2rem + var(--quick-add-height));
 }
 
 @utility profile-tab {

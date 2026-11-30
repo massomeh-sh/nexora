@@ -4,10 +4,9 @@ import OrderSummaryCard from "@/components/order/OrderSummaryCard";
 import type { OrderTab, SummaryDetail } from "@/types/order";
 import DotsSpinner from "@/UI/DotsSpinner";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState, type JSX } from "react";
+import React, { useRef, useState, type JSX } from "react";
 import { CiSearch } from "react-icons/ci";
-import { useSearchParams } from "react-router";
-import { toast } from "sonner";
+import { useNavigate, useSearchParams } from "react-router";
 import EmptyNoteIcon from "../../assets/icons/empty-note.svg?react";
 import { orderTabs } from "@/constants/orderTabs";
 import { calcOrderDiscount } from "@/utils/calcOrderDiscount";
@@ -15,11 +14,17 @@ import SearchIcon from "../../assets/icons/search.svg?react";
 import EyeBallCameraIcon from "../../assets/icons/eyeBallCamera.svg?react";
 import { IoIosCloseCircle } from "react-icons/io";
 import { FaCircleExclamation } from "react-icons/fa6";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
+import OrderSearchInput from "@/UI/OrderSearchInput";
 
 function OrdersPage(): JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
   const searchTerm = searchParams.get("q") || "";
+  const navigate = useNavigate();
+
+  useLockBodyScroll();
 
   const [searchQuery, setSearchQuery] = useState(() => searchTerm);
 
@@ -84,11 +89,15 @@ function OrdersPage(): JSX.Element {
     },
   ];
 
+  const handleChangeSearchQuery = (newQuery: string) => {
+    setSearchQuery(newQuery);
+  };
+
   const handleUpdateQueryParam = (newTab: OrderTab) => {
     setSearchParams({ activeTab: newTab });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim() === "") return;
     setSearchParams((prev) => {
@@ -97,12 +106,25 @@ function OrdersPage(): JSX.Element {
     });
   };
 
+  const handleMobileSearchSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (searchQuery.trim() === "") return;
+    setSearchParams((prev) => {
+      prev.set("search", "true");
+      prev.set("q", searchQuery.trim());
+      return prev;
+    });
+  };
+
   if (searchIsOpen) {
     return (
       <section>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-          <div className="flex items-center pb-3 border-b border-primary-blue">
-            <button type="submit" aria-hidden className="">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-8 max-2xl:gap-2 max-2xl:fixed max-2xl:inset-0 max-2xl:z-[102] max-2xl:bg-white max-2xl:overflow-hidden"
+        >
+          <div className="flex items-center pb-3 border-b border-primary-blue max-2xl:hidden">
+            <button aria-hidden>
               <CiSearch size={25} />
             </button>
             <input
@@ -114,9 +136,18 @@ function OrdersPage(): JSX.Element {
               placeholder="عنوان کالا یا شماره سفارش"
             />
             <button type="button" onClick={handleCloseSearch}>
-              <IoIosCloseCircle size={25} className="" />
+              <IoIosCloseCircle size={25} />
             </button>
           </div>
+
+          <div className="w-full h-0.5 mt-5 bg-lightest-gray 2xl:hidden" />
+
+          <OrderSearchInput
+            inputValue={searchQuery}
+            onChange={handleChangeSearchQuery}
+            close={true}
+            onCloseSearch={handleCloseSearch}
+          />
 
           <div>
             {!searchTerm ? (
@@ -124,9 +155,11 @@ function OrdersPage(): JSX.Element {
                 <SearchIcon className="w-full" />
               </span>
             ) : isLoading ? (
-              <DotsSpinner />
+              <div className="my-20">
+                <DotsSpinner />
+              </div>
             ) : orderIsEmpty ? (
-              <div className="flex flex-col gap-5 items-center justify-center">
+              <div className="flex flex-col gap-5 max-2xl:mt-10 max-2xl:border-b max-2xl:border-light-gray max-2xl:pb-5 items-center justify-center">
                 <EyeBallCameraIcon />
                 <div className="flex gap-5 items-start border border-light-gray py-4 px-6 w-sm rounded-lg">
                   <FaCircleExclamation color="#FFBF00" className="mt-1.5" />
@@ -168,19 +201,35 @@ function OrdersPage(): JSX.Element {
   return (
     <section>
       {!searchIsOpen && (
-        <div className="flex flex-col gap-8">
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 max-2xl:gap-8 max-2xl:bg-white max-2xl:fixed max-2xl:inset-0 max-2xl:z-[101]">
+          <div className="flex items-center justify-between max-2xl:justify-start max-2xl:gap-2 max-2xl:p-6 max-2xl:border-b max-2xl:border-light-gray max-2xl:pb-5">
+            <button
+              onClick={() => navigate("/profile")}
+              aria-label="بازگشت به صفحه قبل"
+              type="button"
+              className="2xl:hidden text-dark-gray cursor-pointer"
+            >
+              <FaArrowRightLong size={20} />
+            </button>
             <h1 className="text-lg font-semibold">تاریخچه سفارشات</h1>
+
             <button
               onClick={handleOpenSearch}
               aria-label="جستجو برای سفارش ها"
-              className="cursor-pointer"
+              className="cursor-pointer max-2xl:hidden"
             >
               <CiSearch size={25} />
             </button>
           </div>
 
-          <ul className="flex items-center gap-12 text-lg border-b pb-4 border-light-gray -mx-6 px-6 mt-4">
+          <form onSubmit={handleMobileSearchSubmit}>
+            <OrderSearchInput
+              inputValue={searchQuery}
+              onChange={handleChangeSearchQuery}
+            />
+          </form>
+
+          <ul className="flex items-center 2xl:gap-12 max-2xl:justify-between max-2xl:gap-6 text-lg border-b pb-4 border-light-gray px-6 mt-4 max-2xl:mx-0 max-lg:text-sm">
             {summaryDetails.map((s) => {
               const selectedTab = s.query === activeTab;
               return (
@@ -204,7 +253,7 @@ function OrdersPage(): JSX.Element {
           {isLoading ? (
             <DotsSpinner />
           ) : (
-            <div>
+            <div className="flex-1 min-h-0 -mt-8">
               {ordersData?.count === 0 ? (
                 <p className="flex flex-col items-center justify-center gap-5 p-20">
                   <EmptyNoteIcon />
@@ -214,12 +263,18 @@ function OrdersPage(): JSX.Element {
                   </span>
                 </p>
               ) : (
-                <ul className="flex flex-col gap-4">
+                <ul
+                  dir="ltr"
+                  className="flex flex-col gap-4 max-2xl:gap-0 max-2xl:overflow-y-auto max-2xl:h-full 2xl:mt-8"
+                >
                   {ordersData?.orders.map((o) => {
                     const discountPrice = calcOrderDiscount(o.items);
 
                     return (
-                      <li key={o._id}>
+                      <li
+                        key={o._id}
+                        className="max-2xl:not-last:border-b border-light-gray"
+                      >
                         <OrderSummaryCard
                           order={o}
                           icon={activeTabDetail.icon}

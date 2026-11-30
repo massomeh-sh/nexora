@@ -5,6 +5,7 @@ import { cancelOrderItem } from "@/api/order.ts";
 import { toast } from "sonner";
 import type { ApiError } from "@/api/apiClient.ts";
 import { keys } from "@/api/queryKeys.ts";
+import { queryClient } from "@/routes/router.tsx";
 
 interface OrderConfirmationModalProps {
   orderId: string;
@@ -24,6 +25,7 @@ function OrderConfirmationModal({
     mutationFn: cancelOrderItem,
     onSuccess: () => {
       toast.success("سفارش لغو شد");
+      queryClient.invalidateQueries({ queryKey: keys.me.summary() });
     },
     onError: (err: ApiError) => {
       toast.error(err.message || "لغو سفارش انجام نشد");
