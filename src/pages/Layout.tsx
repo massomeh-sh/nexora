@@ -118,7 +118,7 @@ function LayoutPage(): JSX.Element {
       <CartConfirmationModal />
       <LogoutConfirmationModal />
       <BackToTopBtn />
-      <main className="px-36 py-8 max-lg:px-6">
+      <main className="px-36 py-8 max-lg:px-6 ">
         <Outlet />
       </main>
     </div>
