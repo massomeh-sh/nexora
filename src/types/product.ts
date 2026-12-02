@@ -124,6 +124,7 @@ export interface ProductsQuery {
   page: string;
   sort: string;
   limit: string;
+  deals?: boolean;
 }
 
 export interface CategoriesData {

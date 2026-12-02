@@ -41,7 +41,7 @@ function MobileReview({
         </div>
       </div>
 
-      <StarRating productRating={reviewData.rating} />
+      <StarRating rating={reviewData.rating} />
 
       <p className="text-dark-gray line-clamp-3">{reviewData.comment}</p>
 

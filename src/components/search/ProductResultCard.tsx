@@ -56,7 +56,7 @@ function ProductResultCard({ product }: ProductResultProps): JSX.Element {
         >
           فروش ویژه
         </p>
-        <div className="w-full h-full px-5 pb-5">
+        <div className="w-full h-[300px] px-5 pb-5">
           <img
             src={`${import.meta.env.VITE_API_BASE_URL}${product.images[0]}`}
             alt={product.name}

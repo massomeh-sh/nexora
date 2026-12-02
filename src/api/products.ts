@@ -3,7 +3,6 @@ import type {
   CreateProductReviewProps,
   CreateProductReviewResponse,
   GetAllProductsResponse,
-  GetDealProductsResponse,
   GetProductByIdResponse,
   GetRecentlyViewedResponse,
   ProductsQuery,
@@ -13,7 +12,9 @@ import type {
 } from "../types/product.ts";
 import { apiFetch } from "./apiClient.ts";
 
-export async function getDeals(limit = 10): Promise<GetDealProductsResponse> {
+export async function getDeals(
+  limit: number | undefined,
+): Promise<GetAllProductsResponse> {
   return apiFetch(`/api/products/deals?limit=${limit}`);
 }
 
@@ -26,11 +27,16 @@ export async function getProducts({
   page,
   sort,
   limit,
+  deals,
 }: ProductsQuery): Promise<GetAllProductsResponse> {
   const params = new URLSearchParams();
 
   if (keyword) {
     params.set("keyword", keyword);
+  }
+
+  if (deals) {
+    params.set("deals", "true");
   }
 
   if (category) {

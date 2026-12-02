@@ -8,6 +8,10 @@ import { priceFormatter } from "@/utils/priceFormatter";
 import { LuShoppingCart } from "react-icons/lu";
 import { MdDeleteOutline } from "react-icons/md";
 import { useDispatch } from "react-redux";
+import CompareIcon from "../../assets/icons/compare.svg?react";
+import { addToCompare } from "@/store/compare/compareSlice";
+import { useNavigate } from "react-router";
+import type React from "react";
 
 interface ProfileCardProps {
   product: Product;
@@ -17,12 +21,20 @@ interface ProfileCardProps {
 function ProfileCard({ product, cardName }: ProfileCardProps) {
   const discountPercent = getDiscountPercent(product);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleDeleteItem = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     dispatch(setSelectedProduct(product));
     dispatch(showConfirmationModal(cardName));
+  };
+
+  const handleAddToCompare = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigate("/compare");
+    dispatch(addToCompare(product));
   };
 
   return (
@@ -74,6 +86,14 @@ function ProfileCard({ product, cardName }: ProfileCardProps) {
           className="flex items-center justify-center text-gray-400 border border-gray-400 p-1.5 rounded-lg w-12 cursor-pointer"
         >
           <MdDeleteOutline size={22} />
+        </button>
+
+        <button
+          type="button"
+          className="flex items-center justify-center text-gray-400 border border-gray-400 p-1.5 rounded-lg w-12 cursor-pointer"
+          onClick={handleAddToCompare}
+        >
+          <CompareIcon className="w-5" />
         </button>
 
         <button className="flex items-center justify-center gap-2 border border-primary-blue text-primary-blue w-full p-1 rounded-lg pointer-events-none">

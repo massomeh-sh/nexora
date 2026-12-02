@@ -33,12 +33,6 @@ function ProductsPage() {
 
   if (keyword) items.push({ label: `جستجو: ${keyword}` });
 
-  useEffect(() => {
-    if (isError) {
-      toast.error(error.message);
-    }
-  }, [isError, error]);
-
   return (
     <section className="flex flex-col max-md:bg-white max-md:-mx-6 max-md:-my-8">
       <div

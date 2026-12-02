@@ -151,7 +151,7 @@ function Review({
         </div>
       </div>
 
-      <StarRating productRating={reviewData.rating} />
+      <StarRating rating={reviewData.rating} />
       <div className="flex items-center justify-between">
         <p>{reviewData.comment}</p>
         <div className="self-end">

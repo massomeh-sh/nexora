@@ -204,6 +204,8 @@
   --color-primary-red: #d32f2f;
   --color-primary-purple: #d100d1;
   --color-neu: #e0e5ec;
+  --color-sidebar: #212121;
+  --color-sidebar-header: #202326;
   --shadow-raised:
     0 1px 1px -1px rgba(0, 0, 0, 0.08), 0 2px 2px -2px rgba(0, 0, 0, 0.08),
     0 4px 4px -4px rgba(0, 0, 0, 0.08), 0 8px 8px -8px rgba(0, 0, 0, 0.08),

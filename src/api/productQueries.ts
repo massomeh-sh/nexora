@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getProduct, getRecentlyViewed } from "./products.ts";
+import { getDeals, getProduct, getRecentlyViewed } from "./products.ts";
 import { keys } from "./queryKeys.ts";
 
 export const productQuery = (id: string) => {
@@ -19,5 +19,13 @@ export const getUserHistoryReviewedOptions = (limit?: number) => {
     meta: {
       errorMessage: "خطا در دریافت اطلاعات",
     },
+  });
+};
+
+export const getIncredibleOffersOption = (limit?: number) => {
+  return queryOptions({
+    queryKey: ["deal-products", { limit }],
+    queryFn: () => getDeals(limit),
+    retry: 2,
   });
 };

@@ -42,6 +42,8 @@ import { toast } from "sonner";
 import ErrorPage from "@/pages/Error.tsx";
 import NotFoundPage from "@/pages/NotFound.tsx";
 import PageLoader from "@/UI/PageLoader.tsx";
+import IncredibleOffersPage from "@/pages/IncredibleOffers.tsx";
+import ComparePage from "@/pages/Compare.tsx";
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -151,6 +153,14 @@ const router = createBrowserRouter([
               { index: true, element: <Navigate to="/checkout" replace /> },
               { path: "result", element: <PaymentResultPage /> },
             ],
+          },
+          {
+            path: "incredible-offers",
+            element: <IncredibleOffersPage />,
+          },
+          {
+            path: "compare",
+            element: <ComparePage />,
           },
         ],
       },

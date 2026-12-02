@@ -8,7 +8,8 @@ const Cart = require('../models/Cart');
 // (آیدی کاربرها هیچ‌وقت به کلاینت نمیره)
 const formatReview = (review, userId) => {
     // user و name عمداً از خروجی جدا می‌شن و به کلاینت نمی‌رن
-    const { likes = [], dislikes = [], user, name, order, ...rest } = review; const has = (arr) => userId && arr.some((u) => u.toString() === userId.toString());
+    const { likes = [], dislikes = [], user, name, order, ...rest } = review;
+    const has = (arr) => userId && arr.some((u) => u.toString() === userId.toString());
 
     return {
         ...rest, // شامل _id, rating, comment, isAnonymous, createdAt و ...
@@ -68,6 +69,12 @@ const getProducts = asyncHandler(async (req, res) => {
         priceExpr.push({ $lte: [effectivePriceExpr, maxPrice] });
     }
 
+    // ---------- فقط محصولات تخفیف‌دار ----------
+    if (req.query.deals === 'true') {
+        priceExpr.push({ $gt: ['$discountPrice', 0] });
+        priceExpr.push({ $lt: ['$discountPrice', '$price'] });
+    }
+
     // ---------- امتیاز ----------
     const ratingFilter = {};
     const minRating = Number(req.query.rating);
@@ -104,7 +111,7 @@ const getProducts = asyncHandler(async (req, res) => {
     let isFallback = false;
     let count = await Product.countDocuments(filter);
 
-    // فقط اگر سرچ نتیجه نداشت، سرچ رو حذف کن (امتیاز، قیمت و دسته می‌مونن)
+    // فقط اگر سرچ نتیجه نداشت، سرچ رو حذف کن (امتیاز، قیمت، دسته و تخفیف می‌مونن)
     if (count === 0 && req.query.keyword) {
         isFallback = true;
         filter = baseFilter;
@@ -157,11 +164,29 @@ const getProducts = asyncHandler(async (req, res) => {
     });
 });
 
+// مسیر دسته‌بندی (breadcrumb) رو از ریشه تا دسته‌ی فعلی می‌سازه
+const buildCategoryPath = async (category) => {
+    const path = [];
+    let current = category;
+    let depth = 0;
+
+    while (current && depth < 5) {
+        path.unshift({ name: current.name, slug: current.slug });
+        current = current.parent
+            ? await Category.findById(current.parent).select('name slug parent')
+            : null;
+        depth++;
+    }
+
+    return path;
+};
+
 // @desc    گرفتن لیست محصولات شگفت‌انگیز (دارای تخفیف، به‌صورت مرتب‌شده یا تصادفی)
-// @route   GET /api/products/deals?limit=10&random=true
+// @route   GET /api/products/deals?limit=10&page=1&random=true&category=slug
 // @access  Public
 const getDealProducts = asyncHandler(async (req, res) => {
-    const limit = Number(req.query.limit) || 10;
+    const pageSize = Number(req.query.limit) || 10;
+    const page = Math.max(Number(req.query.page) || 1, 1);
     const isRandom = req.query.random === 'true';
 
     const matchStage = {
@@ -170,37 +195,58 @@ const getDealProducts = asyncHandler(async (req, res) => {
         $expr: { $lt: ['$discountPrice', '$price'] },
     };
 
+    let categoryPath = [];
+
     // اگر اسلاگ دسته‌بندی داده شده باشد، محصولات آن دسته و زیردسته‌هایش را هم شامل می‌شود
     if (req.query.category) {
         const rootCategory = await Category.findOne({ slug: req.query.category });
+
         if (!rootCategory) {
-            return res.json({ success: true, count: 0, data: [] });
+            return res.json({
+                success: true,
+                data: [],
+                categoryPath: [],
+                page: 1,
+                pages: 0,
+                total: 0,
+                isFallback: false,
+            });
         }
+
         const childCategories = await Category.find({ parent: rootCategory._id }).select('_id');
-        const categoryIds = [rootCategory._id, ...childCategories.map((c) => c._id)];
-        matchStage.category = { $in: categoryIds };
+        matchStage.category = {
+            $in: [rootCategory._id, ...childCategories.map((c) => c._id)],
+        };
+
+        categoryPath = await buildCategoryPath(rootCategory);
     }
 
+    const discountPercentExpr = {
+        $round: [
+            {
+                $multiply: [
+                    { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
+                    100,
+                ],
+            },
+            0,
+        ],
+    };
+
     const pipeline = [{ $match: matchStage }];
+    let total;
 
     if (isRandom) {
-        // انتخاب تصادفی از بین محصولات تخفیف‌دار
-        pipeline.push({ $sample: { size: limit } });
+        // حالت تصادفی صفحه‌بندی ندارد؛ همیشه یک صفحه
+        pipeline.push({ $sample: { size: pageSize } });
     } else {
-        // مرتب‌سازی بر اساس بیشترین درصد تخفیف
+        total = await Product.countDocuments(matchStage);
+
         pipeline.push(
-            {
-                $addFields: {
-                    discountPercent: {
-                        $multiply: [
-                            { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
-                            100,
-                        ],
-                    },
-                },
-            },
-            { $sort: { discountPercent: -1 } },
-            { $limit: limit }
+            { $addFields: { discountPercent: discountPercentExpr } },
+            { $sort: { discountPercent: -1, createdAt: -1, _id: -1 } },
+            { $skip: pageSize * (page - 1) },
+            { $limit: pageSize }
         );
     }
 
@@ -222,12 +268,7 @@ const getDealProducts = asyncHandler(async (req, res) => {
                 images: 1,
                 price: 1,
                 discountPrice: 1,
-                discountPercent: {
-                    $multiply: [
-                        { $divide: [{ $subtract: ['$price', '$discountPrice'] }, '$price'] },
-                        100,
-                    ],
-                },
+                discountPercent: discountPercentExpr,
                 unit: 1,
                 stock: 1,
                 brand: 1,
@@ -242,9 +283,18 @@ const getDealProducts = asyncHandler(async (req, res) => {
 
     const deals = await Product.aggregate(pipeline);
 
-    res.json({ success: true, count: deals.length, data: deals });
-});
+    if (isRandom) total = deals.length;
 
+    res.json({
+        success: true,
+        data: deals,
+        categoryPath,
+        page: isRandom ? 1 : page,
+        pages: isRandom ? 1 : Math.ceil(total / pageSize),
+        total,
+        isFallback: false, // در محصولات شگفت‌انگیز فال‌بک نداریم
+    });
+});
 
 // @desc    گرفتن جزئیات یک محصول
 // @route   GET /api/products/:id
@@ -290,7 +340,6 @@ const getProductById = asyncHandler(async (req, res) => {
 
     res.json({ success: true, data: product });
 });
-
 
 // @desc    ثبت نظر و امتیاز برای محصول
 // @route   POST /api/products/:id/reviews
@@ -409,5 +458,5 @@ module.exports = {
     getDealProducts,
     getProductById,
     createProductReview,
-    reactToReview
+    reactToReview,
 };

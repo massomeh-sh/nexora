@@ -205,7 +205,7 @@ function ProductsFilter(): JSX.Element {
                       onChange={() => handleRatingChange(String(index + 1))}
                     />
                     <CheckBox />
-                    <ProductRating productRating={index + 1} />
+                    <ProductRating rating={index + 1} />
                   </label>
                   <span className="bg-lightest-gray text-dark-gray px-1">
                     {" "}

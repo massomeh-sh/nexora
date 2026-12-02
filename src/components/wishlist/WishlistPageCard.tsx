@@ -21,6 +21,8 @@ import useAddToCart from "../../hooks/useAddToCart.ts";
 import { useSelectedVariant } from "@/hooks/useSelectedVariant.ts";
 import CloseIcon from "../../assets/icons/close.svg?react";
 import { FiShoppingCart } from "react-icons/fi";
+import CompareIcon from "../../assets/icons/compare.svg?react";
+import { addToCompare } from "@/store/compare/compareSlice.ts";
 
 interface WishlistPageCartProps {
   // Props here
@@ -76,9 +78,14 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
     setShowOptions(true);
   };
 
+  const handleAddProductToCompare = () => {
+    dispatch(addToCompare(product));
+    navigate("/compare");
+  };
+
   return (
     <div
-      className={`relative h-full w-full p-3 flex flex-col gap-1 ${!showOptions ? "group hover:shadow-[0_0_12px_rgba(0,0,0,0.20)]" : "overflow-hidden"} bg-white z-50`}
+      className={`relative h-full w-full p-3 flex flex-col gap-1 ${!showOptions ? "group hover:shadow-[0_0_12px_rgba(0,0,0,0.20)] hover:z-50" : "overflow-hidden"} bg-white`}
     >
       <div
         className={`absolute inset-0 transition-all duration-500 ease-in-out h-full w-full z-20 bg-white origin-center ${showOptions ? "opacity-100  scale-100 visible" : "scale-0 opacity-0 invisible pointer-events-none"}`}
@@ -145,7 +152,7 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
       <Link to={productPath} className="line-clamp-1 w-fit">
         {displayProduct.name}
       </Link>
-      <StarRating productRating={displayProduct.rating} />
+      <StarRating rating={displayProduct.rating} />
       <div className="text-sm line-clamp-2">
         <div>
           {displayProduct.discountPrice > 0 && (
@@ -165,7 +172,7 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
           </p>
         )}
       </div>
-      <div className="flex items-center flex-wrap gap-3 mt-auto text-sm bg-white lg:absolute lg:shadow-sm lg:inset-x-0 lg:bottom-0 lg:px-3 lg:pb-3 lg:opacity-0 lg:group-hover:translate-y-full lg:z-10 lg:group-hover:opacity-100 lg:rounded-b-sm lg:transition-all lg:duration-1000">
+      <div className="flex items-center flex-wrap gap-3 mt-auto text-sm bg-white lg:absolute lg:shadow-sm lg:inset-x-0 lg:bottom-0 lg:px-3 lg:pb-3 lg:opacity-0 lg:group-hover:translate-y-full lg:group-hover:opacity-100 lg:rounded-b-sm lg:transition-all lg:duration-1000">
         <button
           onClick={hasVariants ? handleShowOptions : handleAddToCart}
           className={`flex items-center justify-center flex-grow text-[10px] gap-2  px-3 py-2 2xl:text-sm text-xs rounded-sm cursor-pointer bg-primary-blue text-white`}
@@ -191,16 +198,11 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
         </button>
-        <button className="text-dark-gray hover:text-black cursor-pointer w-4 h-4">
-          <svg
-            stroke="currentColor"
-            fill="currentColor"
-            strokeWidth="0"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M8 20V21.9324C8 22.2086 7.77614 22.4324 7.5 22.4324C7.38303 22.4324 7.26977 22.3914 7.17991 22.3165L3.06093 18.8841C2.84879 18.7073 2.82013 18.392 2.99691 18.1799C3.09191 18.0659 3.23264 18 3.38103 18L18 18C19.1046 18 20 17.1045 20 16V7.99997H22V16C22 18.2091 20.2091 20 18 20H8ZM16 3.99997V2.0675C16 1.79136 16.2239 1.5675 16.5 1.5675C16.617 1.5675 16.7302 1.60851 16.8201 1.68339L20.9391 5.11587C21.1512 5.29266 21.1799 5.60794 21.0031 5.82008C20.9081 5.93407 20.7674 5.99998 20.619 5.99998L6 5.99997C4.89543 5.99997 4 6.8954 4 7.99997V16H2V7.99997C2 5.79083 3.79086 3.99997 6 3.99997H16Z"></path>
-          </svg>
+        <button
+          onClick={handleAddProductToCompare}
+          className="text-dark-gray hover:text-black cursor-pointer w-4 h-4"
+        >
+          <CompareIcon />
         </button>
       </div>
     </div>

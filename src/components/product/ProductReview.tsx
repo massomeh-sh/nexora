@@ -58,7 +58,7 @@ function ProductReview({ product, onEdit }: ProductReviewProps): JSX.Element {
               </p>
             )}
             <div className="flex gap-2 max-2xl:flex-col">
-              <ProductRating productRating={product.rating} />
+              <ProductRating rating={product.rating} />
               {product.rating > 0 ? (
                 <p className="-mt-1 text-sm text-dark-gray max-2xl:text-center">
                   از مجموع <span>{product.reviews.length}</span> دیدگاه
