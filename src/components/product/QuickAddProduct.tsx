@@ -58,20 +58,21 @@ function QuickAddProduct({
     const quickAddBar = barRef.current;
     if (!quickAddBar) return;
 
+    if (!showQuickAdd) {
+      document.body.style.setProperty("--quick-add-height", "0px");
+      return;
+    }
+
     const updateBarHeight = () => {
-      let height = quickAddBar.getBoundingClientRect().height;
-      if (!showQuickAdd) {
-        height = 0;
-      }
+      const height = quickAddBar.getBoundingClientRect().height;
 
       document.body.style.setProperty("--quick-add-height", `${height}px`);
     };
 
-    const observer = new ResizeObserver(() => {
-      updateBarHeight();
-    });
+    const observer = new ResizeObserver(updateBarHeight);
 
     observer.observe(quickAddBar);
+    updateBarHeight();
 
     return () => {
       observer.disconnect();
@@ -101,7 +102,7 @@ function QuickAddProduct({
       ref={barRef}
       inert={!showQuickAdd}
       aria-hidden={!showQuickAdd}
-      className={`fixed bottom-0 z-20 bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 max-md:40 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 opacity-100 is-visible" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
+      className={`fixed bottom-0 max-lg:bottom-[var(--mobile-nav-height)] z-[110] bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 opacity-100 is-visible" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
     >
       <div className="flex items-center ml-auto gap-6 w-2/3">
         <img

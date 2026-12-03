@@ -1,10 +1,6 @@
 import { type JSX, useMemo, useState } from "react";
 import type { Product, ProductInfo } from "@/types/product.ts";
 import { FaChevronLeft, FaStar } from "react-icons/fa";
-import saderatBank from "../../assets/img/لوگو-بانک-صادرات-600x600.webp";
-import meliank from "../../assets/img/bmi-ir-600x600.webp";
-import shaparat from "../../assets/img/لوگوشاپرک.webp";
-import melatBank from "../../assets/img/لوگو-بانک-ملت-600x600.webp";
 import { dateFormatter } from "@/utils/dateFormatter.ts";
 import deliveryTruck from "../../assets/icons/delivery-truck-shipping-transport-svgrepo-com.svg";
 import MiniTimeLine from "../MiniDots.tsx";
@@ -14,6 +10,7 @@ import { useAppSelector } from "@/hooks/useAppSelector.ts";
 import { makeSelectIsInWishlist } from "@/store/wishlist/wishlistSlice.ts";
 import useToggleWishlist from "../../hooks/useToggleWishlist.tsx";
 import ProductColors from "@/components/product/ProductColors.tsx";
+import { paymentsLogo } from "@/constants/paymentsLogo.ts";
 
 const randInt = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min)) + min;
@@ -54,8 +51,6 @@ function ProductOverview({
     { name: "واحد", value: product.unit },
     { name: "تاریخ ثبت", value: dateFormatter(product.createdAt) },
   ];
-
-  const paymentsLogo = [saderatBank, meliank, shaparat, melatBank];
 
   return (
     <div className="bg-white rounded-lg w-full px-6 py-7 grid grid-cols-2 max-2xl:grid-cols-1">

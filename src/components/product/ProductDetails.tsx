@@ -32,7 +32,7 @@ function ProductDetails({ product }: ProductDetailsProps): JSX.Element {
 
   return (
     <>
-      <div className="flex flex-col gap-5 mt-10 mb-50">
+      <div className="flex flex-col gap-5 mt-10">
         <ul className="bg-white flex items-center gap-8 max-lg:gap-6 px-6 py-7 max-lg:py-4 rounded-lg">
           {detailsBtn.map((btn) => (
             <li key={btn.id} className="text-lg max-lg:text-[17px]">

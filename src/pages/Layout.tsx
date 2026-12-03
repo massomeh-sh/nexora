@@ -28,6 +28,7 @@ import HistoryConfirmationModal from "@/components/product/HistoryConfirmationMo
 import { keys } from "@/api/queryKeys.ts";
 import LogoutConfirmationModal from "@/components/user/LogoutConfirmationModal.tsx";
 import BackToTopBtn from "@/UI/BackToTopBtn.tsx";
+import Footer from "@/components/footer/Footer.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();
@@ -118,9 +119,10 @@ function LayoutPage(): JSX.Element {
       <CartConfirmationModal />
       <LogoutConfirmationModal />
       <BackToTopBtn />
-      <main className="px-36 py-8 max-lg:px-6 ">
+      <main className="px-36 py-8 max-lg:px-6">
         <Outlet />
       </main>
+      <Footer />
     </div>
   );
 }

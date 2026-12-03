@@ -25,7 +25,13 @@ function BackToTopBtn() {
     <button
       onClick={scrollToTop}
       aria-label="بازگشت به ابتدای صفحه"
-      className={`fixed back-to-top z-30 right-6 max-lg:right-4 bg-darkest-gray rounded-lg text-white ${showScrollBtn ? "block" : "hidden"} p-3 cursor-pointer active:scale-96`}
+      className={`fixed z-[120] right-6
+      bottom-[calc(1rem+var(--quick-add-height))]
+      max-lg:right-4
+      max-lg:bottom-[calc(1rem+var(--mobile-nav-height)+var(--quick-add-height))]
+      bg-darkest-gray rounded-lg text-white
+      ${showScrollBtn ? "block" : "hidden"}
+      p-3 cursor-pointer active:scale-96`}
     >
       <FaArrowUp size={20} />
     </button>

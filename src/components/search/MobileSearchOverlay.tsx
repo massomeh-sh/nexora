@@ -1,7 +1,7 @@
 import { type JSX, type RefObject, useState } from "react";
 import { categories } from "../../constants/categories-dropdown.ts";
 import TopSearches from "./TopSearches.tsx";
-import searchBanner from "../../assets/بنر تبلیغاتی2.jpg";
+import searchBanner from "../../assets/banners/بنر تبلیغاتی2.jpg";
 import { Link, useNavigate } from "react-router";
 import type { CategoriesList } from "../../types/nav.types.ts";
 import useClickOutside from "@/hooks/useClickOutside.ts";

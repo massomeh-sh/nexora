@@ -20,16 +20,12 @@
 
   body {
     --quick-add-height: 0px;
+    --mobile-nav-height: 76px;
     background-color: #e5e7eb;
     font-family: "BYekan", "Arial", "sans-serif";
     color: #000000;
     line-height: 1.7;
   }
-}
-
-.back-to-top {
-  transition: bottom 300ms;
-  bottom: calc(2rem + var(--quick-add-height));
 }
 
 @utility profile-tab {
@@ -204,8 +200,8 @@
   --color-primary-red: #d32f2f;
   --color-primary-purple: #d100d1;
   --color-neu: #e0e5ec;
-  --color-sidebar: #212121;
-  --color-sidebar-header: #202326;
+  --color-footer: #151515;
+  --color-footer-header: #202326;
   --shadow-raised:
     0 1px 1px -1px rgba(0, 0, 0, 0.08), 0 2px 2px -2px rgba(0, 0, 0, 0.08),
     0 4px 4px -4px rgba(0, 0, 0, 0.08), 0 8px 8px -8px rgba(0, 0, 0, 0.08),
