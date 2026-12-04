@@ -46,7 +46,7 @@ function FooterBody() {
         </li>
         <li className="flex items-center gap-1">
           <span>همراه ما باشید:</span>
-          <div className="flex ">
+          <div className="flex items-center *:hover:text-white">
             <a href="#" aria-label="Telegram" className={sosialLinksClassName}>
               <FaTelegram />
             </a>
@@ -68,7 +68,10 @@ function FooterBody() {
             {col.title}
           </li>
           {col.links.map((l) => (
-            <li key={l.label}>
+            <li
+              key={l.label}
+              className="underline-reveal footer-underline-reveal w-fit"
+            >
               <Link to={l.href}>{l.label}</Link>
             </li>
           ))}
@@ -81,9 +84,13 @@ function FooterBody() {
         <li>خرید آسان با نکساورا</li>
         <li>تجربه خریدی آسان‌تر</li>
         <li>نکساورا همیشه همراه شما</li>
-        <li className="flex items-center gap-3 *:w-25">
-          <GooglePlay />
-          <AppStore />
+        <li className="flex gap-3">
+          <a href="https://play.google.com/store/apps" className="block w-25">
+            <GooglePlay className="w-full h-auto" />
+          </a>
+          <a href="https://www.apple.com/in/app-store/" className="block w-25">
+            <AppStore className="w-full h-auto" />
+          </a>
         </li>
       </ul>
     </div>
