@@ -106,9 +106,9 @@ function LayoutPage(): JSX.Element {
   const isInitialLoading =
     userIsPending || (Boolean(userId) && wishlistIsPending) || cartIsPending;
 
-  if (isInitialLoading) {
-    return <PageLoader />;
-  }
+  // if (isInitialLoading) {
+  //   return <PageLoader />;
+  // }
 
   return (
     <div className="flex min-h-dvh flex-col">
