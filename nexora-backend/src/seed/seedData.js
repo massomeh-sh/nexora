@@ -1,32 +1,39 @@
 // داده‌های نمونه فارسی، الهام‌گرفته از فروشگاه‌های زنجیره‌ای (مگامارت)
 
+
 const users = [
     {
-        name: 'سارا محمدی',
+        firstName: 'سارا',
+        lastName: 'محمدی',
         email: 'customer1@kartify.ir',
         password: 'Sara8888!',
     },
     {
-        name: 'رضا کریمی',
+        firstName: 'رضا',
+        lastName: 'کریمی',
         email: 'customer2@kartify.ir',
         password: '123456',
     },
     {
-        name: 'نگار حسینی',
+        firstName: 'نگار',
+        lastName: 'حسینی',
         email: 'customer3@kartify.ir',
         password: '123456',
     },
     {
-        name: 'امیر صادقی',
+        firstName: 'امیر',
+        lastName: 'صادقی',
         email: 'customer4@kartify.ir',
         password: '123456',
     },
     {
-        name: 'فاطمه رحیمی',
+        firstName: 'فاطمه',
+        lastName: 'رحیمی',
         email: 'customer5@kartify.ir',
         password: '123456',
     },
 ];
+
 
 // نمونه متن‌های نظر بر اساس امتیاز، برای ساخت نظرات فیک واقعی‌طور
 const reviewPool = {
@@ -48,30 +55,30 @@ const reviewPool = {
 };
 
 const categories = [
-    {name: 'بهداشتی و آرایشی', slug: 'بهداشتی-آرایشی'},
-    {name: 'مراقبت پوست', slug: 'مراقبت-پوست', parentSlug: 'بهداشتی-آرایشی'},
-    {name: 'عطر و ادکلن', slug: 'عطر-ادکلن', parentSlug: 'بهداشتی-آرایشی'},
-    {name: 'خانه و آشپزخانه', slug: 'خانه-آشپزخانه'},
-    {name: 'لوازم آشپزخانه', slug: 'لوازم-آشپزخانه', parentSlug: 'خانه-آشپزخانه'},
-    {name: 'دکوراسیون منزل', slug: 'دکوراسیون-منزل', parentSlug: 'خانه-آشپزخانه'},
-    {name: 'موبایل', slug: 'موبایل'},
-    {name: "گوشی موبایل", slug: "گوشی-موبایل", parentSlug: "موبایل"},
-    {name: 'لوازم جانبی موبایل', slug: 'لوازم-جانبی-موبایل', parentSlug: 'موبایل'},
-    {name: 'قاب و محافظ صفحه موبایل', slug: 'قاب-محافظ-موبایل', parentSlug: 'موبایل'},
-    {name: 'لپ‌تاپ', slug: 'لپ-تاپ'},
-    {name: 'لپ‌تاپ اداری', slug: 'لپ-تاپ-اداری', parentSlug: 'لپ-تاپ'},
-    {name: 'لپ‌تاپ گیمینگ', slug: 'لپ-تاپ-گیمینگ', parentSlug: 'لپ-تاپ'},
-    {name: 'کیف و کوله لپ‌تاپ', slug: 'کیف-کوله-لپ-تاپ', parentSlug: 'لپ-تاپ'},
-    {name: 'لوازم خانگی برقی', slug: 'لوازم-خانگی-برقی'},
-    {name: 'ویدئو، صوت و سرگرمی', slug: 'ویدئو-صوت-سرگرمی', parentSlug: 'لوازم-خانگی-برقی'},
-    {name: 'تلویزیون', slug: 'تلویزیون', parentSlug: 'لوازم-خانگی-برقی'},
-    {name: 'مد و پوشاک', slug: 'مد-پوشاک'},
-    {name: 'پوشاک مردانه', slug: 'پوشاک-مردانه', parentSlug: 'مد-پوشاک'},
-    {name: 'پوشاک زنانه', slug: 'پوشاک-زنانه', parentSlug: 'مد-پوشاک'},
-    {name: 'لوازم حیوانات خانگی', slug: 'لوازم-حیوانات-خانگی'},
-    {name: 'لوازم جانبی حیوانات', slug: 'لوازم-جانبی-حیوانات', parentSlug: 'لوازم-حیوانات-خانگی'},
-    {name: 'غذای حیوانات خانگی', slug: 'غذای-حیوانات-خانگی', parentSlug: 'لوازم-حیوانات-خانگی'},
-    {name: 'بهداشت و درمان حیوانات', slug: 'بهداشت-درمان-حیوانات', parentSlug: 'لوازم-حیوانات-خانگی'},
+    { name: 'بهداشتی و آرایشی', slug: 'بهداشتی-آرایشی' },
+    { name: 'مراقبت پوست', slug: 'مراقبت-پوست', parentSlug: 'بهداشتی-آرایشی' },
+    { name: 'عطر و ادکلن', slug: 'عطر-ادکلن', parentSlug: 'بهداشتی-آرایشی' },
+    { name: 'خانه و آشپزخانه', slug: 'خانه-آشپزخانه' },
+    { name: 'لوازم آشپزخانه', slug: 'لوازم-آشپزخانه', parentSlug: 'خانه-آشپزخانه' },
+    { name: 'دکوراسیون منزل', slug: 'دکوراسیون-منزل', parentSlug: 'خانه-آشپزخانه' },
+    { name: 'موبایل', slug: 'موبایل' },
+    { name: "گوشی موبایل", slug: "گوشی-موبایل", parentSlug: "موبایل" },
+    { name: 'لوازم جانبی موبایل', slug: 'لوازم-جانبی-موبایل', parentSlug: 'موبایل' },
+    { name: 'قاب و محافظ صفحه موبایل', slug: 'قاب-محافظ-موبایل', parentSlug: 'موبایل' },
+    { name: 'لپ‌تاپ', slug: 'لپ-تاپ' },
+    { name: 'لپ‌تاپ اداری', slug: 'لپ-تاپ-اداری', parentSlug: 'لپ-تاپ' },
+    { name: 'لپ‌تاپ گیمینگ', slug: 'لپ-تاپ-گیمینگ', parentSlug: 'لپ-تاپ' },
+    { name: 'کیف و کوله لپ‌تاپ', slug: 'کیف-کوله-لپ-تاپ', parentSlug: 'لپ-تاپ' },
+    { name: 'لوازم خانگی برقی', slug: 'لوازم-خانگی-برقی' },
+    { name: 'ویدئو، صوت و سرگرمی', slug: 'ویدئو-صوت-سرگرمی', parentSlug: 'لوازم-خانگی-برقی' },
+    { name: 'تلویزیون', slug: 'تلویزیون', parentSlug: 'لوازم-خانگی-برقی' },
+    { name: 'مد و پوشاک', slug: 'مد-پوشاک' },
+    { name: 'پوشاک مردانه', slug: 'پوشاک-مردانه', parentSlug: 'مد-پوشاک' },
+    { name: 'پوشاک زنانه', slug: 'پوشاک-زنانه', parentSlug: 'مد-پوشاک' },
+    { name: 'لوازم حیوانات خانگی', slug: 'لوازم-حیوانات-خانگی' },
+    { name: 'لوازم جانبی حیوانات', slug: 'لوازم-جانبی-حیوانات', parentSlug: 'لوازم-حیوانات-خانگی' },
+    { name: 'غذای حیوانات خانگی', slug: 'غذای-حیوانات-خانگی', parentSlug: 'لوازم-حیوانات-خانگی' },
+    { name: 'بهداشت و درمان حیوانات', slug: 'بهداشت-درمان-حیوانات', parentSlug: 'لوازم-حیوانات-خانگی' },
 ];
 
 // نکته: productsها بعد از ساخت دسته‌بندی‌ها با آی‌دی واقعی پر می‌شوند (در seed.js)
@@ -1028,4 +1035,4 @@ productTemplates.forEach((p) => {
     p.categorySlug = slugMap[p.categorySlug] ?? p.categorySlug;
 });
 
-module.exports = {users, categories, productTemplates, reviewPool};
+module.exports = { users, categories, productTemplates, reviewPool };
