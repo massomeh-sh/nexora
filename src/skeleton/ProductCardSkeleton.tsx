@@ -9,7 +9,7 @@ function ProductCardSkeleton({
 }: ProductCardSkeletonProps): JSX.Element {
   return (
     <div
-      className={`min-w-[220px] max-lg:min-w-[150px] h-full bg-lightest-gray p-4 max-lg:p-2 flex flex-col ${className}`}
+      className={`min-w-[220px] max-lg:min-w-[150px] h-full bg-lightest-gray p-4 max-lg:p-2 flex flex-col animate-pulse ${className}`}
     >
       <div className="w-full h-50 max-lg:h-35 bg-light-gray object-contain select-none" />
       <p className="h-2 w-full bg-light-gray mt-5 rounded-full"></p>
