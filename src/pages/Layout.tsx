@@ -103,13 +103,6 @@ function LayoutPage(): JSX.Element {
     }
   }, [cartError, cartIsError, wishlistError, wishlistIsError]);
 
-  const isInitialLoading =
-    userIsPending || (Boolean(userId) && wishlistIsPending) || cartIsPending;
-
-  // if (isInitialLoading) {
-  //   return <PageLoader />;
-  // }
-
   return (
     <div className="flex min-h-dvh flex-col">
       <ScrollRestoration getKey={(location) => location.pathname} />
