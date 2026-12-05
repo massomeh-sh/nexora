@@ -1,4 +1,4 @@
-import type { ComponentType, FunctionComponent, SVGProps } from "react";
+import type { FunctionComponent, SVGProps } from "react";
 import type { Product } from "./product";
 import type { IconType } from "react-icons/lib";
 

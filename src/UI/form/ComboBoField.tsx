@@ -1,5 +1,5 @@
 import useClickOutside from "@/hooks/useClickOutside";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { MdArrowDropDown } from "react-icons/md";
 
 interface ComboboxFieldProps {

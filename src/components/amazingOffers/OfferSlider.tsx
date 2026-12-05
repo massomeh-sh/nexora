@@ -3,7 +3,6 @@ import ProductCard from "@/components/product/ProductCard.tsx";
 import type { Product } from "../../types/product.ts";
 import { Link } from "react-router";
 import { useHorizontalSlider } from "@/hooks/useHorizontalSlider.ts";
-import { FaAngleLeft, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi";
 
 interface OfferSliderProps {

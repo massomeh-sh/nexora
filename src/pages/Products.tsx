@@ -1,8 +1,6 @@
 import { useGetAllProducts } from "../hooks/useGetAllProducts.ts";
-import { toast } from "sonner";
 import ProductsFilter from "@/components/product/ProductsFilter.tsx";
 import AllProducts from "@/components/product/AllProducts.tsx";
-import { useEffect } from "react";
 import ProductSkeleton from "@/components/product/ProductSkeleton.tsx";
 import SortProducts from "@/components/product/SortProducts.tsx";
 import { useSearchParams } from "react-router";

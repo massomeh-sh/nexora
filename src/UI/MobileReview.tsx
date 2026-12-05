@@ -18,7 +18,6 @@ function MobileReview({
   productId,
   reviewData,
   isAuthenticated,
-  onEdit,
 }: MobileReviewProps): JSX.Element {
   const { mutate, isPending } = useReactToComment(productId);
 

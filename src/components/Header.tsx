@@ -147,7 +147,7 @@ function Header(): JSX.Element {
             >
               <button
                 type="button"
-                onClick={(e) => {
+                onClick={() => {
                   setIsDashboardDropdownOpen((pre) => !pre);
                 }}
                 aria-label="حساب کاربری"

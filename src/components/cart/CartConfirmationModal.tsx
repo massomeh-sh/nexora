@@ -3,7 +3,6 @@ import { useAppSelector } from "../../hooks/useAppSelector.ts";
 import { useDispatch } from "react-redux";
 import {
   hideConfirmationModal,
-  hideModal,
   setSelectedProduct,
 } from "../../store/ui/uiSlice.ts";
 import ConfirmationModal from "../../UI/ConfirmationModal.tsx";

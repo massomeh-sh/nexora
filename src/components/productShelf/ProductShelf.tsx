@@ -77,7 +77,7 @@ function ProductShelf({ title, subtitle, category }: ProductShelfProps) {
           {showLeftArrow && (
             <button
               onClick={scrollLeft}
-              className={`cursor-pointer bg-white border absolute left-4 top-1/2 -translate-y-1/2 z-10 text-gray-500 border-gray-500 rounded-full p-2 ${data?.data?.length < 7 ? "hidden" : "block"} max-lg:hidden`}
+              className={`cursor-pointer bg-white border absolute left-4 top-1/2 -translate-y-1/2 z-10 text-gray-500 border-gray-500 rounded-full p-2 ${(data?.data?.length ?? 0 < 7) ? "hidden" : "block"} max-lg:hidden`}
             >
               <HiOutlineChevronLeft size={25} />
             </button>

@@ -52,6 +52,8 @@ function StandPoint({
   const { data, isLoading } = useQuery(productQuery(productId));
   const product = data?.data;
 
+  const fullName = `${userData.firstName}${userData.lastName}`;
+
   const { mutate } = useMutation<
     UpdateMyReviewResponse | CreateProductReviewResponse,
     Error,
@@ -196,7 +198,7 @@ function StandPoint({
 
           <div className="flex items-center justify-between border-b border-x rounded-br-lg rounded-bl-lg p-3 border-light-gray">
             <p className="text-sm">
-              {selectedOption === "named" ? userData.name : "کاربر نکسورا"}
+              {selectedOption === "named" ? fullName : "کاربر نکسورا"}
             </p>
             <button
               onClick={() => setShowOptions(true)}

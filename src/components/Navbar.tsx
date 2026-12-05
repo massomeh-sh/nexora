@@ -1,6 +1,6 @@
 import { type JSX, useEffect, useMemo, useState } from "react";
 import { navLinks } from "../constants/navLinks.ts";
-import { NavLink, redirect, useNavigate } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import CategoriesContainer from "./category-dropdown/CategoriesContainer.tsx";
 import { IoMenu } from "react-icons/io5";
 import { FaLocationDot } from "react-icons/fa6";
