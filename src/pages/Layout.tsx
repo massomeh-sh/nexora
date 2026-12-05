@@ -29,13 +29,14 @@ import { keys } from "@/api/queryKeys.ts";
 import LogoutConfirmationModal from "@/components/user/LogoutConfirmationModal.tsx";
 import BackToTopBtn from "@/UI/BackToTopBtn.tsx";
 import Footer from "@/components/footer/Footer.tsx";
+import PageLoader from "@/UI/PageLoader.tsx";
 
 function LayoutPage(): JSX.Element {
   const dispatch = useDispatch();
   const selectedProduct = useAppSelector((state) => state.ui.selectedProduct);
   const currentModal = useAppSelector((state) => state.ui.currentModal);
 
-  const { data: user } = useQuery({
+  const { data: user, isPending: userIsPending } = useQuery({
     queryKey: keys.me.profile(),
     queryFn: getMe,
     meta: { silent: true },
@@ -48,6 +49,7 @@ function LayoutPage(): JSX.Element {
     data: wishlist,
     isError: wishlistIsError,
     error: wishlistError,
+    isPending: wishlistIsPending,
   } = useQuery({
     queryKey: keys.me.wishlist(),
     queryFn: getWishlist,
@@ -58,6 +60,7 @@ function LayoutPage(): JSX.Element {
     data: serverCart,
     isError: cartIsError,
     error: cartError,
+    isPending: cartIsPending,
   } = useQuery({
     queryKey: keys.me.cart(),
     queryFn: getCart,
@@ -99,6 +102,13 @@ function LayoutPage(): JSX.Element {
       toast.error(error);
     }
   }, [cartError, cartIsError, wishlistError, wishlistIsError]);
+
+  const isInitialLoading =
+    userIsPending || (Boolean(userId) && wishlistIsPending) || cartIsPending;
+
+  if (isInitialLoading) {
+    return <PageLoader />;
+  }
 
   return (
     <div className="flex min-h-dvh flex-col">

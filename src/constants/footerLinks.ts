@@ -1,5 +1,3 @@
-import { href } from "react-router";
-
 export const footerLinks = [
   {
     title: "اطلاعات",
@@ -28,10 +26,10 @@ export const footerLinks = [
     title: "حساب کاربری",
     links: [
       { label: "حساب کاربری من", href: "/profile" },
+      { label: "ثبت سفارش", href: "/checkout" },
       { label: "سفارش های من", href: "/profile/orders" },
       { label: "علاقه مندی های من", href: "/profile/lists" },
-      { label: "ثبت سفارش", href: "/checkout" },
-      { label: "پیگیری سفارش", href: "orders" },
+      { label: "آدرس های من", href: "/profile/addresses" },
     ],
   },
   {

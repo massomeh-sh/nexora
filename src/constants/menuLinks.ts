@@ -3,6 +3,7 @@ import { FaBlogger } from "react-icons/fa";
 import { HiUserGroup } from "react-icons/hi";
 import { TbShieldCheck } from "react-icons/tb";
 import { MdOutlineMail } from "react-icons/md";
+import { FaQuestionCircle } from "react-icons/fa";
 
 export const menuLinks: NavItem[] = [
   { id: "blog", label: "وبلاگ", href: "/weblog", icon: FaBlogger },
@@ -12,6 +13,12 @@ export const menuLinks: NavItem[] = [
     label: "ارتباط با ما",
     href: "/contact",
     icon: MdOutlineMail,
+  },
+  {
+    id: "FAQ's",
+    label: "پرسش و پاسخ",
+    href: "/FAQ's",
+    icon: FaQuestionCircle,
   },
   {
     id: "rules",

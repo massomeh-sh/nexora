@@ -85,10 +85,18 @@ function FooterBody() {
         <li>تجربه خریدی آسان‌تر</li>
         <li>نکساورا همیشه همراه شما</li>
         <li className="flex gap-3">
-          <a href="https://play.google.com/store/apps" className="block w-25">
+          <a
+            href="https://play.google.com/store/apps"
+            target="_blank"
+            className="block w-25"
+          >
             <GooglePlay className="w-full h-auto" />
           </a>
-          <a href="https://www.apple.com/in/app-store/" className="block w-25">
+          <a
+            href="https://www.apple.com/in/app-store/"
+            target="_blank"
+            className="block w-25"
+          >
             <AppStore className="w-full h-auto" />
           </a>
         </li>

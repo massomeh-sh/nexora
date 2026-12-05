@@ -26,7 +26,7 @@ function BackToTopBtn() {
       onClick={scrollToTop}
       aria-label="بازگشت به ابتدای صفحه"
       className={`fixed z-[120] right-6
-      bottom-[calc(1rem+var(--quick-add-height))]
+      bottom-[calc(1.5rem+var(--quick-add-height))]
       max-lg:right-4
       max-lg:bottom-[calc(1rem+var(--mobile-nav-height)+var(--quick-add-height))]
       bg-darkest-gray rounded-lg text-white

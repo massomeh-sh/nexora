@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAppSelector } from "../../hooks/useAppSelector.ts";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { productQuery } from "../../api/productQueries.ts";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import DotsSpinner from "../../UI/DotsSpinner.tsx";
 import DisplayStandPointOption from "./DisplayStandPointOption.tsx";
 import StarRating from "../../UI/StarRating.tsx";
@@ -236,7 +236,10 @@ function StandPoint({
           </button>
           <p className="text-dark-gray text-sm text-center tracking-widest">
             ثبت این دیدگاه به معنی موافقت با{" "}
-            <span className="text-primary-blue">قوانین نکسورا</span>است.
+            <Link to={"/nexora-rules"} className="text-primary-blue">
+              قوانین نکسورا
+            </Link>
+            است.
           </p>
         </div>
       </div>

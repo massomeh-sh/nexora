@@ -28,7 +28,7 @@ function ProfileLayoutPage() {
     <section className="max-2xl-mx-36 max-2xl:-my-8 max-lg:-mx-6">
       <BreadCrumbs items={breadCrumbsItems} className="max-2xl:hidden" />
       <div className="grid grid-cols-[30%_1fr] 2xl:gap-6 max-2xl:bg-white max-2xl:grid-cols-1">
-        <aside className="bg-white rounded-lg 2xl:sticky md:top-40 max-2xl:top-30 self-start max-2xl:order-2 max-lg:pb-19">
+        <aside className="bg-white rounded-lg 2xl:sticky md:top-40 max-2xl:top-30 self-start max-2xl:order-2">
           <ul className="flex flex-col w-full">
             <li
               className={`flex items-center justify-between px-8 py-6 ${dividerClass} max-2xl:-mt-6`}

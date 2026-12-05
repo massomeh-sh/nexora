@@ -166,3 +166,11 @@ export interface RemoveRecentlyViewedResponse {
   success: boolean;
   productId: string;
 }
+
+export type Banner = {
+  id: number;
+  desktop: string;
+  mobile: string;
+  alt: string;
+  href?: string;
+};

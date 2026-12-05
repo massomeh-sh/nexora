@@ -14,7 +14,7 @@ import MobileSortBar from "@/components/product/MobileSortBar.tsx";
 
 function ProductsPage() {
   const [searchParams] = useSearchParams();
-  const { data, isFetching, isError, error } = useGetAllProducts();
+  const { data, isFetching } = useGetAllProducts();
   const { data: categoriesResponse } = useCategories();
 
   const categories = categoriesResponse?.data ?? [];

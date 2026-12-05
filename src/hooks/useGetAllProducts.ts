@@ -1,31 +1,38 @@
+import { getProducts } from "@/api/products";
 import { useQuery } from "@tanstack/react-query";
-import { getProducts } from "../api/products.ts";
 import { useSearchParams } from "react-router";
 
 interface UseGetAllProductsProps {
   deals?: boolean;
+  category?: string;
+  limit?: string;
 }
 
-export const useGetAllProducts = ({ deals }: UseGetAllProductsProps = {}) => {
+export const useGetAllProducts = ({
+  deals,
+  category,
+  limit,
+}: UseGetAllProductsProps = {}) => {
   const [searchParams] = useSearchParams();
+
   const page = searchParams.get("page") || "1";
   const keyword = searchParams.get("keyword") ?? "";
-  const category = searchParams.get("category") ?? "";
+  const selectedCategory = category ?? searchParams.get("category") ?? "";
   const rating = searchParams.get("rating") ?? "";
   const minPrice = searchParams.get("minPrice") ?? "";
   const maxPrice = searchParams.get("maxPrice") ?? "";
   const sort = searchParams.get("sort") ?? "";
-  const limit = searchParams.get("limit") ?? "";
+  const selectedLimit = limit ?? searchParams.get("limit") ?? "";
 
   const filters = {
     keyword,
-    category,
+    category: selectedCategory,
     rating,
     minPrice,
     maxPrice,
     page,
     sort,
-    limit,
+    limit: selectedLimit,
     deals,
   };
 
@@ -33,13 +40,13 @@ export const useGetAllProducts = ({ deals }: UseGetAllProductsProps = {}) => {
     queryKey: [
       "products",
       keyword,
-      category,
+      selectedCategory,
       rating,
       maxPrice,
       minPrice,
       page,
       sort,
-      limit,
+      selectedLimit,
       deals,
     ],
     queryFn: () => getProducts(filters),
