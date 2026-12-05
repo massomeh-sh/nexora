@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import BreadCrumbs from "@/UI/BreadCrumbs.tsx";
 import type { BreadCrumbsItem } from "@/types/breadCrumbsItem.ts";
 import { useAppSelector } from "@/hooks/useAppSelector.ts";
@@ -118,6 +118,7 @@ function CheckoutPage() {
         city: data.city,
         postalCode: data.postCode,
         detail: data.detail,
+        address: data.addressName,
       },
       paymentMethod: data.paymentMethod,
       note: data.note,

@@ -40,7 +40,7 @@ function DeleteAccountConfirmationModal({
     if (!isOpen) reset();
   }, [isOpen, reset]);
 
-  const { mutate, data } = useMutation({
+  const { mutate } = useMutation({
     mutationFn: deleteMe,
     onSuccess: () => {
       closeModal();

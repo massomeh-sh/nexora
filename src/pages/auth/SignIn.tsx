@@ -94,7 +94,7 @@ function SignInPage(): JSX.Element {
           label="رمز عبور"
           autoComplete="current-password"
           id="password"
-          {...register("password")}
+          register={register("password")}
           error={errors.password?.message}
         />
         <div className="flex items-center justify-between">

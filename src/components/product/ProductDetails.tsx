@@ -30,6 +30,11 @@ function ProductDetails({ product }: ProductDetailsProps): JSX.Element {
     EditableReview | undefined
   >();
 
+  const handleEditFromOverlay = (review: EditableReview) => {
+    setSelectedReview(review);
+    window.location.hash = "add-comment";
+  };
+
   return (
     <>
       <div className="flex flex-col gap-5 mt-10">
@@ -60,7 +65,7 @@ function ProductDetails({ product }: ProductDetailsProps): JSX.Element {
           {activeBtn === "Q&A" && <ProductQuestions />}
         </div>
       </div>
-      <ReviewOverlay product={product} />
+      <ReviewOverlay product={product} onEdit={handleEditFromOverlay} />
       <ProductStandPoint review={selectedReview} />
     </>
   );

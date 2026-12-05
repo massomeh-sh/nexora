@@ -8,13 +8,15 @@ import ReviewBottomSheet from "./ReviewBottomSheet.tsx";
 import { useDispatch } from "react-redux";
 import { showBottomSheet } from "@/store/ui/uiSlice.ts";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll.ts";
+import type { EditableReview } from "@/types/profileTypes.ts";
 
 interface ReviewOverlayProps {
   // Props here
   product: Product;
+  onEdit: (review: EditableReview) => void;
 }
 
-function ReviewOverlay({ product }: ReviewOverlayProps): JSX.Element {
+function ReviewOverlay({ product, onEdit }: ReviewOverlayProps): JSX.Element {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const [sortBy, setSortBy] = useState<ReviewSortType>("newest");
   const { close, isOpen } = useHashOverlay("reviews");
@@ -91,6 +93,7 @@ function ReviewOverlay({ product }: ReviewOverlayProps): JSX.Element {
               className="not-last:border-b-5 not-last:border-light-gray"
             >
               <Review
+                onEdit={onEdit}
                 productId={product._id}
                 reviewData={r}
                 isAuthenticated={isAuthenticated}
