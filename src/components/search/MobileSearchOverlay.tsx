@@ -50,13 +50,13 @@ function MobileSearchOverlay({
         ref={searchCategoryRef}
         className="flex relative"
       >
-        <div className="relative max-md:w-36 bg-light-gray rounded-r-sm shrink-0">
+        <div className="relative max-md:w-40 bg-light-gray rounded-r-sm shrink-0">
           <button
             type="button"
             onClick={() => setOpenDropdown((pre) => !pre)}
-            className="text-xs text-dark-gray flex gap-2 items-center cursor-pointer px-3 py-4 w-full"
+            className="text-xs text-dark-gray flex gap-2 items-center cursor-pointer px-3 py-4 w-full justify-between"
           >
-            <span className="whitespace-nowrap">
+            <span className="truncate">
               {selectedCategory?.name || "همه دسته بندی ها"}
             </span>
             <svg

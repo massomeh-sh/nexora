@@ -431,7 +431,7 @@ function CheckoutPage() {
           form="checkout-form"
           disabled={isSubmitting}
           type="submit"
-          className="active:scale-99 active:opacity-80 transition-transform duration-300 text-center w-full flex items-center justify-center mt-4 text-white rounded-lg p-3 max-md:py-2 cursor-pointer bg-primary-blue max-md:text-sm"
+          className="active:scale-99 active:opacity-80 transition-transform duration-300 text-center w-full flex items-center justify-center mt-4 text-white rounded-lg p-3 cursor-pointer bg-primary-blue max-md:text-sm"
         >
           {isSubmitting ? (
             <div className="p-3">
