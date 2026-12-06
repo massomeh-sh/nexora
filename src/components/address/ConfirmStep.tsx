@@ -163,7 +163,7 @@ function ConfirmStep({ onClose }: ConfirmStepProps) {
 
           <p>سفارش های این آدرس را چه کسی تحویل میگیرد؟</p>
 
-          <div className="flex items-center justify-between px-5 ">
+          <div className="flex items-center flex-wrap gap-y-2 justify-between px-5 ">
             <label className="flex items-center gap-5 w-full">
               <input
                 type="radio"

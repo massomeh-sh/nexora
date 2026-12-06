@@ -38,11 +38,11 @@ function ProfileCard({ product, cardName }: ProfileCardProps) {
   };
 
   return (
-    <div className="relative flex flex-col max-2xl:grid max-2xl:grid-cols-[max-content_1fr] max-2xl:grid-rows-[max-content_max-content] h-full gap-8 text-gray-800">
+    <div className="relative flex flex-col max-2xl:grid max-2xl:grid-cols-[max-content_1fr] max-2xl:grid-rows-[max-content_max-content] h-full gap-8 max-md:gap-4 text-gray-800">
       <span className="text-primary-blue text-lg font-semibold absolute -top-9 right-0 px-2">
         فروش ویژه
       </span>
-      <div className="self-center w-40 h-45">
+      <div className="self-center w-40 max-md:w-32 h-45">
         <img
           src={`${import.meta.env.VITE_API_BASE_URL}${product.images[0]}`}
           alt={product.name}
@@ -96,7 +96,7 @@ function ProfileCard({ product, cardName }: ProfileCardProps) {
           <CompareIcon className="w-5" />
         </button>
 
-        <button className="flex items-center justify-center gap-2 border border-primary-blue text-primary-blue w-full p-1 rounded-lg pointer-events-none">
+        <button className="flex items-center justify-center gap-2 border border-primary-blue text-primary-blue w-full p-1 rounded-lg pointer-events-none max-md:text-sm max-md:py-1.5">
           <LuShoppingCart size={22} />
           <span>اضافه به سبد</span>
         </button>

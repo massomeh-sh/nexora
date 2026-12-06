@@ -14,6 +14,10 @@ const offsets = [
 const durations = [300, 200, 100];
 
 function ViewAllCard({ images, href }: ViewALlCartProps) {
+  if (!images) {
+    return <p>مشکلی در نمایش تصاویر بوجود آمد</p>;
+  }
+
   return (
     <Link
       to={href}
@@ -41,7 +45,6 @@ function ViewAllCard({ images, href }: ViewALlCartProps) {
             />
           </div>
         ))}
-        {!images && <p>مشکلی در نمایش تصاویر بوجود آمد</p>}
       </div>
 
       <span className="font-medium text-sm">مشاهده همه</span>

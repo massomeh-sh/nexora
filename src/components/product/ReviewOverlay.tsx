@@ -33,7 +33,7 @@ function ReviewOverlay({ product, onEdit }: ReviewOverlayProps): JSX.Element {
   return (
     <>
       <div
-        className={`fixed 2xl:hidden h-dvh flex flex-col bg-white z-[102] inset-0 transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-full opacity-0 pointer-events-none"}`}
+        className={`fixed 2xl:hidden h-dvh flex flex-col bg-white z-[130] inset-0 transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-full opacity-0 pointer-events-none"}`}
       >
         <div className="shrink-0 flex items-center justify-between shadow-xs p-6">
           <div className="flex items-center gap-3 font-semibold">

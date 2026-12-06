@@ -51,7 +51,7 @@ function MyReview({ review, onEdit }: MyReviewProps) {
       <div className="flex justify-between border-b border-light-gray pb-5">
         <Link
           to={`/product/${review.productName}?product_id=${review.productId}`}
-          className="flex gap-5"
+          className="flex gap-5 max-md:gap-3"
         >
           <div className="w-15 h-15 shrink-0">
             {review.productImage ? (

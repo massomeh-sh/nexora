@@ -173,6 +173,7 @@ function ManualStep({ onClose }: ManualStepProps) {
           />
 
           <AddressField
+            className="col-span-2"
             {...register("postalCode")}
             id="postalCode"
             label="کد پستی"
@@ -186,7 +187,7 @@ function ManualStep({ onClose }: ManualStepProps) {
           disabled={isFetching || isSubmitting || isWaiting}
           type="submit"
           form="addressForm"
-          className="text-white bg-primary-blue px-2 py-3 rounded-lg w-1/4 cursor-pointer"
+          className="text-white bg-primary-blue px-2 py-3 rounded-lg w-1/4 max-md:w-2/4 cursor-pointer"
         >
           {isSubmitting ? (
             <div className="py-3 px-2">

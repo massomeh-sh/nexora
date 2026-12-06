@@ -49,9 +49,9 @@ function WishlistSidebar(): JSX.Element {
           <img
             src={emptyWishlistSidebarImg}
             alt="هیچ علاقه مندی ندارید"
-            className="w-52"
+            className="w-52 max-md:w-32"
           />
-          <p className="text-center mt-2">
+          <p className="text-center mt-2 max-md:text-xs">
             لیست محصولات مورد علاقه ی شما در حال حاضر خالی است.
           </p>
         </div>

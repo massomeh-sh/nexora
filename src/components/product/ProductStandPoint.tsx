@@ -48,7 +48,7 @@ function ProductStandPoint({
 
   return (
     <div
-      className={`fixed h-dvh flex flex-col bg-white z-[110] inset-0 transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-full opacity-0 pointer-events-none"}`}
+      className={`fixed h-dvh flex flex-col bg-white z-[150] inset-0 transition-all duration-300 ${isOpen ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-full opacity-0 pointer-events-none"}`}
     >
       {isOpen && (
         <StandPoint

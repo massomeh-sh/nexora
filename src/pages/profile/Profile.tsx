@@ -16,7 +16,11 @@ function ProfilePage(): JSX.Element {
   const summaryData = data?.summary;
 
   if (isLoading) {
-    return <DotsSpinner />;
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center">
+        <DotsSpinner />
+      </div>
+    );
   }
 
   const summary: SummaryDetails[] = [
@@ -59,13 +63,13 @@ function ProfilePage(): JSX.Element {
         <Link
           to="orders"
           type="button"
-          className="flex text-primary-blue items-center justify-center gap-0.5"
+          className="flex text-primary-blue items-center justify-center gap-0.5 max-md:text-sm"
         >
           <span>مشاهده همه</span>
           <MdKeyboardArrowLeft />
         </Link>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-y-6 w-full max-2xl:border-b border-lightest-gray pb-8">
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-y-6 w-full max-2xl:border-b border-lightest-gray pb-8">
         {summary.map((s) => {
           const Icon = s.icon;
 

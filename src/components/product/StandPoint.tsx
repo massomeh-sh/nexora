@@ -174,12 +174,12 @@ function StandPoint({
           </div>
 
           <div className="flex items-center justify-between">
-            <h4 className="text-lg space-x-1">
+            <h4 className="text-lg space-x-1 max-md:text-sm">
               <span>متن دیدگاه:</span>
               <span className="text-primary-red">&#9733;</span>
             </h4>
             {standPointTextLength >= 3 && (
-              <p className="bg-green-50 text-green-700 text-sm p-2 rounded-full">
+              <p className="bg-green-50 text-green-700 text-sm max-md:text-xs p-2 rounded-full">
                 {standPointTextLength >= 15
                   ? "ممنون که دیدگاه مفیدی برای کاربران مینویسی"
                   : "پیشنهاد میکنیم دیدگاهت رو کامل تر کنی"}
@@ -193,7 +193,7 @@ function StandPoint({
             value={standPointText}
             onChange={(e) => setStandPointText(e.target.value)}
             placeholder="نظر خود را درباره این کالا با کاربران دیگر به اشتراک بگذارید.."
-            className="outline-none px-4 py-3 placeholder:text-text-dark-gray text-darkest-gray focus:border-blue-300 caret-blue-300  border-2 border-light-gray hover:border-gray-300 resize-none rounded-lg mt-3"
+            className="outline-none px-4 py-3 placeholder:text-text-dark-gray max-md:placeholder:text-sm text-darkest-gray focus:border-blue-300 caret-blue-300  border-2 border-light-gray hover:border-gray-300 resize-none rounded-lg mt-3"
           />
 
           <div className="flex items-center justify-between border-b border-x rounded-br-lg rounded-bl-lg p-3 border-light-gray">
@@ -232,7 +232,7 @@ function StandPoint({
           <button
             disabled={standPointTextLength < 5 || rating === 0}
             onClick={handleSubmitStandPoint}
-            className={`bg-light-gray transition-colors duration-300 ${standPointTextLength >= 5 && rating !== 0 ? "bg-primary-blue cursor-pointer" : ""} text-white rounded-lg w-full p-3 text-lg`}
+            className={`bg-light-gray transition-colors duration-300 ${standPointTextLength >= 5 && rating !== 0 ? "bg-primary-blue cursor-pointer" : ""} text-white rounded-lg w-full p-3 text-lg max-md:text-sm`}
           >
             {review ? "ذخیره تغییرات" : "ثبت دیدگاه"}
           </button>

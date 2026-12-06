@@ -62,17 +62,17 @@ function PersonalPage() {
   return (
     <section className="text-lg flex flex-col gap-5 max-2xl:gap-2 max-2xl:-mt-6">
       <div className="flex items-center justify-between">
-        <div className="flex items-start gap-4">
-          <h1 className="text-lg font-semibold 2xl:pb-3 2xl:border-b-3 2xl:border-primary-blue">
+        <div className="flex items-start justify-center gap-4 max-md:gap-1">
+          <h1 className="text-lg font-semibold 2xl:border-b-3 2xl:border-primary-blue">
             اطلاعات شناسایی
           </h1>
-          <span className="text-green-800 bg-green-100 rounded-full text-sm px-2 py-0.5  max-2xl:text-sm">
+          <span className="text-green-800 bg-green-100 rounded-full self-center text-sm px-2 py-0.5 max-2xl:text-sm max-md:text-xs">
             تایید شده
           </span>
         </div>
         <button
           onClick={handleEditProfileInfo}
-          className="flex items-center gap-1.5 cursor-pointer max-2xl:text-[16px]"
+          className="flex items-center gap-1.5 cursor-pointer max-2xl:text-sm"
         >
           <FiEdit3 />
           <span>ویرایش</span>

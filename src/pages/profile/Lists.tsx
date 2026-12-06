@@ -40,8 +40,8 @@ function ListsPage(): JSX.Element {
 
         {!isWishlistEmpty && (
           <div className="flex items-center justify-between max-2xl:px-6 2xl:mt-8 mt-4 pb-4 max-2xl:text-sm">
-            <div className="flex flex-wrap items-center gap-5">
-              <p className="text-dark-gray flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-5 max-md:gap-2">
+              <p className="text-dark-gray flex items-center gap-4 max-md:gap-2">
                 <FaSortAmountDownAlt size={20} />
 
                 <span>مرتب سازی:</span>
@@ -51,7 +51,7 @@ function ListsPage(): JSX.Element {
                   key={opt.value}
                   onClick={() => setSortBy(opt.value)}
                   type="button"
-                  className={`cursor-pointer transition-colors duration-300 ${opt.value === sortBy ? "text-primary-blue" : ""}`}
+                  className={`cursor-pointer transition-colors duration-300 ${opt.value === sortBy ? "text-primary-blue" : ""} text-xs`}
                 >
                   {opt.label}
                 </button>
@@ -82,7 +82,7 @@ function ListsPage(): JSX.Element {
                 {data?.wishlist.map((p) => (
                   <li
                     key={p._id}
-                    className="not-last:border-b border-light-gray px-4 max-2xl:px-6 pt-12 pb-4 odd:border-e 2xl:hover:shadow-[0_0_12px_rgba(0,0,0,0.20)]"
+                    className="not-last:border-b border-light-gray px-6 pt-12 pb-4 odd:border-e 2xl:hover:shadow-[0_0_12px_rgba(0,0,0,0.20)]"
                   >
                     <Link
                       to={`/product/${p.name}?product_id=${p._id}`}

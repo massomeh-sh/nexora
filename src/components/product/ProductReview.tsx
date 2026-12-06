@@ -118,7 +118,7 @@ function ProductReview({ product, onEdit }: ProductReviewProps): JSX.Element {
             <h2 className="text-lg">دیدگاه کاربرها</h2>
             <button
               onClick={handleShowAllReviews}
-              className="flex items-center gap-1 justify-center cursor-pointer"
+              className="flex items-center gap-1 justify-center cursor-pointer max-md:text-xs"
             >
               <span>مشاهده {total} دیدگاه</span>
               <svg

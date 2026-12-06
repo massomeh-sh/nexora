@@ -58,7 +58,7 @@ function MyAddress({ addressDetails, showAddAddressModal }: MyAddressProps) {
       tabIndex={0}
       role="button"
       onKeyDown={handleClick}
-      className={`grid grid-cols-[auto_1fr_auto] items-start justify-baseline gap-4 border ${addressDetails.isDefault ? "border-dark-gray " : "border-light-gray"} rounded-lg py-4 px-6`}
+      className={`grid grid-cols-[auto_1fr_auto] items-start justify-baseline gap-4 max-md:gap-2 border ${addressDetails.isDefault ? "border-dark-gray " : "border-light-gray"} rounded-lg py-4 px-6 max-md:px-2`}
     >
       <CiLocationOn size={25} className="text-primary-blue" />
       <div className="flex flex-col gap-1 text-dark-gray">
@@ -68,7 +68,7 @@ function MyAddress({ addressDetails, showAddAddressModal }: MyAddressProps) {
           <span>کد پستی: </span>
           <span>{addressDetails.postalCode}</span>
         </p>
-        <p className="flex items-center gap-1">
+        <p className="flex items-center flex-wrap gap-1">
           <span>گیرنده:</span>
           <span className="flex gap-2">
             <span className="leading-7">{addressDetails.receiverName}</span>

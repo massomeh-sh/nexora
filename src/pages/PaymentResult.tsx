@@ -41,8 +41,8 @@ function PaymentResultPage(): JSX.Element {
           >
             {isSuccess ? <FaCheck size={30} /> : <IoMdClose size={30} />}
           </span>
-          <div className="w-full text-center">
-            <h1 className="text-2xl">
+          <div className="w-full text-center max-md:text-sm">
+            <h1 className="text-2xl max-md:text-lg">
               {isSuccess ? "سفارش  شما با موفقیت ثبت شد" : "خطا در ثبت سفارش"}
             </h1>
             {isSuccess && (
@@ -83,7 +83,10 @@ function PaymentResultPage(): JSX.Element {
         <div className="relative flex flex-col gap-3 w-full p-10 max-md:p-2 md:border-r max-md:border-t max-md:pt-5 border-dashed  border-light-gray">
           <ul className="flex flex-col gap-6 border-b pb-6 border-light-gray">
             {orderDetails?.map((d) => (
-              <li key={d.title} className="flex items-center justify-between">
+              <li
+                key={d.title}
+                className="flex items-center justify-between max-md:text-sm"
+              >
                 <span className="text-dark-gray">{d.title}</span>
                 <span className="font-semibold">{d.value}</span>
               </li>
@@ -91,7 +94,7 @@ function PaymentResultPage(): JSX.Element {
           </ul>
           <Link
             to="/products"
-            className="block text-center mt-3 bg-primary-blue text-white rounded-lg p-2.5 cursor-pointer shadow-sm"
+            className="block text-center mt-3 bg-primary-blue text-white rounded-lg p-2.5 max-md:py-2 max-md:text-sm cursor-pointer shadow-sm"
           >
             ادامه ی خرید
           </Link>

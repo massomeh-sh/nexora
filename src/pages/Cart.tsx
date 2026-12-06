@@ -102,12 +102,12 @@ function CartPage(): JSX.Element {
               {showDropdown && (
                 <ul
                   dir="rtl"
-                  className="bg-white py-3 max-md:py-2 mt-1.5 absolute top-full left-0 w-xs max-sm:w-52 rounded-lg shadow-[0_0_5px_rgba(0,0,0,0.4)]"
+                  className="bg-white py-3 max-md:py-2 mt-1.5 absolute top-full left-0 w-xs max-sm:w-32 rounded-lg shadow-[0_0_5px_rgba(0,0,0,0.4)]"
                 >
                   <li className="text-sm">
                     <button
                       onClick={handleClearCart}
-                      className="flex gap-4 items-center cursor-pointer w-full px-4 py-2 hover:bg-light-gray"
+                      className="flex gap-4 items-center cursor-pointer w-full px-4 py-2 max-md:px-2 max-md:py-0.5  hover:bg-light-gray"
                     >
                       <svg
                         stroke="currentColor"
@@ -154,8 +154,8 @@ function CartPage(): JSX.Element {
             <h2 className="text-lg font-semibold">جزعیات پرداخت</h2>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-dark-gray">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between text-dark-gray flex-wrap">
+                <div className="flex items-center gap-2 max-md:text-sm">
                   <p>مجموع قیمت کالاها</p>
                   {cartItems.length > 0 && (
                     <p className="text-sm flex items-center justify-center gap-1 mb-1">
@@ -170,7 +170,7 @@ function CartPage(): JSX.Element {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap">
                 <p>مجموع سبد خرید</p>
                 <p className="text-sm flex items-center justify-center gap-1">
                   <span>{priceFormatter(subTotal)}</span>
@@ -181,14 +181,14 @@ function CartPage(): JSX.Element {
 
             <Link
               to="/checkout"
-              className="bg-primary-blue rounded-lg text-white p-3 text-center"
+              className="bg-primary-blue rounded-lg text-white p-3 max-md:p-2 max-md:text-sm text-center"
             >
               ثبت سفارش
             </Link>
 
             <p className="text-dark-gray text-sm flex items-start justify-center gap-1">
               <HiOutlineExclamationCircle size={25} />
-              <span>
+              <span className="max-md:text-xs">
                 مبلغ سفارش هنوز پرداخت نشده و‌ در صورت اتمام موجودی، کالاها از
                 سبد حذف می‌شوند.
               </span>

@@ -36,7 +36,7 @@ function ProductShelf({ title, subtitle, category }: ProductShelfProps) {
   } = useHorizontalSlider(data?.data ?? []);
 
   return (
-    <section className="rounded-2xl lg:bg-white lg:px-6 py-6 max-lg:-ml-6 overflow-hidden relative">
+    <section className="rounded-2xl lg:bg-white lg:px-6 py-6 max-lg:py-0 max-lg:-ml-6 overflow-hidden relative">
       <div className="mb-6 flex items-center justify-between ">
         <div>
           <h2 className="text-xl font-bold max-lg:text-lg">{title}</h2>

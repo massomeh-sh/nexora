@@ -2,7 +2,7 @@ import { footerProductFeatures } from "@/constants/footerProductFeatures";
 
 function FooterHeader() {
   return (
-    <ul className="grid grid-cols-4 max-lg:grid-cols-2 max-lg:gap-y-5 text-sm max-md:text-xs py-8">
+    <ul className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1 max-lg:gap-y-5 text-sm max-md:text-xs py-8">
       {footerProductFeatures.map((f) => {
         const Icon = f.icon;
         return (

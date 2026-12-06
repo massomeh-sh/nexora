@@ -26,13 +26,13 @@ function ProductQuestions(): JSX.Element {
         value={questionText}
         onChange={(e) => setQuestionText(e.target.value)}
         placeholder="به این سوال پاسخ دهید"
-        className="resize-none outline-none rounded-lg p-5 border-2 border-light-gray text-dark-gray mt-3"
+        className="resize-none outline-none rounded-lg p-5 max-md:p-2 border-2 border-light-gray text-dark-gray mt-3"
       />
       <span className="mt-1 text-dark-gray text-sm">
         {`100/${questionText.length}`}
       </span>
       <div className="flex items-center max-md:flex-col justify-between mt-6 max-md:gap-5">
-        <p className="text-dark-gray text-sm text-center tracking-widest max-md:self-start">
+        <p className="text-dark-gray text-sm max-md:text-xs text-center tracking-widest max-md:self-start">
           ثبت این دیدگاه به معنی موافقت با{" "}
           <Link to={"/nexora-rules"} className="text-primary-blue">
             قوانین نکسورا

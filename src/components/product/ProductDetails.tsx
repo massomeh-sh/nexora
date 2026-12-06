@@ -40,12 +40,12 @@ function ProductDetails({ product }: ProductDetailsProps): JSX.Element {
       <div className="flex flex-col gap-5 mt-10">
         <ul className="bg-white flex items-center gap-8 max-lg:gap-6 px-6 py-7 max-lg:py-4 rounded-lg">
           {detailsBtn.map((btn) => (
-            <li key={btn.id} className="text-lg max-lg:text-[17px]">
+            <li key={btn.id} className="text-lg max-md:text-sm">
               <button
                 onClick={() => setActiveBtn(btn.id)}
                 role="presentation"
                 active-data={btn.id === activeBtn ? "" : undefined}
-                className={`underline-reveal active-data cursor-pointer`}
+                className={`underline-reveal active-data cursor-pointer max-md:pb-1`}
               >
                 {btn.title}
               </button>

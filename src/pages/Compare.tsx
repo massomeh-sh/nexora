@@ -60,13 +60,13 @@ function ComparePage() {
   const isEmpty = products.length === 0;
 
   return (
-    <section className="flex flex-col max-md:bg-white max-md:px-6">
+    <section className="flex flex-col max-md:-my-6">
       <BreadCrumbs items={breadCrumbsItems} />
       {isEmpty ? (
         <div className="flex flex-col items-center justify-center py-20">
-          <EmptyCartIcon className="w-64" />
-          <p className="mt-4">هیج محصولی اضافه نشده است</p>
-          <span className="text-dark-gray text-sm">
+          <EmptyCartIcon className="w-64 max-md:w-46" />
+          <p className="mt-4 max-md:text-sm">هیج محصولی اضافه نشده است</p>
+          <span className="text-dark-gray text-sm max-md:text-xs">
             به نظر می‌رسد هنوز محصولی به لیست مقایسه شما اضافه نشده است. اگر
             مایل هستید، دسته‌بندی محصولات را بررسی کنید.
           </span>

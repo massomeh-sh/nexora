@@ -12,14 +12,26 @@ connectDB();
 
 const app = express();
 
-// نکته مهم: وقتی از کوکی استفاده می‌کنیم، origin باید دقیق مشخص باشد (نه '*')
-// و credentials باید true باشد تا مرورگر اجازه‌ی ارسال/دریافت کوکی بین دامنه‌ها را بدهد
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+].filter(Boolean);
+
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || 'http://localhost:5173',
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error(`CORS blocked: ${origin}`));
+            }
+        },
         credentials: true,
     })
 );
+
+
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

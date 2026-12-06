@@ -19,9 +19,12 @@ function CheckoutProductCart({
   if (!product) return null;
 
   return (
-    <li key={product._id} className="flex items-center justify-between">
+    <li
+      key={product._id}
+      className="flex items-center flex-wrap justify-between"
+    >
       <div className="flex items-center gap-3">
-        <div className="w-17 h-17">
+        <div className="w-17 max-sm:w-14 h-17">
           <img
             src={`${import.meta.env.VITE_API_BASE_URL}${image}`}
             alt={product.name}
@@ -30,7 +33,7 @@ function CheckoutProductCart({
         </div>
 
         <p className="flex flex-col text-[14px] text-dark-gray">
-          <span className="text-[16px] max-md:text-[15px] truncate text-black max-md:max-w-[20ch]">
+          <span className="text-[16px] max-md:text-xs truncate text-black max-md:max-w-[20ch]">
             {product.name}
           </span>
           {colorName && <span>{colorName}</span>}
@@ -42,8 +45,8 @@ function CheckoutProductCart({
       </div>
 
       {
-        <span className="max-md:text-sm">
-          {priceFormatter(product.discountPrice || product.price)}
+        <span className="max-md:text-sm  mr-auto">
+          {priceFormatter(product.discountPrice || product.price)} تومان
         </span>
       }
     </li>

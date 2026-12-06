@@ -83,11 +83,11 @@ function ProductSharingModal(): JSX.Element {
                   readOnly
                   defaultValue={`${i.url}${productUrl}`}
                   type="text"
-                  className="w-3/4 outline-none border border-gray-300 p-2"
+                  className="w-3/4 outline-none border border-gray-300 p-2 rounded-r-lg"
                 />
                 <button
                   onClick={() => handleCopy(`${i.url}${productUrl}`)}
-                  className="text-white bg-primary-blue mr-auto py-2 px-4 rounded-lg cursor-pointer hover:scale-105 transition-transform duration-500"
+                  className="text-white bg-primary-blue mr-auto py-2 px-4 rounded-l-lg cursor-pointer hover:scale-105 transition-transform duration-500 max-md:text-xs"
                 >
                   کپی لینک
                 </button>

@@ -10,11 +10,12 @@ import type { BreadCrumbsItem } from "@/types/breadCrumbsItem.ts";
 import { useCategories } from "@/hooks/useCategories.ts";
 import { getCategoryChain } from "@/utils/getCategoryChain.ts";
 import { useSelectedVariant } from "@/hooks/useSelectedVariant.ts";
+import DotsSpinner from "@/UI/DotsSpinner.tsx";
 
 function ProductPage() {
   const [searchParams] = useSearchParams();
   const productId = searchParams.get("product_id") || "";
-  const { data } = useQuery(productQuery(productId));
+  const { data, isLoading } = useQuery(productQuery(productId));
   const { data: categoriesResponse } = useCategories();
 
   const product = data?.data;
@@ -22,7 +23,15 @@ function ProductPage() {
   const { variantId, setVariantId, displayProduct } =
     useSelectedVariant(product);
 
-  if (!product || !displayProduct) return null;
+  if (isLoading) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center">
+        <DotsSpinner />
+      </div>
+    );
+  }
+  if (!product || !displayProduct) return <p>محصول مورد نظر پیدا نشد</p>;
+
   const shortName =
     product.name.length > 20 ? product.name.slice(0, 20) + "..." : product.name;
 
@@ -38,7 +47,7 @@ function ProductPage() {
   return (
     <section className="flex flex-col max-md:-mt-6">
       <BreadCrumbs items={items} />
-      <div className="flex flex-col md:flex-row gap-5">
+      <div className="flex flex-col md:flex-row gap-5 min-h-full">
         <ProductOverview
           product={displayProduct}
           selectedVariantId={variantId}

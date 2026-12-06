@@ -56,7 +56,7 @@ function CommentsPage(): JSX.Element {
           </button>
           <h1 className="text-lg font-semibold">دیدگاه ها و پرسش ها</h1>
         </div>
-        <ul className="flex items-center 2xl:gap-12 max-2xl:justify-between text-lg text-dark-gray border-b pb-4 border-light-gray 2xl:-mx-6 px-6 mt-8">
+        <ul className="flex items-center 2xl:gap-12 max-2xl:justify-between text-lg max-md:text-sm text-dark-gray border-b pb-4 border-light-gray 2xl:-mx-6 px-6 mt-8">
           {reviewTabs.map((t) => {
             const isSelected = t.query === activeTab;
             return (

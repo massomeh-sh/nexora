@@ -152,7 +152,7 @@ function CheckoutPage() {
   if (userCart?.length === 0) return <EmptyCheckout />;
 
   return (
-    <div className="h-full flex flex-col gap-6 max-md:gap-3 max-md:-my-8">
+    <div className="h-full flex flex-col gap-6 max-md:gap-3 max-md:-mt-8">
       <BreadCrumbs items={items} className="-mb-5" />
 
       <TicketCard>
@@ -162,7 +162,7 @@ function CheckoutPage() {
         >
           <div className="flex items-center gap-2">
             <h2 className="text-[20px] max-md:text-lg">جزعیات محصولات</h2>
-            <span className="text-sm text-dark-gray">
+            <span className="text-sm text-dark-gray max-md:text-xs">
               ({userCart.length} کالا)
             </span>
           </div>
@@ -172,9 +172,9 @@ function CheckoutPage() {
             className="text-dark-gray pointer-events-none"
           >
             {showDetails ? (
-              <IoIosArrowUp size={20} />
+              <IoIosArrowUp size={18} />
             ) : (
-              <IoIosArrowDown size={20} />
+              <IoIosArrowDown size={18} />
             )}
           </button>
         </div>
@@ -199,10 +199,12 @@ function CheckoutPage() {
                 <span className="absolute right-0 -bottom-2.5 bg-light-gray w-3 h-6 rounded-l-full -mx-6" />
               </ul>
 
-              <div className="flex items-center justify-between mt-8 max-md:text-[16px]">
+              <div className="flex items-center flex-wrap justify-between mt-8 max-md:text-[16px]">
                 <p className="text-dark-gray space-x-1">
                   <span>مجموع قیمت کالاها</span>
-                  <span>({userCart.length} کالا)</span>
+                  <span className="max-md:text-xs">
+                    ({userCart.length} کالا)
+                  </span>
                 </p>
                 <p className="space-x-1">
                   <span className="text-lg">{priceFormatter(subTotal)}</span>
@@ -219,9 +221,9 @@ function CheckoutPage() {
                 )}
               </p>
               {!freeShipping && (
-                <span className="bg-green-200 rounded-lg p-4 text-sm mt-2">{`${priceFormatter(FREE_SHIPPING_THRESHOLD - subTotal)} تومان دیگر خرید کنید تا از ارسال رایگان بهره مند شوید! `}</span>
+                <span className="bg-green-200 rounded-lg p-4 text-sm max-md:text-xs mt-2">{`${priceFormatter(FREE_SHIPPING_THRESHOLD - subTotal)} تومان دیگر خرید کنید تا از ارسال رایگان بهره مند شوید! `}</span>
               )}
-              <div className="flex items-center justify-between text-lg font-semibold my-10">
+              <div className="flex flex-wrap items-center justify-between text-lg font-semibold my-10">
                 <p>مبلغ قابل پرداخت</p>
                 <p className="space-x-1">
                   <span>
@@ -233,7 +235,7 @@ function CheckoutPage() {
                 </p>
               </div>
 
-              <p className="text-gray-400 text-sm flex items-start gap-1 max-md:text-sm">
+              <p className="text-gray-400 text-sm flex items-start gap-1 max-md:text-xs">
                 <HiOutlineExclamationCircle size={25} />
                 <span>
                   مبلغ سفارش هنوز پرداخت نشده و‌ در صورت اتمام موجودی، کالاها از
@@ -246,8 +248,8 @@ function CheckoutPage() {
       </TicketCard>
 
       <div className="bg-white p-6 rounded-lg shadow-sm">
-        <h2 className="text-[20px] max-md:text-lg"> اطلاعات گیرنده و آدرس </h2>
-        <p className="text-sm max-md:text-[12px] text-dark-gray">
+        <h2 className="text-[20px] max-md:lg"> اطلاعات گیرنده و آدرس </h2>
+        <p className="text-sm max-md:text-xs text-dark-gray">
           سفارش به این آدرس ارسال میشود
         </p>
 
@@ -399,7 +401,7 @@ function CheckoutPage() {
 
       <div className="bg-white p-6 rounded-lg shadow-sm">
         <h2 className="text-[20px]">خلاصه سفارش</h2>
-        <div className="grid grid-cols-2 gap-2 mt-5 text-dark-gray border-b border-light-gray pb-4">
+        <div className="grid grid-cols-[auto_1fr] gap-2 mt-5 text-dark-gray border-b border-light-gray pb-4">
           <p className="space-x-1">
             <span>جمع کالاها</span>
             <span>{`(${userCart.length} عدد)`}</span>
@@ -417,7 +419,7 @@ function CheckoutPage() {
           </p>
         </div>
 
-        <div className="flex items-center justify-between mt-4 text-lg font-semibold">
+        <div className="flex items-center flex-wrap justify-between mt-4 text-lg font-semibold">
           <p>مبلغ قابل پرداخت</p>
           <span>
             {priceFormatter(freeShipping ? subTotal : subTotal + SHIPPING_COST)}{" "}
@@ -429,7 +431,7 @@ function CheckoutPage() {
           form="checkout-form"
           disabled={isSubmitting}
           type="submit"
-          className="active:scale-99 active:opacity-80 transition-transform duration-300 text-center w-full flex items-center justify-center mt-4 text-white rounded-lg p-3 cursor-pointer bg-primary-blue max-md:text-sm"
+          className="active:scale-99 active:opacity-80 transition-transform duration-300 text-center w-full flex items-center justify-center mt-4 text-white rounded-lg p-3 max-md:py-2 cursor-pointer bg-primary-blue max-md:text-sm"
         >
           {isSubmitting ? (
             <div className="p-3">
@@ -439,7 +441,7 @@ function CheckoutPage() {
             "ثبت سفارش و پرداخت"
           )}
         </button>
-        <div className="block text-sm justify-self-center mt-2 text-dark-gray">
+        <div className="block text-sm justify-self-center mt-2 text-dark-gray max-md:text-xs">
           با ثبت سفارش،{" "}
           <Link className="text-primary-blue" to="/nexora-rules">
             قوانین و مقررات نکسورا

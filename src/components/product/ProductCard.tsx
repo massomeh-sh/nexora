@@ -116,7 +116,7 @@ function ProductCard({ product }: ProductCardProps) {
           {displayProduct.discountPrice > 0 && (
             <DiscountPrice discount={displayProduct.price} />
           )}
-          <span className="bg-primary-red text-white px-2 rounded-full max-lg:text-sm">
+          <span className="bg-primary-red text-white max-lg:h-5 px-1 rounded-full max-lg:text-sm">
             {Math.round(displayProduct.discountPercent)}%
           </span>
         </div>

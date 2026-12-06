@@ -77,7 +77,7 @@ function FooterBody() {
           ))}
         </ul>
       ))}
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-3 max-md:col-span-2">
         <li className="text-white text-lg max-md:text-sm pb-2">
           فروشگاه نکسورا
         </li>

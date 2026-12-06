@@ -82,7 +82,7 @@ function AddressesPage({
       </div>
       <button
         onClick={handleShowModal}
-        className="flex items-center gap-2 2xl:hidden fixed bottom-10 left-6 bg-[#EF4056] text-white p-4 rounded-full shadow-[0_0_5px_rgba(0,0,0,0.5)] z-10 cursor-pointer"
+        className="flex items-center gap-2 2xl:hidden fixed bottom-10 left-6 bg-[#EF4056] text-white p-4 rounded-full shadow-[0_0_5px_rgba(0,0,0,0.5)] z-10 cursor-pointer max-md:text-sm"
       >
         <MdOutlineAddLocationAlt size={25} />
 
@@ -94,7 +94,7 @@ function AddressesPage({
       >
         <button
           onClick={handleShowModal}
-          className="w-full cursor-pointer border border-dashed border-gray-300 rounded-lg flex items-center gap-2 px-5 text-lg text-dark-gray py-4"
+          className="w-full cursor-pointer border border-dashed border-gray-300 rounded-lg flex items-center gap-2 px-5 text-lg max-md:text-sm text-dark-gray py-4"
         >
           <FaLocationCrosshairs />
           <span>انتخاب موقعیت از نقشه</span>

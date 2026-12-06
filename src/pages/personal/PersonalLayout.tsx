@@ -47,7 +47,7 @@ function PersonlLayoutPage(): JSX.Element {
           })}
         </ul>
 
-        <ul className="2xl:hidden flex justify-between items-center border-b border-light-gray px-6">
+        <ul className="2xl:hidden flex justify-between items-center border-b border-light-gray px-6 max-md:text-xs">
           {accountLinks.map((l) => (
             <li
               key={l.id}

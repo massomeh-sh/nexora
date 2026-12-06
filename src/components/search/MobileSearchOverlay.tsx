@@ -41,7 +41,7 @@ function MobileSearchOverlay({
   };
 
   return (
-    <div className="px-10 py-5 flex flex-col gap-5">
+    <div className="px-4 py-5 flex flex-col gap-5">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -50,15 +50,13 @@ function MobileSearchOverlay({
         ref={searchCategoryRef}
         className="flex relative"
       >
-        <div className="relative w-1/3 bg-light-gray rounded-r-sm">
+        <div className="relative w-36 bg-light-gray rounded-r-sm">
           <button
             type="button"
             onClick={() => setOpenDropdown((pre) => !pre)}
-            className="text-sm text-dark-gray flex gap-2 items-center cursor-pointer px-3 py-4 w-full"
+            className="text-xs text-dark-gray flex gap-2 items-center cursor-pointer px-3 py-4 w-full"
           >
-            <span className="text-xs">
-              {selectedCategory?.name || "همه دسته بندی ها"}
-            </span>
+            <span>{selectedCategory?.name || "همه دسته بندی ها"}</span>
             <svg
               className="w-4 h-4 mr-auto"
               viewBox="0 0 24 24"
@@ -70,9 +68,12 @@ function MobileSearchOverlay({
             </svg>
           </button>
           {openDropdown && (
-            <ul className="absolute w-full right-0 top-full bg-white border border-light-gray shadow-sm overflow-y-auto text-dark-gray text-sm max-h-[250px]">
+            <ul
+              dir="ltr"
+              className="absolute w-full right-0 top-full bg-white border border-light-gray shadow-sm overflow-y-auto text-dark-gray text-sm max-h-[250px]"
+            >
               <li
-                className={`cursor-pointer active:bg-light-gray ${!selectedCategory ? "bg-light-gray" : "hover:bg-light-gray"}  hover:bg-lightest-gray py-3 px-2`}
+                className={`cursor-pointer active:bg-light-gray text-center ${!selectedCategory ? "bg-light-gray" : "hover:bg-light-gray"}  hover:bg-lightest-gray py-3 px-2`}
               >
                 <button
                   type="button"
@@ -80,7 +81,7 @@ function MobileSearchOverlay({
                     setSelectedCategory(null);
                     setOpenDropdown(false);
                   }}
-                  className={`pointer-events-none text-xs`}
+                  className={`text-xs`}
                 >
                   همه دسته بندی ها
                 </button>
@@ -88,7 +89,7 @@ function MobileSearchOverlay({
               {categories.map((category) => (
                 <li
                   key={category.id}
-                  className={`active:bg-light-gray  ${selectedCategory?.name === category.name ? "bg-light-gray" : "hover:bg-light-gray"}`}
+                  className={`active:bg-light-gray ${selectedCategory?.name === category.name ? "bg-light-gray" : "hover:bg-light-gray"}`}
                 >
                   <button
                     type="button"
@@ -114,7 +115,7 @@ function MobileSearchOverlay({
           autoComplete="off"
           type="text"
           placeholder="جستجو در همه کالاها..."
-          className="bg-lightest-gray flex-1 rounded-l-sm outline-none pr-3"
+          className="bg-lightest-gray flex-1 rounded-l-sm outline-none pr-3 placeholder:text-sm"
         />
         <button
           type="button"

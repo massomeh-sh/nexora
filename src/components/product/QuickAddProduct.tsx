@@ -102,19 +102,19 @@ function QuickAddProduct({
       ref={barRef}
       inert={!showQuickAdd}
       aria-hidden={!showQuickAdd}
-      className={`fixed bottom-0 max-lg:bottom-[var(--mobile-nav-height)] z-[110] bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 opacity-100 is-visible" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
+      className={`fixed bottom-0 max-lg:bottom-[var(--mobile-nav-height)] z-[100] bg-linear-to-b from-white via-lightest-gray to-indigo-100 shadow-[0_0_2px_rgba(0,0,0,0.4)] w-full px-32 py-4 max-lg:px-6 inset-x-0 transition-all duration-500 ${showQuickAdd ? "translate-y-0 opacity-100 is-visible" : "translate-y-full opacity-0"} flex max-md:flex-col gap-y-4 items-center max-md:border-light-gray`}
     >
-      <div className="flex items-center ml-auto gap-6 w-2/3">
+      <div className="flex items-center ml-auto gap-6 max-md:gap-4 w-2/3 max-md:w-full min-w-0">
         <img
           src={`${import.meta.env.VITE_API_BASE_URL}${product.images[0]}`}
           alt={product.name}
           className="w-16 h-16 border border-light-gray rounded-sm"
         />
-        <div>
+        <div className="max-md:min-w-0">
           <h2 className="text-lg max-md:text-sm line-clamp-1">
             {product.name}
           </h2>
-          <div className="text-sm flex gap-2">
+          <div className="text-sm flex gap-2 flex-wrap">
             <p className="space-x-1">
               <span>
                 {priceFormatter(
@@ -126,7 +126,7 @@ function QuickAddProduct({
               <span>ت</span>
             </p>
             {product.discountPrice > 0 && (
-              <div className="space-x-1 flex">
+              <div className="space-x-1 flex max-md:min-w-0">
                 <DiscountPrice discount={product.price} />
                 <span className="text-dark-gray">ت</span>
               </div>
@@ -205,7 +205,7 @@ function QuickAddProduct({
           ) : (
             <button
               onClick={handleAddToCart}
-              className="relative group isolate text-sm flex gap-1 items-center border border-dark-gray cursor-pointer text-dark-gray rounded-lg py-2 px-6 overflow-hidden hover:text-white transition-colors duration-800 after:transition-all after:duration-800 after:-z-10 after:content-[''] after:absolute after:top-0 after:right-0 after:w-0 after:h-full after:bg-primary-blue hover:after:w-full active:w-full"
+              className="relative group isolate text-sm max-md:text-[10px] flex gap-1 items-center border border-dark-gray cursor-pointer text-dark-gray rounded-lg py-2 px-6 max-md:px-3 overflow-hidden hover:text-white transition-colors duration-800 after:transition-all after:duration-800 after:-z-10 after:content-[''] after:absolute after:top-0 after:right-0 after:w-0 after:h-full after:bg-primary-blue hover:after:w-full active:w-full"
             >
               <span className="no-wrap">افزودن به سبد خرید</span>
               <svg

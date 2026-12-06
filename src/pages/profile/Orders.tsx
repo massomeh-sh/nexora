@@ -159,9 +159,9 @@ function OrdersPage(): JSX.Element {
                 <DotsSpinner />
               </div>
             ) : orderIsEmpty ? (
-              <div className="flex flex-col gap-5 max-2xl:mt-10 max-2xl:border-b max-2xl:border-light-gray max-2xl:pb-5 items-center justify-center">
+              <div className="flex flex-col max-2xl:h-dvh gap-5  max-2xl:border-b max-2xl:border-light-gray max-2xl:pb-5 items-center justify-center px-5">
                 <EyeBallCameraIcon />
-                <div className="flex gap-5 items-start border border-light-gray py-4 px-6 w-sm rounded-lg">
+                <div className="flex gap-5 items-start border border-light-gray py-4 px-6 w-sm max-md:w-xs rounded-lg">
                   <FaCircleExclamation color="#FFBF00" className="mt-1.5" />
                   <div>
                     <p className="text-lg text-dark-blue">
@@ -229,7 +229,7 @@ function OrdersPage(): JSX.Element {
             />
           </form>
 
-          <ul className="flex items-center 2xl:gap-12 max-2xl:justify-between max-2xl:gap-6 text-lg border-b pb-4 border-light-gray px-6 mt-4 max-2xl:mx-0 max-lg:text-sm">
+          <ul className="flex items-center 2xl:gap-12 max-md:text-xs max-2xl:justify-between max-2xl:gap-6 max-md:gap-2 text-lg border-b pb-4 border-light-gray px-6 mt-4 max-2xl:mx-0 max-lg:text-sm">
             {summaryDetails.map((s) => {
               const selectedTab = s.query === activeTab;
               return (
@@ -253,7 +253,7 @@ function OrdersPage(): JSX.Element {
           {isLoading ? (
             <DotsSpinner />
           ) : (
-            <div className="flex-1 min-h-0 -mt-8">
+            <div className="flex-1 min-h-0 -mt-8 max-md:text-sm">
               {ordersData?.count === 0 ? (
                 <p className="flex flex-col items-center justify-center gap-5 p-20">
                   <EmptyNoteIcon />

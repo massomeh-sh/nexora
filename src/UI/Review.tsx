@@ -96,10 +96,10 @@ function Review({
               </svg>
             </button>
             {showDropdown && (
-              <div className="absolute top-full z-10 left-1.5 bg-white shadow-[0_0_5px_rgba(0,0,0,0.2)] rounded-lg w-44 py-2">
+              <div className="absolute top-full z-10 left-1.5 bg-white shadow-[0_0_5px_rgba(0,0,0,0.2)] rounded-lg w-44 max-md:w-36 py-2">
                 <button
                   onClick={handleShowNotification}
-                  className="flex items-center justify-center gap-1 hover:bg-lightest-gray w-full py-3 cursor-pointer"
+                  className="flex items-center justify-center gap-1 hover:bg-lightest-gray w-full py-3 max-md:py-1 cursor-pointer"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -131,7 +131,9 @@ function Review({
                     </g>
                   </svg>
 
-                  <span className="text-darkest-gray">گزارش این دیدگاه</span>
+                  <span className="text-darkest-gray max-md:text-sm">
+                    گزارش این دیدگاه
+                  </span>
                 </button>
                 {reviewData.isMine && (
                   <button

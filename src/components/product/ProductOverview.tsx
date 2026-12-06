@@ -80,9 +80,9 @@ function ProductOverview({
       </div>
 
       <div className="flex flex-col 2xl:pr-6">
-        <div className="flex gap-8 items-center max-md:text-sm">
+        <div className="flex flex-wrap gap-8 max-sm:gap-2 items-center max-md:text-sm">
           {product.rating > 0 && (
-            <div className="flex items-center gap-2">
+            <div className="flex  items-center gap-2">
               <svg
                 stroke="#2777FC"
                 fill="#2777FC"
@@ -119,9 +119,11 @@ function ProductOverview({
           </div>
         </div>
 
-        <h1 className="text-2xl font-semibold mt-8">{product.name}</h1>
+        <h1 className="text-2xl font-semibold mt-8 max-md:mt-6">
+          {product.name}
+        </h1>
 
-        <ul className="flex items-center gap-4 text-dark-gray mt-2">
+        <ul className="flex items-center flex-wrap gap-4 max-md:gap-2 max-md:text-xs text-dark-gray mt-2">
           {product.rating > 0 && (
             <li className="flex items-center gap-2">
               <FaStar className="text-amber-400" />
@@ -158,14 +160,14 @@ function ProductOverview({
           درباره محصول:
         </h2>
 
-        <ul className="grid grid-cols-2 border-b border-dark-gray pb-5 gap-y-3 mt-5">
+        <ul className="grid grid-cols-2 border-b border-dark-gray pb-5 gap-y-3 mt-5 max-md:mt-3 max-md:grid-cols-[auto]">
           {productDetails.map((d) => (
             <li
               key={d.name}
-              className={`flex items-center gap-2  ${d.name === "شناسه محصول" ? "col-span-2" : ""}`}
+              className={`flex items-center flex-wrap gap-2  ${d.name === "شناسه محصول" ? "col-span-2" : ""}`}
             >
               <span className="shrink-0">{d.name}:</span>
-              <span className={`text-sm text-dark-gray min-w-0`}>
+              <span className={`text-sm max-md:text-xs text-dark-gray min-w-0`}>
                 {d.value}
               </span>
             </li>
@@ -175,16 +177,16 @@ function ProductOverview({
         <div className="flex gap-3 mt-5 border border-light-gray p-4 rounded-lg">
           <MiniTimeLine count={4} />
           <div className="flex flex-col">
-            <h2 className="text-primary-purple">
+            <h2 className="text-primary-purple max-md:text-sm">
               ارسال رایگان سفارش ها برای اعضای پلاس
             </h2>
-            <ul className="mt-2 space-y-3 text-dark-gray">
+            <ul className="mt-0.5 max-md:mt-5 space-y-3 text-dark-gray max-md:text-xs">
               <li>4 ارسال رایگان نکسورا</li>
               <li>2 ارسال هایپر مارکت</li>
               <li>4 ارسال رایگان سوپرمارکت</li>
               <li>پشتیبانی اختصاصی</li>
             </ul>
-            <button className="ml-auto flex gap-1 items-center mt-3 text-primary-blue cursor-pointer no-underline hover:underline active:underline underline-offset-4">
+            <button className="ml-auto flex gap-1 items-center mt-3 max-md:text-sm text-primary-blue cursor-pointer no-underline hover:underline active:underline underline-offset-4">
               <span> خرید اشتراک</span>
               <FaChevronLeft className="w-2" />
             </button>
@@ -192,15 +194,15 @@ function ProductOverview({
           <img
             src={deliveryTruck}
             alt="ایکون ماشین"
-            className="w-10 h-10 -mb-1 self-end mr-auto"
+            className="w-10 h-10 -mb-1 max-md:-mb-2 self-end mr-auto"
           />
         </div>
 
         <div className="mt-5 py-5 border-t border-dark-gray">
           <h2>پرداخت امن و تضمین شده</h2>
-          <ul className="flex gap-2 justify-between items-center mt-5">
+          <ul className="flex gap-2 justify-between items-center mt-5 max-md:mt-3">
             {paymentsLogo.map((b) => (
-              <li className="w-24 h-24" key={b}>
+              <li className="w-24 h-24 max-md:w-18 max-md:h-18" key={b}>
                 <img src={b} alt={b} className="object-cover w-full h-full" />
               </li>
             ))}

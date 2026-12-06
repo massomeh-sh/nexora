@@ -94,12 +94,12 @@ function BottomSheet({
     <div className="2xl:hidden">
       <div
         onClick={close}
-        className={`fixed inset-0 bg-black/60 z-[102] cursor-pointer transition-opacity duration-500 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 bg-black/60 z-[150] cursor-pointer transition-opacity duration-500 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
       />
       <div
         ref={sheetRef}
         style={isDragging ? { height: dragHeight } : undefined}
-        className={`bg-white fixed inset-x-0 bottom-0 z-[103] flex flex-col ${animationClass} ${isOpen ? "translate-y-0 pointer-events-auto" : "translate-y-full pointer-events-none"} ${!isDragging && (expanded ? "h-dvh" : `h-[${collapsed * 100}dvh]`)} ${expanded && !isDragging ? "rounded-none" : "rounded-t-2xl"}`}
+        className={`bg-white fixed inset-x-0 bottom-0 z-[160] flex flex-col ${animationClass} ${isOpen ? "translate-y-0 pointer-events-auto" : "translate-y-full pointer-events-none"} ${!isDragging && (expanded ? "h-dvh" : `h-[${collapsed * 100}dvh]`)} ${expanded && !isDragging ? "rounded-none" : "rounded-t-2xl"}`}
       >
         <div
           onPointerDown={onPointerDown}

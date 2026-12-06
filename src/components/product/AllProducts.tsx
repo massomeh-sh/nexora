@@ -70,7 +70,7 @@ function AllProducts({ responseData }: AllProductsProps): JSX.Element {
       {responseData.isFallback && (
         <div
           role="status"
-          className="bg-lightest-gray text-dark-gray rounded-lg p-4 mb-4 text-sm"
+          className="bg-lightest-gray text-dark-gray rounded-lg p-4 mb-4 text-sm mt-5"
         >
           {keyword ? (
             <p>

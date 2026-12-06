@@ -52,7 +52,7 @@ function DetailsStep({ onClose }: DetailsStepProps) {
         <button
           type="submit"
           form="addressForm"
-          className="text-white bg-primary-blue p-2 py-3 rounded-lg w-1/4 cursor-pointer"
+          className="text-white bg-primary-blue p-2 py-3 rounded-lg w-1/4 max-md:w-2/4 cursor-pointer"
         >
           تایید و ادامه
         </button>

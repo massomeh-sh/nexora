@@ -92,12 +92,12 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
       >
         <button
           onClick={() => setShowOptions(false)}
-          className="cursor-pointer bg-gray-400 text-white rounded-lg p-0.5 mt-10 mr-5"
+          className="cursor-pointer bg-gray-400 text-white rounded-lg p-0.5 mt-10 max-md:mt-5 mr-5"
         >
           <CloseIcon />
         </button>
 
-        <div className="flex flex-col gap-2 my-5 items-center justify-center text-sm">
+        <div className="flex flex-col gap-2 my-5 max-md:my-2 max-md:text-xs items-center justify-center text-sm">
           <p className="text-dark-gray text-center text-lg">رنگ ها</p>
 
           <div>
@@ -117,7 +117,7 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
 
           <button
             onClick={handleAddToCart}
-            className="flex items-center justify-center gap-2 cursor-pointer border border-primary-blue px-5 py-2.5 hover:bg-primary-blue transition-colors duration-300 hover:text-white rounded-lg mt-5 text-primary-blue"
+            className="flex items-center justify-center gap-2 cursor-pointer border border-primary-blue px-5 max-md:px-2 py-2.5 hover:bg-primary-blue transition-colors duration-300 hover:text-white rounded-lg mt-5 max-md:mt-3 text-primary-blue"
           >
             <span>
               {currentCartItem?.isInCart
