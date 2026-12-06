@@ -120,14 +120,14 @@ function ProductOrderDetails({ product }: ProductOrderDetailsProps) {
 
         <button
           onClick={handleOrderButton}
-          className="bg-primary-blue cursor-pointer text-white px-2 py-3 rounded-sm text-center button-shake"
+          className="bg-primary-blue cursor-pointer text-white px-2 py-3 max-md:text-sm rounded-sm text-center button-shake"
         >
           ثبت سفارش محصول
         </button>
         {!currentCartItem?.isInCart && (
           <button
             onClick={handleAddToCart}
-            className="flex items-center justify-center gap-1 px-2 py-3 rounded-sm text-primary-blue border border-primary-blue -my-2 cursor-pointer hover:bg-primary-blue active:bg-white transition-colors duration-500 hover:text-white active:text-primary-blue"
+            className="flex items-center justify-center gap-1 px-2 py-3 rounded-sm text-primary-blue border border-primary-blue -my-2 cursor-pointer hover:bg-primary-blue active:bg-white transition-colors duration-500 hover:text-white active:text-primary-blue max-md:text-sm"
           >
             <span>افزودن به سبد خرید</span>
             <svg
@@ -164,7 +164,7 @@ function ProductOrderDetails({ product }: ProductOrderDetailsProps) {
                 fill="currentColor"
               />
             </svg>
-            <span className="no-underline hover:underline underline-offset-4">
+            <span className="no-underline hover:underline underline-offset-4 max-md:text-xs">
               اشتراک گذاری لینک محصول
             </span>
           </button>

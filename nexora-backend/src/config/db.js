@@ -2,7 +2,7 @@
 const mongoose = require("mongoose");
 const dns = require("node:dns");
 
-dns.setServers(["8.8.8.8"]);
+dns.setServers(["1.1.1.1"]);
 
 const connectDB = async () => {
   try {

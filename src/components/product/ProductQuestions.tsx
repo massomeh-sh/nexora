@@ -17,7 +17,7 @@ function ProductQuestions(): JSX.Element {
 
   return (
     <div className="flex flex-col">
-      <h3 className="text-lg max-lg:text-[16px]">
+      <h3 className="text-lg max-lg:text-sm">
         درباره این کالا چه پرسشی دارید؟
       </h3>
       <textarea
@@ -26,7 +26,7 @@ function ProductQuestions(): JSX.Element {
         value={questionText}
         onChange={(e) => setQuestionText(e.target.value)}
         placeholder="به این سوال پاسخ دهید"
-        className="resize-none outline-none rounded-lg p-5 max-md:p-2 border-2 border-light-gray text-dark-gray mt-3"
+        className="resize-none outline-none rounded-lg p-5 max-md:p-2 border-2 border-light-gray text-dark-gray mt-3 max-md:placeholder:text-xs"
       />
       <span className="mt-1 text-dark-gray text-sm">
         {`100/${questionText.length}`}
@@ -42,7 +42,7 @@ function ProductQuestions(): JSX.Element {
         <button
           onClick={handleAddQuestion}
           disabled={questionText.length < 7}
-          className={`text-white px-3 py-2 rounded-lg cursor-pointer max-md:self-end ${questionText.length < 7 ? "bg-light-gray" : "bg-primary-blue"}`}
+          className={`text-white px-3 py-2 rounded-lg cursor-pointer max-md:self-end ${questionText.length < 7 ? "bg-light-gray" : "bg-primary-blue"} max-md:text-sm`}
         >
           ثبت پرسش
         </button>

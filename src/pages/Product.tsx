@@ -25,7 +25,7 @@ function ProductPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center">
+      <div className="min-h-[80vh] flex items-center justify-center">
         <DotsSpinner />
       </div>
     );

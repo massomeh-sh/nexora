@@ -115,7 +115,7 @@ function ProductReview({ product, onEdit }: ProductReviewProps): JSX.Element {
 
         <div className="md:hidden flex flex-col gap-8">
           <div className="flex items-center justify-between text-sm">
-            <h2 className="text-lg">دیدگاه کاربرها</h2>
+            <h2 className="text-lg max-md:text-[16px]">دیدگاه کاربرها</h2>
             <button
               onClick={handleShowAllReviews}
               className="flex items-center gap-1 justify-center cursor-pointer max-md:text-xs"

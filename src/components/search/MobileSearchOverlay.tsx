@@ -50,7 +50,7 @@ function MobileSearchOverlay({
         ref={searchCategoryRef}
         className="flex relative"
       >
-        <div className="relative w-36 bg-light-gray rounded-r-sm">
+        <div className="relative max-md:w-36 bg-light-gray rounded-r-sm">
           <button
             type="button"
             onClick={() => setOpenDropdown((pre) => !pre)}
