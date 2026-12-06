@@ -38,7 +38,7 @@ function IncredibleOffersPage() {
         className="max-md:sticky max-md:z-40 max-md:shadow-[0_4px_6px_-2px_rgba(0,0,0,0.1)]"
       >
         <BreadCrumbs className="max-md:bg-white max-md:px-6" items={items} />
-        <MobileSortBar numProducts={data?.total} />
+        <MobileSortBar isFetching={isFetching} numProducts={data?.total} />
       </div>
       <div className="grid grid-cols-[20%_1fr] max-2xl:grid-cols-1 gap-6">
         <ProductsFilter />
