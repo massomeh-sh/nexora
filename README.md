@@ -6,7 +6,7 @@
 
 A responsive Persian online store built with React, TypeScript, Redux Toolkit, TanStack Query, Node.js, Express, and MongoDB.
 
-[GitHub Repository](https://github.com/massomeh-sh/nexora) · Live demo: https://nexora-q4yu-chi.vercel.app/
+[Live Demo](https://foodiie-order.netlify.app/) · [GitHub Repository](https://nexora-q4yu-chi.vercel.app/)
 
 </div>
 
