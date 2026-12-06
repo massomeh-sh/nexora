@@ -117,7 +117,7 @@ function MobileSearchOverlay({
           autoComplete="off"
           type="text"
           placeholder="جستجو در همه کالاها..."
-          className="bg-lightest-gray flex-1 rounded-l-sm outline-none pr-3 placeholder:text-sm"
+          className="bg-lightest-gray flex-1 rounded-l-sm outline-none pr-3 placeholder:text-sm min-w-0"
         />
         <button
           type="button"
