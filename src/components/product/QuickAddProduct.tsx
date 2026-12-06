@@ -40,7 +40,7 @@ function QuickAddProduct({
     selectIsInWishList(state, product._id),
   );
 
-  const { handleWishlist } = useToggleWishlist();
+  const { handleWishlist, isPending } = useToggleWishlist();
 
   useEffect(() => {
     const onScroll = () => {
@@ -182,10 +182,11 @@ function QuickAddProduct({
           className={`flex items-center gap-4 ${variants.length === 0 ? "mr-auto" : ""}`}
         >
           <button
+            disabled={isPending}
             onClick={() => {
               handleWishlist(product, isFavoriteProduct, selectedVariantId);
             }}
-            className="relative border border-dark-gray p-2.5 py-2 rounded-lg cursor-pointer"
+            className={`relative border border-dark-gray p-2.5 py-2 rounded-lg cursor-pointer ${isPending ? "opacity-50" : ""}`}
           >
             <ProductHeartIcon
               wishlistItems={wishlistItems}

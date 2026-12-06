@@ -36,7 +36,7 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
   const isFavoriteProduct = useAppSelector((state) =>
     selectIsInWishList(state, product._id),
   );
-  const { handleWishlist } = useToggleWishlist();
+  const { handleWishlist, isPending } = useToggleWishlist();
   const dispatch = useDispatch();
   const { mutate: addToCart } = useAddToCart();
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
@@ -188,8 +188,9 @@ function WishlistPageCard({ product }: WishlistPageCartProps) {
         </button>
 
         <button
+          disabled={isPending}
           aria-label="افزودن به علاقه مندی ها"
-          className={`cursor-pointer w-5 h-5 lg:w-4 lg:h-4 ${isFavoriteProduct ? "text-primary-red favorite" : "text-current"}`}
+          className={`${isPending ? "opacity-50" : ""} cursor-pointer w-5 h-5 lg:w-4 lg:h-4 ${isFavoriteProduct ? "text-primary-red favorite" : "text-current"}`}
           onClick={() => {
             handleWishlist(displayProduct, isFavoriteProduct, variantId);
           }}

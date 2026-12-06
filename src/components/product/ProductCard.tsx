@@ -30,7 +30,7 @@ function ProductCard({ product }: ProductCardProps) {
     selectIsInWishList(state, product._id),
   );
 
-  const { handleWishlist } = useToggleWishlist();
+  const { handleWishlist, isPending } = useToggleWishlist();
 
   const handleQuickView = async () => {
     await new Promise((resolve) => setTimeout(resolve, 300));
@@ -63,8 +63,9 @@ function ProductCard({ product }: ProductCardProps) {
           className="absolute max-lg:translate-y-full bottom-0 inset-x-0 -mb-0.5 bg-lightest-gray/50 translate-y-full lg:group-hover:-translate-y-1.5 transition-transform duration-500 p-3 flex justify-center items-center gap-8 text-darkest-gray cursor-default max-lg:border-none pointer-events-auto"
         >
           <button
+            disabled={isPending}
             aria-label="افزودن به علاقه مندی ها"
-            className={`cursor-pointer w-3 h-3 lg:w-4 lg:h-4 productCard-icon ${isFavoriteProduct ? "text-primary-red favorite" : "text-current"}`}
+            className={`cursor-pointer w-3 h-3 lg:w-4 lg:h-4 productCard-icon ${isPending ? "opacity-50" : ""} ${isFavoriteProduct ? "text-primary-red favorite" : "text-current"}`}
             onClick={() =>
               handleWishlist(displayProduct, isFavoriteProduct, variantId)
             }

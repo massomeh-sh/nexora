@@ -81,7 +81,7 @@ function QuickViewModal() {
           <IoClose size={25} />
         </button>
         <ModalProductImages product={displayProduct} key={displayProduct._id} />
-        <div className="w-1/2 max-md:w-full flex flex-col gap-4 px-2">
+        <div className="w-1/2 max-md:w-full flex flex-col gap-4 px-2 max-md:gap-3">
           <h1 className="text-2xl max-md:text-lg font-normal">
             {displayProduct.name}
           </h1>
@@ -121,7 +121,7 @@ function QuickViewModal() {
           <p className="text-dark-gray text-lg max-md:text-sm">
             {displayProduct.description || ""}
           </p>
-          <div className="flex gap-8">
+          <div className="flex gap-8 max-md:text-xs">
             <p className="flex items-center gap-2">
               <svg
                 stroke="currentColor"
@@ -154,7 +154,7 @@ function QuickViewModal() {
           <div dir="ltr" className="mt-5 flex gap-5 max-lg:text-xs">
             <button
               onClick={handleAddToCart}
-              className="bg-black text-white w-full p-2 rounded-sm cursor-pointer hover:opacity-80 transition-opacity duration-300 max-md:text-sm"
+              className="bg-black text-white w-full p-2 rounded-sm cursor-pointer hover:opacity-80 transition-opacity duration-300 max-md:text-xs"
             >
               {currentCartItem?.isInCart
                 ? "بروزرسانی سبد خرید"

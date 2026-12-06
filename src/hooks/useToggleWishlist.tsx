@@ -16,7 +16,7 @@ function useToggleWishlist() {
   const dispatch = useDispatch();
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
-  const { mutateAsync } = useMutation({
+  const { mutateAsync, isPending } = useMutation({
     mutationKey: keys.me.wishlist(),
     mutationFn: toggleWishlist,
     onSuccess: (data) => {
@@ -67,7 +67,7 @@ function useToggleWishlist() {
     }
   };
 
-  return { handleWishlist };
+  return { handleWishlist, isPending };
 }
 
 export default useToggleWishlist;

@@ -38,7 +38,7 @@ function ProductOverview({
     selectIsInWishList(state, product._id),
   );
 
-  const { handleWishlist } = useToggleWishlist();
+  const { handleWishlist, isPending } = useToggleWishlist();
 
   const productDetails: ProductInfo[] = [
     { name: "شناسه محصول", value: `(${product._id})` },
@@ -64,10 +64,11 @@ function ProductOverview({
             />
             {index === 0 && (
               <button
+                disabled={isPending}
                 onClick={() => {
                   handleWishlist(product, isFavoriteProduct, selectedVariantId);
                 }}
-                className="absolute top-3 right-3 border-2 border-primary-blue p-2.5 rounded-full cursor-pointer bg-white"
+                className={`absolute top-3 right-3 border-2 border-primary-blue p-2.5 rounded-full cursor-pointer bg-white ${isPending ? "opacity-50" : ""}`}
               >
                 <ProductHeartIcon
                   wishlistItems={wishlistItems}
@@ -133,14 +134,14 @@ function ProductOverview({
           {product.reviews.length > 0 && (
             <li>
               <p className="flex items-center gap-2">
-                <span className="text-2xl">&bull;</span>
+                <span className="text-2xl mt-2">&bull;</span>
                 <span>{product.numReviews} دیدگاه </span>
               </p>
             </li>
           )}
           <li>
             <p className="flex items-center gap-2">
-              <span className="text-2xl">&bull;</span>
+              <span className="text-2xl mt-2">&bull;</span>
               <span>1 عدد فروخته شده</span>
             </p>
           </li>
