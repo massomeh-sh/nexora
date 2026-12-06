@@ -268,15 +268,15 @@ input:-webkit-autofill:active {
 }
 
 #nprogress .bar {
-  background: #1d4ed8 !important;
+  background: #1e40af !important;
   height: 4px !important;
   z-index: 9999 !important;
 }
 
 #nprogress .peg {
   box-shadow:
-    0 0 10px #1d4ed8,
-    0 0 5px #1d4ed8;
+    0 0 10px #1e40af,
+    0 0 5px #1e40af;
 }
 
 .dual-range {
