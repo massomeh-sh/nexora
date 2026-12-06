@@ -26,7 +26,7 @@ The interface is designed for Persian content and right-to-left (RTL) layouts, w
 
 |                        |                                       |
 | ---------------------- | ------------------------------------- |
-| **Live application**   | Add your deployed Vercel URL          |
+| **Live application**   | https://nexora-q4yu-chi.vercel.app/   |
 | **Repository**         | https://github.com/massomeh-sh/nexora |
 | **Demo account email** | `thisisnexorastore@gmail.com`         |
 | **Demo password**      | Massomeh8!                            |
