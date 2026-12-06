@@ -47,16 +47,33 @@ function FooterBody() {
         <li className="flex items-center gap-1">
           <span>همراه ما باشید:</span>
           <div className="flex items-center *:hover:text-white">
-            <a href="#" aria-label="Telegram" className={sosialLinksClassName}>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Telegram"
+              className={sosialLinksClassName}
+            >
               <FaTelegram />
             </a>
-            <a href="#" className={sosialLinksClassName}>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className={sosialLinksClassName}
+            >
               <FaXTwitter />
             </a>
-            <a href="#" className={sosialLinksClassName}>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className={sosialLinksClassName}
+            >
               <FaPinterestP />
             </a>
-            <a href="#" className={sosialLinksClassName}>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className={sosialLinksClassName}
+            >
               <FaInstagram />
             </a>
           </div>

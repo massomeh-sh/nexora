@@ -21,7 +21,7 @@ function SecurityPage({ editable }: SecurityPageProps) {
         حریم خصوصی
       </h1>
       <ul
-        className={`*:border *:border-light-gray *:rounded-lg flex flex-col gap-2 ${editable ? "max-2xl:-mt-5" : ""} max-2xl:text-sm`}
+        className={`*:border *:border-light-gray *:rounded-lg flex flex-col gap-2 ${editable ? "max-2xl:-mt-5" : ""} max-2xl:text-xs`}
       >
         <li>
           <button

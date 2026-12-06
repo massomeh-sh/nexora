@@ -17,7 +17,7 @@ function Footer() {
         <div className="bg-footer px-36 max-lg:px-6 flex items-center justify-between py-2 flex-1">
           <Link to="/">
             <img
-              className="w-42 h-16 -mr-3 mb-3 object-contain"
+              className="w-28 h-16 -mr-3 mb-3 object-contain"
               src={nexoraImage}
               alt="لوگوی سایت نکسورا"
             />
