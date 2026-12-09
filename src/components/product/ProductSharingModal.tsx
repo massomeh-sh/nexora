@@ -2,7 +2,7 @@ import { type JSX, useState } from "react";
 import { useAppSelector } from "../../hooks/useAppSelector.ts";
 import { useDispatch } from "react-redux";
 import AnimatedModal from "../../UI/modal/AnimatedModal.tsx";
-import { shareLinks } from "../../constants/shareLinks.ts";
+import { socialMediaLinks } from "../../constants/socialMediaLinks.ts";
 import type { ShareBtn, ShareItem } from "../../types/shareItems.ts";
 import { toast } from "sonner";
 import { hideModal } from "../../store/ui/uiSlice.ts";
@@ -57,7 +57,7 @@ function ProductSharingModal(): JSX.Element {
         </div>
 
         <div className="flex items-center gap-3">
-          {shareLinks.map((i: ShareItem) => {
+          {socialMediaLinks.map((i: ShareItem) => {
             const Icon = i.icon;
             return (
               <button
@@ -72,7 +72,7 @@ function ProductSharingModal(): JSX.Element {
           })}
         </div>
 
-        {shareLinks.map(
+        {socialMediaLinks.map(
           (i) =>
             i.name === selectedBtn && (
               <div className="flex" key={i.id}>

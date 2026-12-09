@@ -44,6 +44,7 @@ import NotFoundPage from "@/pages/NotFound.tsx";
 import PageLoader from "@/UI/PageLoader.tsx";
 import IncredibleOffersPage from "@/pages/IncredibleOffers.tsx";
 import ComparePage from "@/pages/Compare.tsx";
+import AboutUsPage from "@/pages/AboutUs.tsx";
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -161,6 +162,10 @@ const router = createBrowserRouter([
           {
             path: "compare",
             element: <ComparePage />,
+          },
+          {
+            path: "about-us",
+            element: <AboutUsPage />,
           },
         ],
       },

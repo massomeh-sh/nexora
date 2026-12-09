@@ -5,18 +5,34 @@ import GmailIcon from "../assets/icons/gmail.svg?react";
 import FacebookIcon from "../assets/icons/facebook.svg?react";
 import TwitterIcon from "../assets/icons/twitter.svg?react";
 
-export const shareLinks: ShareItem[] = [
+export const socialMediaLinks: ShareItem[] = [
   {
     id: 1,
     name: "telegram",
     url: "https://t.me/share/url?url=",
     icon: TelegramIcon,
+    href: "https://telegram.org",
   },
   {
     id: 2,
     name: "whatsapp",
     url: "https://api.whatsapp.com/send?text=",
     icon: WhatsappIcon,
+    href: "https://www.whatsapp.com",
+  },
+  {
+    id: 4,
+    name: "facebook",
+    url: "https://www.facebook.com/sharer/sharer.php?u=",
+    icon: FacebookIcon,
+    href: "https://www.facebook.com",
+  },
+  {
+    id: 5,
+    name: "twitter",
+    url: "https://twitter.com/intent/tweet?url=",
+    icon: TwitterIcon,
+    href: "https://x.com",
   },
   {
     id: 3,
@@ -26,17 +42,6 @@ export const shareLinks: ShareItem[] = [
       `&su=${encodeURIComponent("اشتراک محصول")}` +
       `&body=`,
     icon: GmailIcon,
-  },
-  {
-    id: 4,
-    name: "facebook",
-    url: "https://www.facebook.com/sharer/sharer.php?u=",
-    icon: FacebookIcon,
-  },
-  {
-    id: 5,
-    name: "twitter",
-    url: "https://twitter.com/intent/tweet?url=",
-    icon: TwitterIcon,
+    href: "https://mail.google.com",
   },
 ];
