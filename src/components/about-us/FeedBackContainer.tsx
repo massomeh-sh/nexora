@@ -98,9 +98,16 @@ function FeedBackContainer({
     onAnimatedEnd();
   };
 
+  const total = feedbacks.length;
+
+  const isMovingPrev =
+    direction === "prev" || (direction === null && offsetY > 0);
+
+  const step = isMovingPrev ? -1 : 1;
+
   const visibleCards = Array.from(
-    { length: Math.min(3, feedbacks.length) },
-    (_, index) => feedbacks[(activeIndex + index) % feedbacks.length],
+    { length: Math.min(3, total) },
+    (_, index) => feedbacks[(activeIndex + index * step + total) % total],
   );
 
   const translateY =
@@ -130,7 +137,7 @@ function FeedBackContainer({
                   }
                 : undefined
             }
-            className={`absolute inset-0 bg-white border border-light-gray rounded-2xl shadow-sm p-6 h-64 select-none ${isFront ? "z-30 touch-none" : index === 1 ? "z-20 rotate-2 -translate-y-5 pointer-events-none" : "z-10 scale-95 translate-y-5 -rotate-2 pointer-events-none"} ${isGrabbing && isFront && direction === null ? "transition-none cursor-grabbing" : "transition-all duration-500 ease-in-out"} ${isFront && !isGrabbing ? "cursor-grab" : ""}`}
+            className={`absolute inset-0 bg-white border border-light-gray rounded-2xl shadow-sm p-6 h-64 select-none ${isFront ? "z-30 touch-none" : index === 1 ? "z-20 rotate-2 -translate-y-5 pointer-events-none" : "z-10 scale-95 translate-y-5 -rotate-2 pointer-events-none"} ${isGrabbing && isFront && direction === null ? "transition-none cursor-grabbing" : "transition-[transform,opacity,translate,rotate,scale] duration-500 ease-in-out"} ${isFront && !isGrabbing ? "cursor-grab" : ""}`}
           >
             <FeedBack feedBack={card} />
           </div>
