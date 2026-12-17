@@ -58,7 +58,8 @@ function DeleteAccountConfirmationModal({
   });
 
   const onSubmit = (data: DeleteAccountForm) => {
-    mutate(data.password);
+    // mutate(data.password);
+    console.log("به دلیل مساعل امنیتی این حساب قابل حذف کردن نبوده.");
   };
 
   return (
