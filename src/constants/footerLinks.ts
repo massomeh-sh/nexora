@@ -35,7 +35,6 @@ export const footerLinks = [
   {
     title: " در حال توسعه",
     links: [
-      { label: "درباره ما", href: "/about-us" },
       { label: "ارتباط با ما", href: "/contact" },
       { label: "پرسش و پاسخ", href: "/FAQ's" },
       { label: "قوانین و مقررات", href: "/nexora-rules" },
